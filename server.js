@@ -68,12 +68,9 @@ const DEFAULT_PORTFOLIO = {
       technologies: ['React.js', 'JavaScript', 'Node.js', 'Express.js', 'MongoDB', 'Socket.IO', 'Firebase', 'Tailwind CSS'],
       liveUrl: 'https://calc-chat-ten.vercel.app/',
       githubUrl: 'https://github.com/vickybhelave/calc-chat',
-      image: '/src/assets/images/preview_calcchat_vault_1791614513466.jpg',
+      image: '/src/assets/images/calcchat_real_preview.jpg',
       images: [
-        '/src/assets/images/preview_calcchat_vault_1791614513466.jpg',
-        '/src/assets/images/calcchat_chat_feed_1791869840108.jpg',
-        '/src/assets/images/calcchat_video_call_1791869857702.jpg',
-        '/src/assets/images/calcchat_gemini_ai_1791869877646.jpg'
+        '/src/assets/images/calcchat_real_preview.jpg'
       ],
       architectureHighlights: [
         'Private Calculator-Based Access',

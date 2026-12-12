@@ -127,7 +127,11 @@ export const Projects: React.FC = () => {
 
                       <div className="flex items-center justify-between text-[10px] font-mono text-zinc-500 mt-2 px-1">
                         <span>𝑺𝑬𝑪𝑻𝑶𝑹_𝑰𝑵𝑫𝑬𝑿: <span className="text-[#FF6A00] font-bold">0{idx + 1}</span></span>
-                        <span className="text-zinc-600 font-medium">1080𝑷 𝑫𝑬𝑺𝑲𝑻𝑶𝑷 𝑼𝑰 // 𝑨𝑼𝑻𝑶-𝑪𝒀𝑪𝑳𝑬 2𝑺</span>
+                        <span className="text-zinc-600 font-medium">
+                          {project.images && project.images.length > 1
+                            ? '1080𝑷 𝑫𝑬𝑺𝑲𝑻𝑶𝑷 𝑼𝑰 // 𝑨𝑼𝑻𝑶-𝑪𝒀𝑪𝑳𝑬 2𝑺'
+                            : '1080𝑷 𝑫𝑬𝑺𝑲𝑻𝑶𝑷 𝑼𝑰'}
+                        </span>
                       </div>
                     </div>
 
