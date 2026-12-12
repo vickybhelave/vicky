@@ -93,7 +93,7 @@ export const Hero: React.FC<HeroProps> = ({
           />
 
           {/* Outer Technical Frame */}
-          <div className="relative w-full max-w-[380px] sm:max-w-[400px] aspect-[7/8] mx-auto group">
+          <div className="relative w-full max-w-[480px] aspect-[4/3] sm:aspect-[4/3] lg:aspect-[4/3.5] mx-auto group">
             
             {/* Corner Reticles */}
             <div className="absolute -top-2 -left-2 w-5 h-5 border-t-2 border-l-2 border-[#FF6A00] z-20" />
@@ -115,7 +115,7 @@ export const Hero: React.FC<HeroProps> = ({
               <img
                 src={PERSONAL_INFO.portraitImage}
                 alt="Developer Portrait"
-                className="w-full h-full object-contain object-center bg-zinc-900 group-hover:scale-[1.03] transition-transform duration-700 ease-out"
+                className="w-full h-full object-cover object-[50%_30%] group-hover:scale-105 transition-transform duration-700 ease-out"
                 referrerPolicy="no-referrer"
                 loading="eager"
               />
