@@ -1,0 +1,237 @@
+import React, { useState } from 'react';
+import { EXPERIENCE_DATA } from '../data/portfolioData';
+import {
+  Briefcase,
+  Calendar,
+  ExternalLink,
+  CheckCircle2,
+  MapPin,
+  Globe,
+  ChevronDown,
+  ChevronUp
+} from 'lucide-react';
+
+export const Experience: React.FC = () => {
+  const [isExpanded, setIsExpanded] = useState(false);
+  const exp = EXPERIENCE_DATA[0] ?? {
+    company: 'TrivoTours',
+    position: 'Software Development Engineer Intern',
+    workMode: 'Remote' as const,
+    location: 'Remote',
+    period: 'August 2026 – November 2026',
+    status: 'CURRENT_ROLE',
+    description: 'Working on full-stack website development, website management, SEO optimization, analytics, and custom admin dashboard development.',
+    responsibilities: ['Experience data is temporarily unavailable.'],
+    projects: [],
+    technologies: []
+  };
+
+  // Helper to format each bullet point with bold highlights on key phrases
+  const formatBullet = (text: string) => {
+    const boldPhrases = [
+      'responsive website features and user interfaces',
+      'full-stack development and backend integrations',
+      'custom admin panels',
+      'SEO improvements',
+      'Google Analytics and website performance tracking',
+      'website content, pages, images, and other dynamic information',
+      'website functionality, user experience, and overall performance'
+    ];
+
+    for (const phrase of boldPhrases) {
+      if (text.includes(phrase)) {
+        const parts = text.split(phrase);
+        return (
+          <span>
+            {parts[0]}
+            <strong className="font-bold text-zinc-900">{phrase}</strong>
+            {parts[1]}
+          </span>
+        );
+      }
+    }
+
+    return <span>{text}</span>;
+  };
+
+  return (
+    <section id="experience" className="w-full my-5 sm:my-6 px-2 sm:px-4 lg:px-6">
+      <div className="w-full max-w-[1600px] mx-auto rounded-[28px] sm:rounded-[36px] lg:rounded-[42px] bg-white text-zinc-900 border border-zinc-300/80 shadow-[0_12px_40px_rgba(0,0,0,0.06)] overflow-hidden py-8 sm:py-10 px-4 sm:px-8 xl:px-14">
+        <div className="w-full">
+
+          {/* Section Header */}
+          <div className="flex flex-col md:flex-row md:items-end justify-between mb-6 pb-4 border-b border-zinc-200 gap-3">
+            <div data-reveal="left">
+              <div className="flex items-center gap-2 text-[11px] font-mono text-zinc-600 mb-1.5 tracking-wider font-semibold">
+                <span className="w-2 h-2 rounded-full bg-[#FF6A00] animate-pulse shadow-[0_0_6px_#FF6A00]" />
+                <span>𝑺𝑬𝑪𝑻𝑶𝑹 <span className="text-[#FF6A00] font-bold">06</span> // 𝑪𝑨𝑹𝑬𝑬𝑹 & 𝑾𝑶𝑹𝑲 𝑬𝑿𝑷𝑬𝑹𝑰𝑬𝑵𝑪𝑬</span>
+              </div>
+              <div className="relative inline-block">
+                <h2 className="text-2xl sm:text-4xl font-black font-sans-modern text-zinc-900 tracking-tight">
+                  <span className="text-[#FF6A00] mr-2 font-mono">//</span>
+                  PROFESSIONAL EXPERIENCE
+                </h2>
+                {/* Accent Line */}
+                <div className="mt-2 h-[3px] w-24 bg-gradient-to-r from-[#FF6A00] to-[#FFA726] rounded-full shadow-[0_0_8px_#FF6A00]" />
+              </div>
+            </div>
+
+            <div data-reveal="right" className="text-[11px] font-mono text-zinc-500 max-w-xs text-left md:text-right">
+              <div>𝑨𝑪𝑻𝑰𝑽𝑬 𝑬𝑵𝑮𝑨𝑮𝑬𝑴𝑬𝑵𝑻: <span className="text-[#FF6A00] font-bold">𝑺𝑫𝑬 𝑰𝑵𝑻𝑬𝑹𝑵𝑺𝑯𝑰𝑷</span></div>
+              <div>𝑬𝑵𝑽𝑰𝑹𝑶𝑵𝑴𝑬𝑵𝑻: 𝑷𝑹𝑶𝑫𝑼𝑪𝑻𝑰𝑶𝑵 𝑫𝑬𝑷𝑳𝑶𝒀𝑴𝑬𝑵𝑻𝑺</div>
+            </div>
+          </div>
+
+          {/* Single Verified Professional Experience Card */}
+          <div data-reveal="up" className="relative p-5 sm:p-7 bg-white border border-zinc-200/90 hover:border-[#FF6A00] rounded-2xl transition-all duration-300 shadow-xs hover:shadow-[0_16px_36px_-6px_rgba(255,106,0,0.2),0_6px_16px_rgba(0,0,0,0.04)] group overflow-hidden">
+
+            {/* Subtle top glow line */}
+            <div className="absolute top-0 left-0 right-0 h-[3px] bg-gradient-to-r from-transparent via-[#FF6A00] to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none" />
+
+            {/* Header: Title, Company, Date & Mode */}
+            <div className="flex flex-col md:flex-row md:items-start justify-between gap-3 border-b border-zinc-200 pb-4 mb-4">
+              <div className="space-y-1.5">
+                <div className="flex items-center gap-2 text-[11px] font-mono text-zinc-600">
+                  <Briefcase className="w-3.5 h-3.5 text-[#FF6A00]" />
+                  <span className="font-semibold uppercase tracking-wider text-[#FF6A00]">𝑽𝑬𝑹𝑰𝑭𝑰𝑬𝑫 𝑾𝑶𝑹𝑲 𝑬𝑿𝑷𝑬𝑹𝑰𝑬𝑵𝑪𝑬</span>
+                  <span className="text-zinc-300">•</span>
+                  <span className="text-zinc-500">𝑳𝒊𝒗𝒆 𝑷𝒓𝒐𝒅𝒖𝒄𝒕𝒊𝒐𝒏 𝑻𝒆𝒂𝒎</span>
+                </div>
+
+                {/* Job Title & Company as clickable link */}
+                <a
+                  href="https://www.trivotours.com/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-block group/link cursor-pointer"
+                  title="Visit TrivoTours (https://www.trivotours.com/)"
+                >
+                  <h3 className="text-xl sm:text-2xl font-sans-modern font-bold text-zinc-900 group-hover/link:text-[#FF6A00] transition-colors leading-tight flex flex-wrap items-center gap-2">
+                    <span>{exp.position}</span>
+                    <span className="text-zinc-400 font-normal">—</span>
+                    <span className="text-[#FF6A00] inline-flex items-center gap-1.5">
+                      {exp.company}
+                      <ExternalLink className="w-4 h-4 opacity-75 group-hover/link:opacity-100 group-hover/link:translate-x-0.5 group-hover/link:-translate-y-0.5 transition-all" />
+                    </span>
+                  </h3>
+                </a>
+
+                {exp.description && (
+                  <p className="text-xs sm:text-sm font-sans-modern text-zinc-600 leading-relaxed max-w-4xl">
+                    {exp.description}
+                  </p>
+                )}
+              </div>
+
+              {/* Date & Remote Tag */}
+              <div className="flex flex-col md:items-end text-[11px] font-mono shrink-0 gap-1.5">
+                <span className="px-2.5 py-1 bg-orange-50/80 border border-[#FF6A00]/30 rounded-lg font-bold flex items-center gap-1.5 shadow-2xs text-[#FF6A00]">
+                  <Calendar className="w-3.5 h-3.5 text-[#FF6A00]" />
+                  <span>{exp.period}</span>
+                </span>
+                <span className="text-zinc-600 font-semibold px-2 py-0.5 rounded bg-zinc-100 border border-zinc-200 flex items-center gap-1 self-start md:self-end">
+                  <MapPin className="w-3 h-3 text-zinc-500" />
+                  <span>{exp.location || exp.workMode}</span>
+                </span>
+              </div>
+            </div>
+
+            {/* Key Responsibilities */}
+            <div className={`space-y-2 ${isExpanded ? 'mb-6' : 'mb-4'}`}>
+              <div className="text-[11px] font-mono text-zinc-500 uppercase tracking-wider font-semibold mb-2">
+                Key Responsibilities ({exp.responsibilities.length} Points):
+              </div>
+
+              <div className="space-y-2">
+                {(isExpanded ? exp.responsibilities : exp.responsibilities.slice(0, 3)).map((resp, idx) => (
+                  <div
+                    key={idx}
+                    className="px-3.5 py-2.5 bg-zinc-50 border border-zinc-200/90 rounded-xl hover:border-[#FF6A00]/50 transition-colors flex items-start gap-2.5 text-xs sm:text-sm font-sans-modern text-zinc-700 leading-snug"
+                  >
+                    <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0 mt-0.5" />
+                    <span>{formatBullet(resp)}</span>
+                  </div>
+                ))}
+              </div>
+            </div>
+
+            {isExpanded && (
+              <>
+                {/* Live Projects Built & Managed */}
+                {exp.projects && exp.projects.length > 0 && (
+                  <div className="space-y-3 mb-8 pt-6 border-t border-zinc-200">
+                    <div className="text-xs font-mono text-zinc-500 uppercase tracking-wider font-semibold">
+                      Projects ({exp.projects.length} Live Websites):
+                    </div>
+
+                    <div className="grid grid-cols-1 sm:grid-cols-3 gap-3.5">
+                      {exp.projects.map((proj, pIdx) => (
+                        <a
+                          key={proj.url}
+                          href={proj.url}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="group/proj p-4 rounded-xl bg-zinc-50 hover:bg-orange-50/40 border border-zinc-200/90 hover:border-[#FF6A00] transition-all duration-200 flex items-center justify-between gap-3 cursor-pointer shadow-2xs hover:shadow-sm"
+                        >
+                          <div className="min-w-0">
+                            <div className="flex items-center gap-2">
+                              <span className="text-xs font-mono font-bold text-[#FF6A00]">
+                                0{pIdx + 1}
+                              </span>
+                              <span className="font-sans-modern font-bold text-sm sm:text-base text-zinc-900 group-hover/proj:text-[#FF6A00] transition-colors truncate">
+                                {proj.name}
+                              </span>
+                            </div>
+                            <div className="mt-1 flex items-center gap-1.5 text-[11px] font-mono text-zinc-500 truncate">
+                              <Globe className="w-3 h-3 text-zinc-400 shrink-0" />
+                              <span className="truncate">{proj.url.replace(/^https?:\/\//, '').replace(/\/$/, '')}</span>
+                            </div>
+                          </div>
+
+                          <ExternalLink className="w-4 h-4 text-zinc-400 group-hover/proj:text-[#FF6A00] group-hover/proj:translate-x-0.5 group-hover/proj:-translate-y-0.5 transition-all shrink-0" />
+                        </a>
+                      ))}
+                    </div>
+                  </div>
+                )}
+
+                {/* Tech Stack Pills Strip */}
+                <div className="pt-5 pb-6 border-t border-zinc-200 flex flex-wrap items-center gap-2">
+                  <span className="text-xs font-mono text-zinc-500 uppercase tracking-wider font-semibold mr-2">
+                    Technologies Used:
+                  </span>
+                  {exp.technologies.map((tech) => (
+                    <span
+                      key={tech}
+                      className="px-3 py-1 text-xs font-mono bg-zinc-50 border border-zinc-200 text-zinc-800 rounded-lg hover:border-[#FF6A00] hover:text-[#FF6A00] transition-colors shadow-2xs font-medium"
+                    >
+                      {tech}
+                    </span>
+                  ))}
+                </div>
+              </>
+            )}
+
+            {/* Show More / Show Less Toggle Button */}
+            <div className="pt-4 border-t border-zinc-200 flex justify-center">
+              <button
+                type="button"
+                onClick={() => setIsExpanded((prev) => !prev)}
+                className="px-5 py-2.5 rounded-xl bg-zinc-50 hover:bg-[#FF6A00] text-zinc-800 hover:text-black border border-zinc-200 hover:border-[#FF6A00] font-mono text-xs font-bold uppercase tracking-wider transition-all flex items-center gap-2 cursor-pointer shadow-2xs"
+              >
+                <span>{isExpanded ? 'Show Less' : 'Show More'}</span>
+                {isExpanded ? (
+                  <ChevronUp className="w-4 h-4" />
+                ) : (
+                  <ChevronDown className="w-4 h-4" />
+                )}
+              </button>
+            </div>
+
+          </div>
+
+        </div>
+      </div>
+    </section>
+  );
+};

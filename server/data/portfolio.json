@@ -1,0 +1,429 @@
+{
+  "personalInfo": {
+    "name": "𝑽𝒊𝒄𝒌𝒚 𝑩𝒉𝒆𝒍𝒂𝒗𝒆",
+    "role": "𝑭𝑼𝑳𝑳-𝑺𝑻𝑨𝑪𝑲 𝑫𝑬𝑽𝑬𝑳𝑶𝑷𝑬𝑹",
+    "bioTagline": "𝑯𝒊, 𝑰'𝒎 𝑽𝒊𝒄𝒌𝒚 𝑩𝒉𝒆𝒍𝒂𝒗𝒆.",
+    "email": "bhelavevicky66@gmail.com",
+    "github": "https://github.com/vickyb01",
+    "linkedin": "https://linkedin.com/in/vickybhelave",
+    "resumeUrl": "/resume.pdf",
+    "portraitImage": "/src/assets/images/vicky_hero_portrait.jpg"
+  },
+  "navigation": [
+    {
+      "id": "hero",
+      "number": "01",
+      "label": "𝑯𝒐𝒎𝒆"
+    },
+    {
+      "id": "about",
+      "number": "02",
+      "label": "𝑨𝒃𝒐𝒖𝒕"
+    },
+    {
+      "id": "skills",
+      "number": "03",
+      "label": "𝑺𝒌𝒊𝒍𝒍𝒔"
+    },
+    {
+      "id": "projects",
+      "number": "04",
+      "label": "𝑷𝒓𝒐𝒋𝒆𝒄𝒕𝒔"
+    },
+    {
+      "id": "services",
+      "number": "05",
+      "label": "𝑺𝒆𝒓𝒗𝒊𝒄𝒆𝒔"
+    },
+    {
+      "id": "experience",
+      "number": "06",
+      "label": "𝑬𝒙𝒑𝒆𝒓𝒊𝒆𝒏𝒄𝒆"
+    },
+    {
+      "id": "education",
+      "number": "07",
+      "label": "𝑬𝒅𝒖𝒄𝒂𝒕𝒊𝒐𝒏"
+    },
+    {
+      "id": "certificates",
+      "number": "08",
+      "label": "𝑪𝒆𝒓𝒕𝒊𝒇𝒊𝒄𝒂𝒕𝒆𝒔"
+    },
+    {
+      "id": "contact",
+      "number": "09",
+      "label": "𝑪𝒐𝒏𝒕𝒂𝒄𝒕"
+    }
+  ],
+  "theme": {
+    "primary": "#FF6A00",
+    "secondary": "#4f46e5",
+    "accent": "#FFA726",
+    "background": "#ebedf2",
+    "text": "#18181b",
+    "border": "#d4d4d8"
+  },
+  "sections": {
+    "hero": true,
+    "about": true,
+    "skills": true,
+    "projects": true,
+    "services": false,
+    "experience": true,
+    "education": true,
+    "certificates": true,
+    "contact": true
+  },
+  "projects": [
+    {
+      "id": "calcchat",
+      "number": "01",
+      "title": "CalcChat",
+      "tagline": "Private Messaging & Communication Platform",
+      "description": "",
+      "fullDescription": "CalcChat is a modern, full-stack private messaging platform that combines a secret calculator vault with real-time communication features. It allows users to access private conversations through a calculator-based interface while providing secure and seamless communication. The platform supports one-to-one and group messaging, voice and video calling, media sharing, and end-to-end encrypted communication. It also includes user authentication, friend management, profiles, stories, and advanced message privacy features to deliver a smooth and convenient communication experience.",
+      "technologies": [
+        "React.js",
+        "JavaScript",
+        "Node.js",
+        "Express.js",
+        "MongoDB",
+        "Socket.IO",
+        "Firebase",
+        "Tailwind CSS"
+      ],
+      "liveUrl": "https://calc-chat-ten.vercel.app/",
+      "githubUrl": "https://github.com/vickybhelave/calc-chat",
+      "image": "/src/assets/images/preview_calcchat_vault_1791614513466.jpg",
+      "images": [
+        "/src/assets/images/preview_calcchat_vault_1791614513466.jpg",
+        "/src/assets/images/calcchat_chat_feed_1791869840108.jpg",
+        "/src/assets/images/calcchat_video_call_1791869857702.jpg",
+        "/src/assets/images/calcchat_gemini_ai_1791869877646.jpg"
+      ],
+      "architectureHighlights": [
+        "Private Calculator-Based Access",
+        "User Authentication & Account Management",
+        "One-to-One Real-Time Messaging",
+        "Group Chats & Group Management",
+        "Voice and Video Calling",
+        "End-to-End Encrypted Messaging",
+        "Image, Video & Media Sharing",
+        "Friend Requests & Blocking",
+        "User Profiles and Stories",
+        "Message Reply, Forward & Save",
+        "View-Once Messages",
+        "24-Hour Auto-Delete Messages",
+        "Email Verification & Password Recovery",
+        "Responsive User Interface"
+      ],
+      "role": "Full-Stack Developer",
+      "status": "PRODUCTION"
+    },
+    {
+      "id": "niancreation",
+      "number": "02",
+      "title": "NianCreation",
+      "tagline": "Modern Dynamic Web Experience with Payload CMS",
+      "description": "A modern web experience with a content management interface for updating website text, images, and buttons.",
+      "fullDescription": "An elegant, high-performance digital presence engineered with Next.js and Payload CMS. Built for rapid content authoring, allowing non-technical administrators to seamlessly modify typography, gallery portfolios, interactive call-to-actions, and dynamic blocks with instant preview and schema-validated persistence.",
+      "technologies": [
+        "Next.js",
+        "React",
+        "JavaScript",
+        "Tailwind CSS",
+        "Payload CMS",
+        "MongoDB"
+      ],
+      "liveUrl": "https://niancreation.com/",
+      "githubUrl": "https://github.com/vickybhelave/niancreation",
+      "image": "/src/assets/images/preview_niancreation_cms_1791614542469.jpg",
+      "images": [
+        "/src/assets/images/preview_niancreation_cms_1791614542469.jpg",
+        "/src/assets/images/niancreation_preview_two_1791869912171.jpg"
+      ],
+      "architectureHighlights": [
+        "Server-side rendering (SSR) & Incremental Static Regeneration via Next.js",
+        "Custom Payload CMS collections with granular role-based content access",
+        "High-speed database index queries on MongoDB with caching layer",
+        "Modular responsive block builder for responsive layout customization"
+      ],
+      "role": "Full-Stack Developer",
+      "status": "OPERATIONAL"
+    },
+    {
+      "id": "trivotours",
+      "number": "03",
+      "title": "TrivoTours",
+      "tagline": "High-Performance Real-World Travel & Booking Portal",
+      "description": "Real-world website development work involving responsive UI, booking-page improvements, animations, and user experience enhancements.",
+      "fullDescription": "Production-grade travel and booking web application engineered for speed and conversion. Features dynamic tour packages, multi-step checkout reservation flows, responsive itinerary views, interactive maps, and fluid micro-animations that elevate traveller engagement across all devices.",
+      "technologies": [
+        "React",
+        "Next.js",
+        "JavaScript",
+        "Tailwind CSS",
+        "Node.js",
+        "Express",
+        "MongoDB",
+        "Firebase"
+      ],
+      "liveUrl": "https://trivotours.com/",
+      "githubUrl": "https://github.com/vickybhelave/trivotours",
+      "image": "/src/assets/images/preview_trivotours_travel_1791614554934.jpg",
+      "images": [
+        "/src/assets/images/preview_trivotours_travel_1791614554934.jpg",
+        "/src/assets/images/trivotours_preview_two_1791869939059.jpg"
+      ],
+      "architectureHighlights": [
+        "Revamped mission-critical reservation and checkout booking flow",
+        "Crafted mobile-optimized responsive layout components and itinerary accordions",
+        "Optimized Core Web Vitals and eliminated layout shift during media hydration",
+        "Integrated Firebase auth state and backend API endpoints with Express"
+      ],
+      "role": "Full-Stack Developer",
+      "status": "DEPLOYED"
+    }
+  ],
+  "skills": [
+    {
+      "category": "Frontend Engineering",
+      "code": "FRONTEND_MOD",
+      "description": "Modern component architecture and responsive design.",
+      "skills": [
+        {
+          "name": "React.js",
+          "focus": "UI architecture",
+          "iconName": "SiReact",
+          "color": "#61DAFB",
+          "proficiency": 95,
+          "level": "Advanced"
+        },
+        {
+          "name": "Next.js",
+          "focus": "SSR and app routing",
+          "iconName": "SiNextdotjs",
+          "color": "#FFFFFF",
+          "proficiency": 90,
+          "level": "Advanced"
+        },
+        {
+          "name": "TypeScript",
+          "focus": "Type safety",
+          "iconName": "SiTypescript",
+          "color": "#3178C6",
+          "proficiency": 92,
+          "level": "Advanced"
+        }
+      ]
+    }
+  ],
+  "experience": [
+    {
+      "company": "TrivoTours",
+      "position": "Software Development Engineer Intern",
+      "workMode": "Remote",
+      "location": "Remote",
+      "period": "August 2026 – November 2026",
+      "status": "CURRENT_ROLE",
+      "description": "Working on full-stack website development, website management, SEO optimization, analytics, and custom admin dashboard development.",
+      "responsibilities": [
+        "Developed and improved responsive website features and user interfaces.",
+        "Worked on full-stack development and backend integrations.",
+        "Built and managed custom admin panels to manage website content and data without directly editing code.",
+        "Implemented SEO improvements to enhance website visibility on search engines.",
+        "Worked with Google Analytics and website performance tracking.",
+        "Managed website content, pages, images, and other dynamic information through admin dashboards.",
+        "Improved website functionality, user experience, and overall performance."
+      ],
+      "projects": [
+        {
+          "name": "TrivoTours",
+          "url": "https://www.trivotours.com/"
+        },
+        {
+          "name": "Nian Creation",
+          "url": "https://www.niancreation.com/"
+        },
+        {
+          "name": "Used Car Nearby",
+          "url": "https://www.usedcarnearby.com/"
+        }
+      ],
+      "technologies": [
+        "React.js",
+        "Next.js",
+        "JavaScript",
+        "Tailwind CSS",
+        "Node.js",
+        "Express.js",
+        "MongoDB",
+        "Firebase",
+        "SEO Optimization",
+        "Google Analytics",
+        "Admin Dashboards",
+        "Git",
+        "GitHub",
+        "Vercel",
+        "Render"
+      ]
+    }
+  ],
+  "education": [
+    {
+      "degree": "Software Engineering Course",
+      "field": "Full-Stack Web Development",
+      "institution": "NavGurukul Foundation for Social Welfare",
+      "period": "June 2025 – Present · 1.5+ Years",
+      "location": "Himachal Pradesh, India",
+      "grade": "1.5+ Years",
+      "highlights": [
+        "Studying Software Engineering with a focus on full-stack web development, programming fundamentals, and practical project building.",
+        "Building responsive, production-oriented frontend and backend web applications using HTML5, CSS3, JavaScript, and React.js.",
+        "Developing strong skills in database management, real-world debugging, and practical project development."
+      ],
+      "skillsGained": [
+        "Programming Fundamentals",
+        "HTML5, CSS3, JavaScript",
+        "React.js",
+        "Frontend & Backend Development",
+        "Full-Stack Web Development",
+        "Database Management",
+        "Practical Project Development"
+      ]
+    },
+    {
+      "degree": "Secondary School Certificate (SSC)",
+      "field": "Class 10th",
+      "institution": "Z.P. High School & Jr. College",
+      "period": "July 2024 – March 2025",
+      "location": "Tirora, Maharashtra, India",
+      "grade": "Completed (Class 10th)",
+      "highlights": [
+        "Successfully completed Secondary School Education (Class 10th).",
+        "Established a strong foundation in Mathematics, Science, and structured problem-solving."
+      ],
+      "skillsGained": [
+        "Secondary School Education",
+        "Mathematics",
+        "Science",
+        "Logical Thinking"
+      ]
+    },
+    {
+      "degree": "Higher Secondary School Certificate (HSC)",
+      "field": "Class 12th",
+      "institution": "Maharashtra State Board",
+      "period": "2026 – Present",
+      "location": "India",
+      "grade": "Currently Pursuing Class 12th",
+      "highlights": [
+        "Currently pursuing Higher Secondary Education (Class 12th) alongside my Software Engineering studies.",
+        "Balancing academic board coursework with practical full-stack software engineering and project building."
+      ],
+      "skillsGained": [
+        "Higher Secondary Education",
+        "Class 12th",
+        "Maharashtra State Board",
+        "Analytical Skills"
+      ]
+    }
+  ],
+  "certificates": [
+    {
+      "id": "cert-01",
+      "title": "Prompt Engineering for ChatGPT",
+      "issuer": "Vanderbilt University (Coursera)",
+      "issueDate": "Jul 7, 2026",
+      "credentialId": "D2R40PZ4568D",
+      "verifyUrl": "https://www.coursera.org/account/accomplishments/verify/D2R40PZ4568D",
+      "badgeCode": "CERT_AI_01",
+      "description": "Online course authorized by Vanderbilt University and offered through Coursera, covering effective prompt engineering patterns, structured LLM workflows, and ChatGPT problem-solving techniques.",
+      "skills": [
+        "Prompt Engineering",
+        "ChatGPT",
+        "Generative AI",
+        "LLM Workflows"
+      ],
+      "image": "/src/assets/images/Certificate/Certificate1.png"
+    },
+    {
+      "id": "cert-02",
+      "title": "Learn GitHub Copilot",
+      "issuer": "Scrimba (Coursera)",
+      "issueDate": "Jul 19, 2026",
+      "credentialId": "OV6QK0ECTPYW",
+      "verifyUrl": "https://www.coursera.org/account/accomplishments/verify/OV6QK0ECTPYW",
+      "badgeCode": "CERT_AI_02",
+      "description": "Online course authorized by Scrimba and offered through Coursera, focused on AI-assisted software development, code generation, and developer productivity with GitHub Copilot.",
+      "skills": [
+        "GitHub Copilot",
+        "AI Pair Programming",
+        "Code Generation",
+        "Developer Productivity"
+      ],
+      "image": "/src/assets/images/Certificate/Certificate2.png"
+    },
+    {
+      "id": "cert-03",
+      "title": "Legacy Responsive Web Design V8",
+      "issuer": "freeCodeCamp",
+      "issueDate": "Nov 6, 2025",
+      "credentialId": "FCC-RWD-V8",
+      "verifyUrl": "https://www.freecodecamp.org/certification/vickybhelave/responsive-web-design",
+      "badgeCode": "CERT_WEB_03",
+      "description": "Developer certification representing approximately 300 hours of coursework in HTML, CSS, responsive layouts, Flexbox, CSS Grid, and accessible web design.",
+      "skills": [
+        "HTML5",
+        "CSS3",
+        "Responsive Web Design",
+        "Flexbox",
+        "CSS Grid"
+      ],
+      "image": "/src/assets/images/Certificate/Certificate3.png"
+    },
+    {
+      "id": "cert-04",
+      "title": "Introduction to HTML5",
+      "issuer": "University of Michigan (Coursera)",
+      "issueDate": "Jul 16, 2026",
+      "credentialId": "RAXAS2VCGX3K",
+      "verifyUrl": "https://www.coursera.org/account/accomplishments/verify/RAXAS2VCGX3K",
+      "badgeCode": "CERT_HTML_04",
+      "description": "Online course authorized by University of Michigan and offered through Coursera, covering semantic HTML5 markup, document structure, and web accessibility best practices.",
+      "skills": [
+        "HTML5",
+        "Semantic Markup",
+        "Web Accessibility",
+        "Document Structure"
+      ],
+      "image": "/src/assets/images/Certificate/Certificate4.png"
+    },
+    {
+      "id": "cert-05",
+      "title": "Introduction to CSS3",
+      "issuer": "University of Michigan (Coursera)",
+      "issueDate": "Jul 30, 2026",
+      "credentialId": "59B810GXHOOZ",
+      "verifyUrl": "https://www.coursera.org/account/accomplishments/verify/59B810GXHOOZ",
+      "badgeCode": "CERT_CSS_05",
+      "description": "Online course authorized by University of Michigan and offered through Coursera, covering CSS3 styling, selectors, the box model, positioning, and responsive layout techniques.",
+      "skills": [
+        "CSS3",
+        "Box Model",
+        "Responsive Layouts",
+        "Web Styling"
+      ],
+      "image": "/src/assets/images/Certificate/Certificate5.png"
+    }
+  ],
+  "contact": {
+    "email": "bhelavevicky66@gmail.com",
+    "phone": "+91 9272150600",
+    "location": "Gondiya, Maharashtra",
+    "instagram": "https://www.instagram.com/vicky_bhelave",
+    "whatsapp": "https://wa.me/919272150600",
+    "newsletter": true
+  }
+}
