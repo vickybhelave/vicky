@@ -1,5 +1,5 @@
 import React, { useState, useEffect, useRef } from 'react';
-import { Maximize2, ChevronLeft, ChevronRight, Cpu } from 'lucide-react';
+import { ChevronLeft, ChevronRight } from 'lucide-react';
 
 interface ProjectImageCyclerProps {
   images: string[];
@@ -125,13 +125,6 @@ export const ProjectImageCycler: React.FC<ProjectImageCyclerProps> = ({
         </div>
       )}
 
-      {/* Click-to-inspect hint */}
-      <div className="absolute bottom-3 right-3 z-20">
-        <div className="px-2.5 sm:px-3 py-1.5 rounded-md bg-white/95 backdrop-blur-md border border-zinc-200 text-xs font-mono text-zinc-900 group-hover/preview:bg-[#FF6A00] group-hover/preview:text-black group-hover/preview:border-[#FF6A00] transition-all flex items-center gap-1.5 shadow-2xs">
-          <Cpu className="w-3.5 h-3.5 text-[#FF6A00] group-hover/preview:text-black transition-colors" />
-          <span className="text-[10px] sm:text-[11px] font-bold tracking-wider">𝑺𝒀𝑺𝑻𝑬𝑴 𝑺𝑷𝑬𝑪𝑺</span>
-        </div>
-      </div>
     </div>
   );
 };

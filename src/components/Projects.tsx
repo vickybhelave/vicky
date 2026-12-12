@@ -10,7 +10,6 @@ import {
   Terminal,
   Maximize2,
   Radio,
-  Cpu,
   ChevronRight,
   ShieldCheck
 } from 'lucide-react';
@@ -166,14 +165,6 @@ export const Projects: React.FC = () => {
                           <span>𝑽𝑰𝑬𝑾 𝑷𝑹𝑶𝑱𝑬𝑪𝑻</span>
                           <ExternalLink className="w-3.5 h-3.5" />
                         </a>
-
-                        <button
-                          onClick={() => handleOpenInspect(project)}
-                          className="px-5 py-2.5 border border-zinc-200 bg-zinc-50 hover:border-[#FF6A00] text-zinc-900 hover:text-[#FF6A00] font-sans-modern font-semibold text-xs tracking-wider uppercase transition-colors inline-flex items-center justify-center gap-2 rounded-xl cursor-pointer"
-                        >
-                          <Cpu className="w-3.5 h-3.5 text-[#FF6A00]" />
-                          <span>𝑺𝒀𝑺𝑻𝑬𝑴 𝑺𝑷𝑬𝑪𝑺</span>
-                        </button>
                       </div>
                     </div>
 
