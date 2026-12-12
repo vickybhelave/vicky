@@ -48,36 +48,27 @@ export const ProjectImageCycler: React.FC<ProjectImageCyclerProps> = ({
 
   return (
     <div 
-      className={`relative ${safeImages.length === 1 ? '' : 'aspect-video'} w-full overflow-hidden border border-zinc-200 bg-zinc-950 rounded-xl group/preview cursor-pointer select-none shadow-2xs`}
+      className="relative aspect-video w-full overflow-hidden border border-zinc-200 bg-zinc-100 rounded-xl group/preview cursor-pointer select-none shadow-2xs"
       onClick={() => onOpenInspect(currentIndex)}
       onMouseEnter={() => setIsHovered(true)}
       onMouseLeave={() => setIsHovered(false)}
     >
-      {/* Images: full uncropped view for single image, smooth crossfade for multiple */}
-      {safeImages.length === 1 ? (
-        <img
-          src={safeImages[0]}
-          alt={`${title} Preview 1`}
-          className="w-full h-auto block object-contain group-hover/preview:scale-[1.02] transition-transform duration-700 ease-out"
-          referrerPolicy="no-referrer"
-        />
-      ) : (
-        safeImages.map((imgSrc, idx) => (
-          <div
-            key={idx}
-            className={`absolute inset-0 transition-opacity duration-700 ease-in-out ${
-              currentIndex === idx ? 'opacity-100 z-10' : 'opacity-0 z-0 pointer-events-none'
-            }`}
-          >
-            <img
-              src={imgSrc}
-              alt={`${title} Preview ${idx + 1}`}
-              className="w-full h-full object-contain object-center group-hover/preview:scale-105 transition-transform duration-700 ease-out"
-              referrerPolicy="no-referrer"
-            />
-          </div>
-        ))
-      )}
+      {/* Images with smooth crossfade transition */}
+      {safeImages.map((imgSrc, idx) => (
+        <div
+          key={idx}
+          className={`absolute inset-0 transition-opacity duration-700 ease-in-out ${
+            currentIndex === idx ? 'opacity-100 z-10' : 'opacity-0 z-0 pointer-events-none'
+          }`}
+        >
+          <img
+            src={imgSrc}
+            alt={`${title} Preview ${idx + 1}`}
+            className="w-full h-full object-cover object-top group-hover/preview:scale-105 transition-transform duration-700 ease-out"
+            referrerPolicy="no-referrer"
+          />
+        </div>
+      ))}
 
       {/* Gentle bottom scrim */}
       <div className="absolute inset-0 bg-gradient-to-t from-black/30 via-transparent to-transparent opacity-60 z-10 pointer-events-none" />
