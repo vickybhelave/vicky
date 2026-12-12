@@ -199,8 +199,8 @@ export const Projects: React.FC = () => {
 
                       <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-center p-6 sm:p-8">
 
-                        {/* Visual Project Preview Container (5 Cols) */}
-                        <div className="lg:col-span-5 xl:col-span-5 relative">
+                        {/* Visual Project Preview Container (6 Cols - Larger height & width) */}
+                        <div className="lg:col-span-6 xl:col-span-6 relative">
                           {/* Title with Number directly in front & Tagline above Image */}
                           <div className="space-y-1 mb-3.5">
                             <div className="flex items-center gap-2.5 sm:gap-3 flex-wrap">
@@ -238,8 +238,8 @@ export const Projects: React.FC = () => {
                           </div>
                         </div>
 
-                        {/* Project Details & Tech Arsenal (7 Cols) */}
-                        <div className="lg:col-span-7 xl:col-span-7 space-y-4">
+                        {/* Project Details & Tech Arsenal (6 Cols) */}
+                        <div className="lg:col-span-6 xl:col-span-6 space-y-4">
                           {/* Short Description */}
                           {project.description && (
                             <p className="text-sm sm:text-base font-sans-modern text-zinc-600 leading-relaxed">

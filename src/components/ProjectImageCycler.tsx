@@ -48,17 +48,17 @@ export const ProjectImageCycler: React.FC<ProjectImageCyclerProps> = ({
 
   return (
     <div 
-      className={`relative ${safeImages.length === 1 ? '' : 'aspect-video'} w-full overflow-hidden border border-zinc-200 bg-zinc-950 rounded-xl group/preview cursor-pointer select-none shadow-2xs`}
+      className="relative aspect-[16/10] w-full overflow-hidden border border-zinc-200 bg-[#0d0914] rounded-xl group/preview cursor-pointer select-none shadow-2xs"
       onClick={() => onOpenInspect(currentIndex)}
       onMouseEnter={() => setIsHovered(true)}
       onMouseLeave={() => setIsHovered(false)}
     >
-      {/* Images: full uncropped view for single image, smooth crossfade for multiple */}
+      {/* Images: full uncropped view in taller 16:10 frame */}
       {safeImages.length === 1 ? (
         <img
           src={safeImages[0]}
           alt={`${title} Preview 1`}
-          className="w-full h-auto block object-contain group-hover/preview:scale-[1.02] transition-transform duration-700 ease-out"
+          className="w-full h-full object-contain object-center group-hover/preview:scale-[1.02] transition-transform duration-700 ease-out"
           referrerPolicy="no-referrer"
         />
       ) : (
