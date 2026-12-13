@@ -239,7 +239,7 @@ export const Projects: React.FC = () => {
                         </div>
 
                         {/* Project Details & Tech Arsenal (6 Cols) */}
-                        <div className="lg:col-span-6 xl:col-span-6 space-y-3">
+                        <div className="lg:col-span-6 xl:col-span-6 space-y-3 lg:pt-10">
                           {/* Short Description */}
                           {project.description && (
                             <p className="text-xs sm:text-sm font-sans-modern text-zinc-600 leading-snug">
@@ -258,7 +258,7 @@ export const Projects: React.FC = () => {
                           </div>
 
                           {/* Action Link Button - Centered */}
-                          <div className="pt-2 flex flex-wrap items-center justify-center gap-3 w-full">
+                          <div className="pt-4 flex flex-wrap items-center justify-center gap-3 w-full">
                             <a
                               href={project.liveUrl}
                               target="_blank"
