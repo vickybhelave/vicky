@@ -48,7 +48,7 @@ export const ProjectImageCycler: React.FC<ProjectImageCyclerProps> = ({
 
   return (
     <div 
-      className="relative aspect-[16/10] w-full overflow-hidden border border-zinc-200 bg-[#0d0914] rounded-xl group/preview cursor-pointer select-none shadow-2xs"
+      className="relative aspect-[16/9] w-full overflow-hidden border border-zinc-200 bg-[#0d0914] rounded-xl group/preview cursor-pointer select-none shadow-2xs"
       onClick={() => onOpenInspect(currentIndex)}
       onMouseEnter={() => setIsHovered(true)}
       onMouseLeave={() => setIsHovered(false)}

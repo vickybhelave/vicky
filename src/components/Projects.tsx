@@ -96,17 +96,17 @@ export const Projects: React.FC = () => {
   };
 
   return (
-    <section ref={sectionRef} id="projects" className="w-full my-6 sm:my-8 px-2 sm:px-4 lg:px-6">
-      <div className="w-full max-w-[1600px] mx-auto rounded-[28px] sm:rounded-[36px] lg:rounded-[42px] bg-white text-zinc-900 border border-zinc-300/80 shadow-[0_12px_40px_rgba(0,0,0,0.06)] overflow-hidden py-14 sm:py-18 px-4 sm:px-8 xl:px-14">
+    <section ref={sectionRef} id="projects" className="w-full my-5 sm:my-6 px-2 sm:px-4 lg:px-6">
+      <div className="w-full max-w-[1600px] mx-auto rounded-[28px] sm:rounded-[36px] lg:rounded-[42px] bg-white text-zinc-900 border border-zinc-300/80 shadow-[0_12px_40px_rgba(0,0,0,0.06)] overflow-hidden py-7 sm:py-9 px-4 sm:px-8 xl:px-12">
         <div className="w-full">
 
           {/* Section Header - Only PROJECTS + Slide Counter */}
-          <div className="mb-10 flex items-end justify-between gap-4 flex-wrap" data-reveal="left">
+          <div className="mb-5 flex items-end justify-between gap-4 flex-wrap" data-reveal="left">
             <div className="relative inline-block">
-              <h2 className="text-3xl sm:text-5xl font-black font-sans-modern text-zinc-900 tracking-tight">
+              <h2 className="text-2xl sm:text-4xl font-black font-sans-modern text-zinc-900 tracking-tight">
                 PROJECTS
               </h2>
-              <div className="mt-2.5 h-[3px] w-24 bg-gradient-to-r from-[#FF6A00] to-[#FFA726] rounded-full shadow-[0_0_8px_#FF6A00]" />
+              <div className="mt-2 h-[3px] w-20 bg-gradient-to-r from-[#FF6A00] to-[#FFA726] rounded-full shadow-[0_0_8px_#FF6A00]" />
             </div>
 
             {total > 1 && (
@@ -178,7 +178,7 @@ export const Projects: React.FC = () => {
                   <div key={project.id} className="w-full shrink-0">
                     <div className="group relative bg-white border border-zinc-200/90 hover:border-[#FF6A00] transition-all duration-300 rounded-2xl overflow-hidden shadow-xs">
                       {/* Top Full-Width Tech Stack Strip */}
-                      <div className="w-full bg-zinc-50 border-b border-zinc-200 px-4 sm:px-6 py-2.5 flex items-center gap-3 overflow-hidden">
+                      <div className="w-full bg-zinc-50 border-b border-zinc-200 px-4 sm:px-5 py-2 flex items-center gap-3 overflow-hidden">
                         <div className="flex items-center gap-1.5 text-[10px] font-mono text-zinc-900 tracking-wider shrink-0 uppercase font-bold">
                           <span className="w-1.5 h-1.5 rounded-full bg-[#FF6A00]" />
                           <span>𝑻𝑬𝑪𝑯 𝑺𝑻𝑨𝑪𝑲:</span>
@@ -189,7 +189,7 @@ export const Projects: React.FC = () => {
                           {project.technologies.map((tech) => (
                             <span
                               key={tech}
-                              className="px-2.5 py-1 text-[11px] font-mono border border-zinc-200 bg-white text-zinc-800 rounded-md whitespace-nowrap hover:border-[#FF6A00] hover:text-[#FF6A00] transition-colors shrink-0 shadow-2xs"
+                              className="px-2.5 py-0.5 text-[11px] font-mono border border-zinc-200 bg-white text-zinc-800 rounded-md whitespace-nowrap hover:border-[#FF6A00] hover:text-[#FF6A00] transition-colors shrink-0 shadow-2xs"
                             >
                               {tech}
                             </span>
@@ -197,26 +197,26 @@ export const Projects: React.FC = () => {
                         </div>
                       </div>
 
-                      <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-center p-6 sm:p-8">
+                      <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 lg:gap-6 items-center p-4 sm:p-6">
 
-                        {/* Visual Project Preview Container (6 Cols - Larger height & width) */}
+                        {/* Visual Project Preview Container (6 Cols) */}
                         <div className="lg:col-span-6 xl:col-span-6 relative">
                           {/* Title with Number directly in front & Tagline above Image */}
-                          <div className="space-y-1 mb-3.5">
-                            <div className="flex items-center gap-2.5 sm:gap-3 flex-wrap">
-                              <span className="text-2xl sm:text-3xl font-black font-sans-modern text-[#FF6A00]">
+                          <div className="space-y-0.5 mb-2.5">
+                            <div className="flex items-center gap-2 sm:gap-2.5 flex-wrap">
+                              <span className="text-xl sm:text-2xl font-black font-sans-modern text-[#FF6A00]">
                                 {project.number}
                               </span>
-                              <h3 className="text-xl sm:text-2xl font-sans-modern font-bold text-zinc-900 group-hover:text-[#FF6A00] transition-colors">
+                              <h3 className="text-lg sm:text-xl font-sans-modern font-bold text-zinc-900 group-hover:text-[#FF6A00] transition-colors">
                                 {project.title}
                               </h3>
-                              <div className="h-4 w-px bg-zinc-300 hidden sm:block" />
-                              <span className="text-[11px] font-mono text-zinc-500 uppercase tracking-wider">
+                              <div className="h-3.5 w-px bg-zinc-300 hidden sm:block" />
+                              <span className="text-[10px] font-mono text-zinc-500 uppercase tracking-wider">
                                 OP // {project.role}
                               </span>
                             </div>
 
-                            <p className="text-xs sm:text-sm font-sans-modern text-zinc-700 font-semibold tracking-wide">
+                            <p className="text-xs font-sans-modern text-zinc-700 font-semibold tracking-wide">
                               {project.tagline}
                             </p>
                           </div>
@@ -228,7 +228,7 @@ export const Projects: React.FC = () => {
                             onOpenInspect={(imgIndex) => handleOpenInspect(project, imgIndex)}
                           />
 
-                          <div className="flex items-center justify-between text-[10px] font-mono text-zinc-500 mt-2 px-1">
+                          <div className="flex items-center justify-between text-[10px] font-mono text-zinc-500 mt-1.5 px-1">
                             <span>𝑺𝑬𝑪𝑻𝑶𝑹_𝑰𝑵𝑫𝑬𝑿: <span className="text-[#FF6A00] font-bold">0{idx + 1}</span></span>
                             <span className="text-zinc-600 font-medium">
                               {project.images && project.images.length > 1
@@ -239,18 +239,18 @@ export const Projects: React.FC = () => {
                         </div>
 
                         {/* Project Details & Tech Arsenal (6 Cols) */}
-                        <div className="lg:col-span-6 xl:col-span-6 space-y-4">
+                        <div className="lg:col-span-6 xl:col-span-6 space-y-3">
                           {/* Short Description */}
                           {project.description && (
-                            <p className="text-sm sm:text-base font-sans-modern text-zinc-600 leading-relaxed">
+                            <p className="text-xs sm:text-sm font-sans-modern text-zinc-600 leading-snug">
                               {project.description}
                             </p>
                           )}
 
                           {/* Architecture Highlights / Key Features */}
-                          <div className={project.architectureHighlights.length > 4 ? 'grid grid-cols-1 sm:grid-cols-2 gap-x-4 gap-y-1.5 py-1' : 'space-y-2 py-1'}>
+                          <div className={project.architectureHighlights.length > 4 ? 'grid grid-cols-1 sm:grid-cols-2 gap-x-3 gap-y-1 py-0.5' : 'space-y-1.5 py-0.5'}>
                             {project.architectureHighlights.map((item, hIdx) => (
-                              <div key={hIdx} className="flex items-start gap-2 text-xs sm:text-sm font-sans-modern text-zinc-700">
+                              <div key={hIdx} className="flex items-start gap-1.5 text-xs font-sans-modern text-zinc-700">
                                 <span className="text-[#FF6A00] font-mono mt-0.5 shrink-0 font-bold">{'>'}</span>
                                 <span className="leading-snug">{item}</span>
                               </div>
@@ -258,12 +258,12 @@ export const Projects: React.FC = () => {
                           </div>
 
                           {/* Action Link Button - Centered */}
-                          <div className="pt-4 flex flex-wrap items-center justify-center gap-3.5 w-full">
+                          <div className="pt-2 flex flex-wrap items-center justify-center gap-3 w-full">
                             <a
                               href={project.liveUrl}
                               target="_blank"
                               rel="noopener noreferrer"
-                              className="px-6 py-2.5 bg-[#FF6A00] hover:bg-[#FFA726] text-black font-sans-modern font-bold text-xs tracking-wider uppercase transition-all inline-flex items-center justify-center gap-2 rounded-xl shadow-[0_2px_10px_rgba(255,106,0,0.3)] hover:-translate-y-0.5 cursor-pointer"
+                              className="px-5 py-2 bg-[#FF6A00] hover:bg-[#FFA726] text-black font-sans-modern font-bold text-xs tracking-wider uppercase transition-all inline-flex items-center justify-center gap-2 rounded-xl shadow-[0_2px_10px_rgba(255,106,0,0.3)] hover:-translate-y-0.5 cursor-pointer"
                             >
                               <span>𝑽𝑰𝑬𝑾 𝑷𝑹𝑶𝑱𝑬𝑪𝑻</span>
                               <ExternalLink className="w-3.5 h-3.5" />
