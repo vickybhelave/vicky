@@ -1,5 +1,12 @@
 import React, { useState } from 'react';
+import { motion } from 'motion/react';
 import { PERSONAL_INFO } from '../data/portfolioData';
+import {
+  EASE_SMOOTH,
+  ScrollReveal,
+  VIEWPORT_CONFIG,
+  slideUpVariants
+} from './MotionPrimitives';
 import { 
   ArrowRight, 
   Layers, 
@@ -352,7 +359,7 @@ export const ServicesPage: React.FC<ServicesPageProps> = ({
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-8 items-center flex-1 z-10">
             
             {/* Hero Left Content */}
-            <div data-reveal="left" className="lg:col-span-7 xl:col-span-8 space-y-6">
+            <ScrollReveal direction="left" className="lg:col-span-7 xl:col-span-8 space-y-6">
               
               {/* Small Label */}
               <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-orange-50 border border-[#FF6A00]/30 text-[#FF6A00] text-xs font-mono font-semibold tracking-wider uppercase">
@@ -408,10 +415,10 @@ export const ServicesPage: React.FC<ServicesPageProps> = ({
                 </div>
               </div>
 
-            </div>
+            </ScrollReveal>
 
             {/* Hero Right Visual: Developer Architecture Blueprint Card */}
-            <div data-reveal="right" className="lg:col-span-5 xl:col-span-4">
+            <ScrollReveal direction="right" delay={0.1} className="lg:col-span-5 xl:col-span-4">
               <div className="relative rounded-2xl bg-zinc-950 text-white p-6 sm:p-7 border border-zinc-800 shadow-[0_20px_50px_rgba(0,0,0,0.25)] overflow-hidden">
                 {/* Subtle cyber background grid */}
                 <div className="absolute inset-0 bg-radial from-zinc-800/20 to-transparent pointer-events-none" />
@@ -457,7 +464,7 @@ export const ServicesPage: React.FC<ServicesPageProps> = ({
                 </div>
 
               </div>
-            </div>
+            </ScrollReveal>
 
           </div>
 
@@ -475,7 +482,7 @@ export const ServicesPage: React.FC<ServicesPageProps> = ({
           
           {/* Header */}
           <div className="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-4">
-            <div data-reveal="left">
+            <ScrollReveal direction="left">
               <div className="flex items-center gap-2 text-xs font-mono text-zinc-600 mb-2 tracking-wider font-semibold">
                 <span className="w-2 h-2 rounded-full bg-[#FF6A00] animate-pulse shadow-[0_0_6px_#FF6A00]" />
                 <span>𝑺𝑬𝑪𝑻𝑰𝑶𝑵 <span className="text-[#FF6A00] font-bold">02</span> // 𝑪𝑨𝑷𝑨𝑩𝑰𝑳𝑰𝑻𝑰𝑬𝑺 𝑴𝑨𝑻𝑹𝑰𝑿</span>
@@ -487,11 +494,11 @@ export const ServicesPage: React.FC<ServicesPageProps> = ({
                 </h2>
                 <div className="mt-2.5 h-[3px] w-24 bg-gradient-to-r from-[#FF6A00] to-[#FFA726] rounded-full shadow-[0_0_8px_#FF6A00]" />
               </div>
-            </div>
-            <div data-reveal="right" className="text-xs font-mono text-zinc-500 max-w-xs text-left md:text-right">
+            </ScrollReveal>
+            <ScrollReveal direction="right" className="text-xs font-mono text-zinc-500 max-w-xs text-left md:text-right">
               <div>𝑺𝑬𝑹𝑽𝑰𝑪𝑬𝑺 𝑶𝑭𝑭𝑬𝑹𝑬𝑫: <span className="text-[#FF6A00] font-bold">08 𝑺𝑷𝑬𝑪𝑰𝑨𝑳𝑰𝒁𝑨𝑻𝑰𝑶𝑵𝑺</span></div>
               <div>𝑺𝑻𝑨𝑪𝑲: 𝑴𝑶𝑫𝑬𝑹𝑵 𝑴𝑬𝑹𝑵 & 𝑵𝑬𝑿𝑻.𝑱𝑺</div>
-            </div>
+            </ScrollReveal>
           </div>
 
           {/* 8 Cards Grid */}
@@ -499,10 +506,13 @@ export const ServicesPage: React.FC<ServicesPageProps> = ({
             {coreServices.map((service, index) => {
               const IconComponent = service.icon;
               return (
-                <div
+                <motion.div
                   key={service.number}
-                  data-reveal="up"
-                  data-reveal-delay={`${(index % 4) * 100}`}
+                  variants={slideUpVariants}
+                  initial="hidden"
+                  whileInView="visible"
+                  viewport={VIEWPORT_CONFIG}
+                  transition={{ duration: 0.55, ease: EASE_SMOOTH, delay: (index % 4) * 0.07 }}
                   className="group relative bg-white border border-zinc-200/90 hover:border-[#FF6A00] rounded-2xl p-6 flex flex-col justify-between transition-all duration-300 shadow-2xs hover:shadow-[0_16px_32px_-6px_rgba(255,106,0,0.18)] hover:-translate-y-1.5"
                 >
                   <div>
@@ -543,7 +553,7 @@ export const ServicesPage: React.FC<ServicesPageProps> = ({
                       ))}
                     </div>
                   </div>
-                </div>
+                </motion.div>
               );
             })}
           </div>
@@ -562,10 +572,10 @@ export const ServicesPage: React.FC<ServicesPageProps> = ({
           
           {/* Header */}
           <div className="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-4">
-            <div data-reveal="left">
+            <ScrollReveal direction="left">
               <div className="flex items-center gap-2 text-xs font-mono text-zinc-600 mb-2 tracking-wider font-semibold">
                 <span className="w-2 h-2 rounded-full bg-[#FF6A00] animate-pulse shadow-[0_0_6px_#FF6A00]" />
-                <span>𝑺𝑬𝑪𝑻𝑰𝑶𝑵 <span className="text-[#FF6A00] font-bold">03</span> // 𝑨𝑷𝑷𝑳𝑰𝑪𝑨𝑻𝑰𝑶𝑵 𝑨𝑹𝑪𝑯𝑰𝑻𝑬𝑪𝑻𝑼𝑹𝑬𝑺</span>
+                <span>𝑺𝑬𝑪𝑻𝑶𝑵 <span className="text-[#FF6A00] font-bold">03</span> // 𝑨𝑷𝑷𝑳𝑰𝑪𝑨𝑻𝑰𝑶𝑵 𝑨𝑹𝑪𝑯𝑰𝑻𝑬𝑪𝑻𝑼𝑹𝑬𝑺</span>
               </div>
               <div className="relative inline-block">
                 <h2 className="text-3xl sm:text-5xl font-black font-sans-modern text-zinc-900 tracking-tight">
@@ -574,20 +584,23 @@ export const ServicesPage: React.FC<ServicesPageProps> = ({
                 </h2>
                 <div className="mt-2.5 h-[3px] w-24 bg-gradient-to-r from-[#FF6A00] to-[#FFA726] rounded-full shadow-[0_0_8px_#FF6A00]" />
               </div>
-            </div>
-            <div data-reveal="right" className="text-xs font-mono text-zinc-500 max-w-xs text-left md:text-right">
+            </ScrollReveal>
+            <ScrollReveal direction="right" className="text-xs font-mono text-zinc-500 max-w-xs text-left md:text-right">
               <div>𝑷𝑹𝑶𝑱𝑬𝑪𝑻 𝑻𝒀𝑷𝑬𝑺: <span className="text-[#FF6A00] font-bold">06 𝑪𝑨𝑻𝑬𝑮𝑶𝑹𝑰𝑬𝑺</span></div>
               <div>𝑽𝑬𝑹𝑰𝑭𝑰𝑬𝑫 𝑷𝑶𝑹𝑻𝑭𝑶𝑳𝑰𝑶 𝑬𝑿𝑨𝑴𝑷𝑳𝑬𝑺</div>
-            </div>
+            </ScrollReveal>
           </div>
 
           {/* 6 Grid items */}
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8">
             {whatICanBuild.map((item, idx) => (
-              <div
+              <motion.div
                 key={item.id}
-                data-reveal="up"
-                data-reveal-delay={`${(idx % 3) * 100}`}
+                variants={slideUpVariants}
+                initial="hidden"
+                whileInView="visible"
+                viewport={VIEWPORT_CONFIG}
+                transition={{ duration: 0.55, ease: EASE_SMOOTH, delay: (idx % 3) * 0.07 }}
                 className="group relative bg-white border border-zinc-200/90 hover:border-[#FF6A00] rounded-2xl overflow-hidden transition-all duration-300 shadow-2xs hover:shadow-[0_16px_36px_-6px_rgba(255,106,0,0.2)] hover:-translate-y-1.5 flex flex-col justify-between"
               >
                 {/* Visual Preview Header */}
@@ -640,7 +653,7 @@ export const ServicesPage: React.FC<ServicesPageProps> = ({
                     ))}
                   </div>
                 </div>
-              </div>
+              </motion.div>
             ))}
           </div>
 
@@ -658,7 +671,7 @@ export const ServicesPage: React.FC<ServicesPageProps> = ({
           
           {/* Header */}
           <div className="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-4">
-            <div data-reveal="left">
+            <ScrollReveal direction="left">
               <div className="flex items-center gap-2 text-xs font-mono text-zinc-600 mb-2 tracking-wider font-semibold">
                 <span className="w-2 h-2 rounded-full bg-[#FF6A00] animate-pulse shadow-[0_0_6px_#FF6A00]" />
                 <span>𝑺𝑬𝑪𝑻𝑰𝑶𝑵 <span className="text-[#FF6A00] font-bold">04</span> // 𝑽𝑬𝑹𝑰𝑭𝑰𝑬𝑫 𝑻𝑶𝑶𝑳𝑪𝑯𝑨𝑰𝑵</span>
@@ -670,20 +683,23 @@ export const ServicesPage: React.FC<ServicesPageProps> = ({
                 </h2>
                 <div className="mt-2.5 h-[3px] w-24 bg-gradient-to-r from-[#FF6A00] to-[#FFA726] rounded-full shadow-[0_0_8px_#FF6A00]" />
               </div>
-            </div>
-            <div data-reveal="right" className="text-xs font-mono text-zinc-500 max-w-xs text-left md:text-right">
+            </ScrollReveal>
+            <ScrollReveal direction="right" className="text-xs font-mono text-zinc-500 max-w-xs text-left md:text-right">
               <div>𝑷𝑹𝑨𝑪𝑻𝑰𝑪𝑨𝑳 𝑺𝑲𝑰𝑳𝑳𝑺𝑬𝑻: <span className="text-[#FF6A00] font-bold">100% 𝑹𝑬𝑳𝑬𝑽𝑨𝑵𝑻</span></div>
               <div>𝑵𝑶 𝑨𝑹𝑩𝑰𝑻𝑹𝑨𝑹𝒀 𝑷𝑬𝑹𝑪𝑬𝑵𝑻𝑨𝑮𝑬𝑺</div>
-            </div>
+            </ScrollReveal>
           </div>
 
           {/* Categorized Tech Badges */}
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
             {techCategories.map((group, index) => (
-              <div
+              <motion.div
                 key={group.category}
-                data-reveal="up"
-                data-reveal-delay={`${index * 80}`}
+                variants={slideUpVariants}
+                initial="hidden"
+                whileInView="visible"
+                viewport={VIEWPORT_CONFIG}
+                transition={{ duration: 0.55, ease: EASE_SMOOTH, delay: (index % 3) * 0.07 }}
                 className="bg-zinc-50/80 border border-zinc-200/90 rounded-2xl p-6 hover:border-[#FF6A00] transition-all shadow-2xs hover:shadow-xs"
               >
                 <div className="flex items-center gap-2.5 mb-4">
@@ -703,7 +719,7 @@ export const ServicesPage: React.FC<ServicesPageProps> = ({
                     </span>
                   ))}
                 </div>
-              </div>
+              </motion.div>
             ))}
           </div>
 
@@ -721,7 +737,7 @@ export const ServicesPage: React.FC<ServicesPageProps> = ({
           
           {/* Header */}
           <div className="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-4">
-            <div data-reveal="left">
+            <ScrollReveal direction="left">
               <div className="flex items-center gap-2 text-xs font-mono text-zinc-600 mb-2 tracking-wider font-semibold">
                 <span className="w-2 h-2 rounded-full bg-[#FF6A00] animate-pulse shadow-[0_0_6px_#FF6A00]" />
                 <span>𝑺𝑬𝑪𝑻𝑰𝑶𝑵 <span className="text-[#FF6A00] font-bold">05</span> // 𝑫𝑬𝑳𝑰𝑽𝑬𝑹𝒀 𝑴𝑬𝑻𝑯𝑶𝑫𝑶𝑳𝑶𝑮𝒀</span>
@@ -733,20 +749,23 @@ export const ServicesPage: React.FC<ServicesPageProps> = ({
                 </h2>
                 <div className="mt-2.5 h-[3px] w-24 bg-gradient-to-r from-[#FF6A00] to-[#FFA726] rounded-full shadow-[0_0_8px_#FF6A00]" />
               </div>
-            </div>
-            <div data-reveal="right" className="text-xs font-mono text-zinc-500 max-w-xs text-left md:text-right">
+            </ScrollReveal>
+            <ScrollReveal direction="right" className="text-xs font-mono text-zinc-500 max-w-xs text-left md:text-right">
               <div>𝑬𝑿𝑬𝑪𝑼𝑻𝑰𝑶𝑵 𝑻𝑰𝑴𝑬𝑳𝑰𝑵𝑬: <span className="text-[#FF6A00] font-bold">04 𝑺𝑻𝑹𝑼𝑪𝑻𝑼𝑹𝑬𝑫 𝑺𝑻𝑬𝑷𝑺</span></div>
               <div>𝑹𝑬𝑫𝑼𝑪𝑰𝑵𝑮 𝑴𝑶𝑻𝑰𝑶𝑵 𝑨𝑾𝑨𝑹𝑬</div>
-            </div>
+            </ScrollReveal>
           </div>
 
           {/* 4-Step Timeline Grid */}
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 relative">
             {processSteps.map((item, index) => (
-              <div
+              <motion.div
                 key={item.step}
-                data-reveal="up"
-                data-reveal-delay={`${index * 100}`}
+                variants={slideUpVariants}
+                initial="hidden"
+                whileInView="visible"
+                viewport={VIEWPORT_CONFIG}
+                transition={{ duration: 0.55, ease: EASE_SMOOTH, delay: index * 0.08 }}
                 className="group relative bg-zinc-50/70 border border-zinc-200/90 hover:border-[#FF6A00] rounded-2xl p-6 transition-all duration-300 hover:shadow-md flex flex-col justify-between"
               >
                 <div>
@@ -780,7 +799,7 @@ export const ServicesPage: React.FC<ServicesPageProps> = ({
                     </div>
                   ))}
                 </div>
-              </div>
+              </motion.div>
             ))}
           </div>
 
@@ -798,7 +817,7 @@ export const ServicesPage: React.FC<ServicesPageProps> = ({
           
           {/* Header */}
           <div className="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-4">
-            <div data-reveal="left">
+            <ScrollReveal direction="left">
               <div className="flex items-center gap-2 text-xs font-mono text-zinc-600 mb-2 tracking-wider font-semibold">
                 <span className="w-2 h-2 rounded-full bg-[#FF6A00] animate-pulse shadow-[0_0_6px_#FF6A00]" />
                 <span>𝑺𝑬𝑪𝑻𝑰𝑶𝑵 <span className="text-[#FF6A00] font-bold">06</span> // 𝑪𝑶𝑳𝑳𝑨𝑩𝑶𝑹𝑨𝑻𝑰𝑶𝑵 𝑷𝑹𝑰𝑵𝑪𝑰𝑷𝑳𝑬𝑺</span>
@@ -810,11 +829,11 @@ export const ServicesPage: React.FC<ServicesPageProps> = ({
                 </h2>
                 <div className="mt-2.5 h-[3px] w-24 bg-gradient-to-r from-[#FF6A00] to-[#FFA726] rounded-full shadow-[0_0_8px_#FF6A00]" />
               </div>
-            </div>
-            <div data-reveal="right" className="text-xs font-mono text-zinc-500 max-w-xs text-left md:text-right">
+            </ScrollReveal>
+            <ScrollReveal direction="right" className="text-xs font-mono text-zinc-500 max-w-xs text-left md:text-right">
               <div>𝑽𝑨𝑳𝑼𝑬𝑺: <span className="text-[#FF6A00] font-bold">𝑯𝑶𝑵𝑬𝑺𝑻 & 𝑽𝑬𝑹𝑰𝑭𝑰𝑨𝑩𝑳𝑬</span></div>
               <div>𝑵𝑶 𝑭𝑨𝑩𝑹𝑰𝑪𝑨𝑻𝑬𝑫 𝑴𝑬𝑻𝑹𝑰𝑪𝑺</div>
-            </div>
+            </ScrollReveal>
           </div>
 
           {/* 6 Feature Blocks */}
@@ -822,10 +841,13 @@ export const ServicesPage: React.FC<ServicesPageProps> = ({
             {whyWorkWithMe.map((item, index) => {
               const IconComp = item.icon;
               return (
-                <div
+                <motion.div
                   key={item.title}
-                  data-reveal="up"
-                  data-reveal-delay={`${index * 80}`}
+                  variants={slideUpVariants}
+                  initial="hidden"
+                  whileInView="visible"
+                  viewport={VIEWPORT_CONFIG}
+                  transition={{ duration: 0.55, ease: EASE_SMOOTH, delay: (index % 3) * 0.07 }}
                   className="group bg-white border border-zinc-200/90 hover:border-[#FF6A00] rounded-2xl p-6 transition-all duration-300 shadow-2xs hover:shadow-sm"
                 >
                   <div className="w-10 h-10 rounded-xl bg-orange-50 border border-[#FF6A00]/30 flex items-center justify-center text-[#FF6A00] mb-4 group-hover:bg-[#FF6A00] group-hover:text-black transition-colors">
@@ -837,7 +859,7 @@ export const ServicesPage: React.FC<ServicesPageProps> = ({
                   <p className="font-sans-modern text-xs sm:text-sm text-zinc-600 leading-relaxed">
                     {item.description}
                   </p>
-                </div>
+                </motion.div>
               );
             })}
           </div>
@@ -856,7 +878,7 @@ export const ServicesPage: React.FC<ServicesPageProps> = ({
           
           {/* Header */}
           <div className="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-4">
-            <div data-reveal="left">
+            <ScrollReveal direction="left">
               <div className="flex items-center gap-2 text-xs font-mono text-zinc-600 mb-2 tracking-wider font-semibold">
                 <span className="w-2 h-2 rounded-full bg-[#FF6A00] animate-pulse shadow-[0_0_6px_#FF6A00]" />
                 <span>𝑺𝑬𝑪𝑻𝑰𝑶𝑵 <span className="text-[#FF6A00] font-bold">07</span> // 𝑽𝑬𝑹𝑰𝑭𝑰𝑬𝑫 𝑾𝑶𝑹𝑲 𝑬𝑿𝑨𝑴𝑷𝑳𝑬𝑺</span>
@@ -868,8 +890,8 @@ export const ServicesPage: React.FC<ServicesPageProps> = ({
                 </h2>
                 <div className="mt-2.5 h-[3px] w-24 bg-gradient-to-r from-[#FF6A00] to-[#FFA726] rounded-full shadow-[0_0_8px_#FF6A00]" />
               </div>
-            </div>
-            <div data-reveal="right" className="text-xs font-mono text-zinc-500 max-w-xs text-left md:text-right">
+            </ScrollReveal>
+            <ScrollReveal direction="right" className="text-xs font-mono text-zinc-500 max-w-xs text-left md:text-right">
               <div>𝑳𝑰𝑽𝑬 𝑩𝑼𝑰𝑳𝑫𝑺: <span className="text-[#FF6A00] font-bold">03 𝑽𝑬𝑹𝑰𝑭𝑰𝑬𝑫</span></div>
               <button
                 onClick={onNavigateToProjects}
@@ -878,16 +900,19 @@ export const ServicesPage: React.FC<ServicesPageProps> = ({
                 <span>𝑽𝒊𝒆𝒘 𝑭𝒖𝒍𝒍 𝑷𝒓𝒐𝒋𝒆𝒄𝒕𝒔 𝑨𝒓𝒄𝒉𝒊𝒗𝒆</span>
                 <ArrowRight className="w-3 h-3" />
               </button>
-            </div>
+            </ScrollReveal>
           </div>
 
           {/* 3 Featured Project Cards */}
           <div className="space-y-8">
             {featuredProjects.map((project, idx) => (
-              <div
+              <motion.div
                 key={project.number}
-                data-reveal="up"
-                data-reveal-delay={`${idx * 100}`}
+                variants={slideUpVariants}
+                initial="hidden"
+                whileInView="visible"
+                viewport={VIEWPORT_CONFIG}
+                transition={{ duration: 0.55, ease: EASE_SMOOTH, delay: idx * 0.08 }}
                 className="group relative bg-white border border-zinc-200/90 hover:border-[#FF6A00] rounded-2xl overflow-hidden transition-all duration-300 shadow-2xs hover:shadow-md"
               >
                 <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
@@ -964,7 +989,7 @@ export const ServicesPage: React.FC<ServicesPageProps> = ({
                   </div>
 
                 </div>
-              </div>
+              </motion.div>
             ))}
           </div>
 
@@ -982,7 +1007,7 @@ export const ServicesPage: React.FC<ServicesPageProps> = ({
           
           {/* Header */}
           <div className="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-4">
-            <div data-reveal="left">
+            <ScrollReveal direction="left">
               <div className="flex items-center gap-2 text-xs font-mono text-zinc-600 mb-2 tracking-wider font-semibold">
                 <span className="w-2 h-2 rounded-full bg-[#FF6A00] animate-pulse shadow-[0_0_6px_#FF6A00]" />
                 <span>𝑺𝑬𝑪𝑻𝑰𝑶𝑵 <span className="text-[#FF6A00] font-bold">08</span> // 𝑪𝑳𝑨𝑹𝑰𝑭𝑰𝑪𝑨𝑻𝑰𝑶𝑵𝑺</span>
@@ -994,11 +1019,11 @@ export const ServicesPage: React.FC<ServicesPageProps> = ({
                 </h2>
                 <div className="mt-2.5 h-[3px] w-24 bg-gradient-to-r from-[#FF6A00] to-[#FFA726] rounded-full shadow-[0_0_8px_#FF6A00]" />
               </div>
-            </div>
-            <div data-reveal="right" className="text-xs font-mono text-zinc-500 max-w-xs text-left md:text-right">
+            </ScrollReveal>
+            <ScrollReveal direction="right" className="text-xs font-mono text-zinc-500 max-w-xs text-left md:text-right">
               <div>𝑯𝑶𝑵𝑬𝑺𝑻 𝑬𝑿𝑷𝑬𝑪𝑻𝑨𝑻𝑰𝑶𝑵𝑺: <span className="text-[#FF6A00] font-bold">𝑨𝑪𝑪𝑬𝑺𝑺𝑰𝑩𝑳𝑬 𝑸&𝑨</span></div>
               <div>𝑲𝑬𝒀𝑩𝑶𝑨𝑹𝑫 𝑵𝑨𝑽𝑰𝑮𝑨𝑩𝑳𝑬</div>
-            </div>
+            </ScrollReveal>
           </div>
 
           {/* Accordion List */}
@@ -1006,10 +1031,13 @@ export const ServicesPage: React.FC<ServicesPageProps> = ({
             {faqs.map((faq, index) => {
               const isOpen = openFaqIndex === index;
               return (
-                <div
+                <motion.div
                   key={index}
-                  data-reveal="up"
-                  data-reveal-delay={`${index * 60}`}
+                  variants={slideUpVariants}
+                  initial="hidden"
+                  whileInView="visible"
+                  viewport={VIEWPORT_CONFIG}
+                  transition={{ duration: 0.5, ease: EASE_SMOOTH, delay: index * 0.06 }}
                   className={`border rounded-2xl transition-all overflow-hidden ${
                     isOpen 
                       ? 'border-[#FF6A00] bg-orange-50/20 shadow-xs' 
@@ -1046,7 +1074,7 @@ export const ServicesPage: React.FC<ServicesPageProps> = ({
                       {faq.a}
                     </div>
                   )}
-                </div>
+                </motion.div>
               );
             })}
           </div>
@@ -1063,7 +1091,7 @@ export const ServicesPage: React.FC<ServicesPageProps> = ({
       >
         <div className="w-full max-w-[1600px] mx-auto rounded-[28px] sm:rounded-[36px] lg:rounded-[42px] bg-zinc-950 text-white border border-zinc-800 shadow-[0_20px_60px_rgba(0,0,0,0.3)] overflow-hidden py-16 sm:py-20 px-4 sm:px-8 xl:px-14 relative">
           
-          <div className="relative z-10 max-w-3xl mx-auto text-center space-y-6">
+          <ScrollReveal direction="center" className="relative z-10 max-w-3xl mx-auto text-center space-y-6">
             
             <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-orange-500/10 border border-[#FF6A00]/40 text-[#FF6A00] text-xs font-mono font-bold tracking-wider uppercase">
               <span className="w-2 h-2 rounded-full bg-[#FF6A00] animate-pulse" />
@@ -1123,7 +1151,7 @@ export const ServicesPage: React.FC<ServicesPageProps> = ({
               </a>
             </div>
 
-          </div>
+          </ScrollReveal>
 
         </div>
       </section>

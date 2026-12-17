@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { PERSONAL_INFO } from '../data/portfolioData';
 import { sound } from '../utils/audio';
+import { ScrollReveal } from './MotionPrimitives';
 import { ArrowUp, Volume2, VolumeX } from 'lucide-react';
 import { 
   FaGithub, 
@@ -29,7 +30,7 @@ export const Footer: React.FC<FooterProps> = ({ onScrollToTop }) => {
         <div className="w-full flex flex-col md:flex-row items-center justify-between gap-6">
           
           {/* Brand & Identity */}
-          <div data-reveal="left" className="flex items-center gap-3 shrink-0">
+          <ScrollReveal direction="left" className="flex items-center gap-3 shrink-0">
             <div className="w-10 h-10 shrink-0 rounded-xl bg-black text-[#FF6A00] border border-[#FF6A00]/40 flex items-center justify-center font-sans-modern font-black text-sm shadow-[0_0_8px_rgba(255,106,0,0.25)]">
               VB
             </div>
@@ -41,10 +42,10 @@ export const Footer: React.FC<FooterProps> = ({ onScrollToTop }) => {
                 FULL-STACK DEVELOPER // NAVGURUKUL
               </div>
             </div>
-          </div>
+          </ScrollReveal>
 
           {/* Central System Status */}
-          <div data-reveal="up" className="flex flex-wrap items-center justify-center gap-x-3 gap-y-1.5 text-xs font-mono text-zinc-300">
+          <ScrollReveal direction="center" delay={0.08} className="flex flex-wrap items-center justify-center gap-x-3 gap-y-1.5 text-xs font-mono text-zinc-300">
             <span className="flex items-center gap-1.5 text-white font-semibold">
               <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse shadow-[0_0_6px_#10B981]" />
               STATUS: ACTIVE
@@ -53,10 +54,10 @@ export const Footer: React.FC<FooterProps> = ({ onScrollToTop }) => {
             <span>𝑳𝑶𝑪𝑨𝑻𝑰𝑶𝑵: 𝑰𝑵𝑫𝑰𝑨</span>
             <span className="text-zinc-700">/</span>
             <span className="text-[#FF6A00] font-semibold">{PERSONAL_INFO.availability}</span>
-          </div>
+          </ScrollReveal>
 
           {/* Quick Actions, Socials & Back to Top */}
-          <div data-reveal="right" className="flex flex-wrap items-center justify-center gap-2 sm:gap-2.5">
+          <ScrollReveal direction="right" delay={0.12} className="flex flex-wrap items-center justify-center gap-2 sm:gap-2.5">
             {/* Instagram */}
             <a
               href="https://www.instagram.com/vicky_bhelave"
@@ -138,18 +139,18 @@ export const Footer: React.FC<FooterProps> = ({ onScrollToTop }) => {
               <span>TOP</span>
               <ArrowUp className="w-3.5 h-3.5" />
             </button>
-          </div>
+          </ScrollReveal>
 
         </div>
 
-        <div className="w-full mt-8 pt-6 border-t border-zinc-800/80 flex flex-col sm:flex-row items-center justify-between text-[11px] font-mono text-zinc-400 gap-2">
+        <ScrollReveal direction="up" delay={0.14} className="w-full mt-8 pt-6 border-t border-zinc-800/80 flex flex-col sm:flex-row items-center justify-between text-[11px] font-mono text-zinc-400 gap-2">
           <div>
             PORTFOLIO ARCHITECTURE // BUILT WITH REACT 19 & TAILWIND CSS
           </div>
           <div>
             © {new Date().getFullYear()} {PERSONAL_INFO.name}. ALL RIGHTS RESERVED.
           </div>
-        </div>
+        </ScrollReveal>
       </div>
     </footer>
   );

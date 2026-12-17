@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { PERSONAL_INFO } from '../data/portfolioData';
 import { sound } from '../utils/audio';
+import { ScrollReveal } from './MotionPrimitives';
 import {
   Phone,
   MessageCircle,
@@ -190,7 +191,7 @@ export const Contact: React.FC = () => {
           <div className="lg:col-span-5 bg-[#EAEAEA] p-4 sm:p-6 lg:p-7 flex flex-col justify-between relative">
             
             {/* The Main Elevated Light Card */}
-            <div className="relative bg-[#D6D6D6] p-4 sm:p-5 lg:p-6 rounded-2xl sm:rounded-3xl border-b-[5px] border-[#FF4500] shadow-2xs">
+            <ScrollReveal direction="left" delay={0.08} className="relative bg-[#D6D6D6] p-4 sm:p-5 lg:p-6 rounded-2xl sm:rounded-3xl border-b-[5px] border-[#FF4500] shadow-2xs">
               
               {/* Floating Rotated Orange Diamond near Top-Right */}
               <div 
@@ -362,10 +363,10 @@ export const Contact: React.FC = () => {
 
               </div>
 
-            </div>
+            </ScrollReveal>
 
             {/* Bottom Row: Note + Curly Hand-Drawn Arrow + Social Icons */}
-            <div className="mt-4 pt-1 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
+            <ScrollReveal direction="up" delay={0.14} className="mt-4 pt-1 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
               
               <div className="flex items-center gap-2">
                 {/* Note */}
@@ -445,7 +446,7 @@ export const Contact: React.FC = () => {
                 </a>
               </div>
 
-            </div>
+            </ScrollReveal>
 
           </div>
 
@@ -489,7 +490,7 @@ export const Contact: React.FC = () => {
               </div>
             )}
 
-            <div>
+            <ScrollReveal direction="right" delay={0.12}>
               {/* Heading */}
               <h3 className="text-xl sm:text-2xl font-semibold text-white tracking-tight mb-4 sm:mb-5 font-sans-modern">
                 Send Me A Message
@@ -639,16 +640,16 @@ export const Contact: React.FC = () => {
                 </div>
 
               </form>
-            </div>
+            </ScrollReveal>
 
             {/* Quick Status Bar */}
-            <div className="mt-5 pt-3 border-t border-zinc-800/80 flex items-center justify-between text-[11px] font-mono text-zinc-500">
+            <ScrollReveal direction="up" delay={0.18} className="mt-5 pt-3 border-t border-zinc-800/80 flex items-center justify-between text-[11px] font-mono text-zinc-500">
               <div className="flex items-center gap-2">
                 <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" />
                 <span>𝑰𝒏𝒃𝒐𝒙 𝑨𝒄𝒕𝒊𝒗𝒆 • 𝑹𝒆𝒑𝒍𝒊𝒆𝒔 𝒊𝒏 &𝒍𝒕; 24𝒉</span>
               </div>
               <span className="text-zinc-400">𝒃𝒉𝒆𝒍𝒂𝒗𝒆𝒗𝒊𝒄𝒌𝒚66@𝒈𝒎𝒂𝒊𝒍.𝒄𝒐𝒎</span>
-            </div>
+            </ScrollReveal>
 
           </div>
 

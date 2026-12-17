@@ -1,4 +1,11 @@
 import React, { useState } from 'react';
+import { motion } from 'motion/react';
+import {
+  EASE_SMOOTH,
+  ScrollReveal,
+  VIEWPORT_CONFIG,
+  slideUpVariants
+} from './MotionPrimitives';
 import {
   SiReact,
   SiTailwindcss,
@@ -293,17 +300,17 @@ export const Skills: React.FC = () => {
         {/* Section Header */}
         <div className="w-full mb-10">
           {/* Section Header - Only SKILLS */}
-          <div className="pb-6 border-b border-zinc-200/80" data-reveal="left">
+          <ScrollReveal direction="center" className="pb-6 border-b border-zinc-200/80">
             <div className="relative inline-block">
               <h2 className="text-3xl sm:text-5xl font-black font-sans-modern text-zinc-900 tracking-tight">
                 SKILLS
               </h2>
               <div className="mt-2.5 h-[3px] w-24 bg-gradient-to-r from-[#FF6A00] to-[#FFA726] rounded-full shadow-[0_0_8px_#FF6A00]" />
             </div>
-          </div>
+          </ScrollReveal>
 
           {/* Interactive Filter Tabs & Search Controls */}
-          <div className="mt-6 flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-4 bg-white/80 backdrop-blur-xs p-3 rounded-2xl border border-zinc-200/80 shadow-2xs">
+          <ScrollReveal direction="up" delay={0.08} className="mt-6 flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-4 bg-white/80 backdrop-blur-xs p-3 rounded-2xl border border-zinc-200/80 shadow-2xs">
             
             {/* Category Filter Tabs: All, Full Stack, Tools & Deployment */}
             <div className="flex flex-wrap items-center gap-2">
@@ -356,7 +363,7 @@ export const Skills: React.FC = () => {
               )}
             </div>
 
-          </div>
+          </ScrollReveal>
         </div>
 
         {/* =========================================================================
@@ -365,10 +372,17 @@ export const Skills: React.FC = () => {
         <div className="w-full">
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6">
             {visibleSkills.map((item, index) => (
-              <div
+              <motion.div
                 key={item.id}
-                data-reveal="up"
-                data-reveal-delay={`${(index % 4) * 80}`}
+                variants={slideUpVariants}
+                initial="hidden"
+                whileInView="visible"
+                viewport={VIEWPORT_CONFIG}
+                transition={{
+                  duration: 0.52,
+                  ease: EASE_SMOOTH,
+                  delay: (index % 4) * 0.06
+                }}
                 className="group relative bg-white rounded-2xl px-5 sm:px-6 py-5 min-h-[84px] sm:min-h-[92px] shadow-[0_10px_25px_-4px_rgba(0,0,0,0.06),0_4px_10px_-2px_rgba(0,0,0,0.04)] hover:shadow-[0_18px_36px_-6px_rgba(0,0,0,0.12),0_6px_14px_rgba(0,0,0,0.06)] border border-zinc-100/80 hover:border-zinc-200/90 transition-all duration-300 hover:-translate-y-1.5 flex items-center cursor-pointer select-none"
               >
                 {/* Left Side: Brand Icon */}
@@ -389,7 +403,7 @@ export const Skills: React.FC = () => {
 
                 {/* Right Side: Symmetry balance spacer */}
                 <div className="w-11 sm:w-12 shrink-0 pointer-events-none" aria-hidden="true" />
-              </div>
+              </motion.div>
             ))}
           </div>
 

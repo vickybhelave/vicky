@@ -1,5 +1,12 @@
 import React from 'react';
+import { motion } from 'motion/react';
 import { WHAT_I_DO_DATA, HOMEPAGE_HIGHLIGHTS } from '../data/portfolioData';
+import {
+  EASE_SMOOTH,
+  ScrollReveal,
+  VIEWPORT_CONFIG,
+  slideUpVariants
+} from './MotionPrimitives';
 import { 
   ArrowRight, 
   Code2, 
@@ -147,7 +154,7 @@ export const WhatIDo: React.FC<WhatIDoProps> = ({
       <div className="w-full max-w-[1600px] mx-auto rounded-[28px] sm:rounded-[36px] lg:rounded-[42px] bg-white text-zinc-900 border border-zinc-300/80 shadow-[0_12px_40px_rgba(0,0,0,0.06)] overflow-hidden py-14 sm:py-18 px-4 sm:px-8 xl:px-14 relative space-y-16">
         
         {/* Section Heading */}
-        <div data-reveal="up" className="text-center space-y-4 max-w-3xl mx-auto">
+        <ScrollReveal direction="center" className="text-center space-y-4 max-w-3xl mx-auto">
           
           {/* Soft Pill Badge: "WHAT I DO" */}
           <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-zinc-50 border border-zinc-200 text-zinc-900 text-xs font-sans-modern font-semibold tracking-wide shadow-2xs">
@@ -168,16 +175,19 @@ export const WhatIDo: React.FC<WhatIDoProps> = ({
           <p className="text-base sm:text-lg text-zinc-600 font-sans-modern font-normal leading-relaxed max-w-2xl mx-auto pt-2">
             From intuitive responsive user interfaces to scalable cloud backends, real-time messaging systems, and AI-accelerated workflows.
           </p>
-        </div>
+        </ScrollReveal>
 
         {/* 4 Feature Cards Grid */}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
           {WHAT_I_DO_DATA.map((item, index) => {
             return (
-              <div
+              <motion.div
                 key={item.id}
-                data-reveal="up"
-                data-reveal-delay={String(index * 100)}
+                variants={slideUpVariants}
+                initial="hidden"
+                whileInView="visible"
+                viewport={VIEWPORT_CONFIG}
+                transition={{ duration: 0.55, ease: EASE_SMOOTH, delay: index * 0.08 }}
                 className="group relative flex flex-col justify-between p-7 rounded-2xl bg-white hover:bg-zinc-50 border border-zinc-200 hover:border-zinc-900 transition-all duration-300 shadow-2xs hover:shadow-2xl hover:shadow-black/20 hover:-translate-y-2 cursor-pointer"
               >
                 {/* Card Header: Icon + Number Pill */}
@@ -232,13 +242,13 @@ export const WhatIDo: React.FC<WhatIDoProps> = ({
                     <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
                   </button>
                 </div>
-              </div>
+              </motion.div>
             );
           })}
         </div>
 
         {/* 4 Pillars Highlight Bar (Clean Floating Stats Card) */}
-        <div data-reveal="up" className="rounded-2xl p-7 sm:p-9 bg-white border border-zinc-200 shadow-xs">
+        <ScrollReveal direction="up" className="rounded-2xl p-7 sm:p-9 bg-white border border-zinc-200 shadow-xs">
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 divide-y sm:divide-y-0 sm:divide-x divide-zinc-200">
             {HOMEPAGE_HIGHLIGHTS.map((high, idx) => (
               <div 
@@ -258,11 +268,12 @@ export const WhatIDo: React.FC<WhatIDoProps> = ({
               </div>
             ))}
           </div>
-        </div>
+        </ScrollReveal>
 
         {/* Quick Connection Banner */}
-        <div 
-          data-reveal="up"
+        <ScrollReveal
+          direction="up"
+          delay={0.08}
           className="rounded-2xl p-8 sm:p-10 bg-zinc-900 text-white border border-zinc-800 shadow-md flex flex-col md:flex-row items-center justify-between gap-6"
         >
           <div className="space-y-2 text-center md:text-left">
@@ -293,7 +304,7 @@ export const WhatIDo: React.FC<WhatIDoProps> = ({
               <span>𝑮𝑬𝑻 𝑰𝑵 𝑻𝑶𝑼𝑪𝑯</span>
             </button>
           </div>
-        </div>
+        </ScrollReveal>
 
       </div>
     </section>

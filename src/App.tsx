@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from 'react';
+import { MotionConfig } from 'motion/react';
 import { Navbar } from './components/Navbar';
 import { Hero } from './components/Hero';
 import { About } from './components/About';
@@ -15,7 +16,6 @@ import { CursorGlow } from './components/CursorGlow';
 import { ScrollProgressBar } from './components/ScrollProgressBar';
 import { AdminDashboard } from './components/AdminDashboard';
 import { sound } from './utils/audio';
-import { useScrollReveal } from './hooks/useScrollReveal';
 import { useUnicodeBoldItalicText, toBoldItalicSerif } from './utils/unicodeFont';
 import { applyPortfolioSnapshot } from './data/portfolioData';
 
@@ -77,9 +77,6 @@ export default function App() {
   const [currentView, setCurrentView] = useState<'home' | 'services'>(getInitialRoute);
   const [activeSection, setActiveSection] = useState(() => (getInitialRoute() === 'services' ? 'services' : 'hero'));
   const [ripples, setRipples] = useState<ClickRipple[]>([]);
-
-  // Activate recurring scroll reveal observer system
-  useScrollReveal();
 
   // Dynamic SEO Title and Meta Description update
   useEffect(() => {
@@ -245,6 +242,7 @@ export default function App() {
   }, [currentView]);
 
   return (
+    <MotionConfig reducedMotion="user">
     <div className="min-h-screen bg-[#ebedf2] text-zinc-900 relative selection:bg-[#FF6A00] selection:text-white overflow-x-hidden">
       {/* Scroll Progress Bar at very top */}
       <ScrollProgressBar />
@@ -318,5 +316,6 @@ export default function App() {
         />
       </div>
     </div>
+    </MotionConfig>
   );
 }

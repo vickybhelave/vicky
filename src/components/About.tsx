@@ -3,6 +3,7 @@ import { Download, Eye, ArrowRight } from 'lucide-react';
 import { FaLinkedinIn, FaGithub, FaInstagram, FaWhatsapp } from 'react-icons/fa6';
 import { SiGmail } from 'react-icons/si';
 import { PERSONAL_INFO } from '../data/portfolioData';
+import { ScrollReveal, StaggerContainer, StaggerItem } from './MotionPrimitives';
 
 interface AboutProps {
   onNavigateToProjects?: () => void;
@@ -15,21 +16,21 @@ export const About: React.FC<AboutProps> = ({ onNavigateToProjects, onNavigateTo
       <div className="w-full max-w-[1600px] mx-auto rounded-[28px] sm:rounded-[36px] lg:rounded-[42px] bg-white text-zinc-900 border border-zinc-300/80 shadow-[0_12px_40px_rgba(0,0,0,0.06)] overflow-hidden py-14 sm:py-18 px-4 sm:px-8 xl:px-14">
         
         {/* Section Header - Only ABOUT ME */}
-        <div className="mb-10" data-reveal="left">
+        <ScrollReveal direction="center" className="mb-10">
           <div className="relative inline-block">
             <h2 className="text-3xl sm:text-5xl font-black font-sans-modern text-zinc-900 tracking-tight">
               ABOUT ME
             </h2>
             <div className="mt-2.5 h-[3px] w-24 bg-gradient-to-r from-[#FF6A00] to-[#FFA726] rounded-full shadow-[0_0_8px_#FF6A00]" />
           </div>
-        </div>
+        </ScrollReveal>
 
         {/* Profile Content Shell */}
-        <div data-reveal="up" className="border border-zinc-200 bg-white rounded-2xl p-6 sm:p-10 lg:p-12 shadow-xs">
+        <ScrollReveal direction="up" className="border border-zinc-200 bg-white rounded-2xl p-6 sm:p-10 lg:p-12 shadow-xs">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 xl:gap-12 items-start">
 
             {/* Left Column: About Me Bio and Details */}
-            <div className="lg:col-span-7 xl:col-span-7 space-y-6">
+            <ScrollReveal direction="left" delay={0.08} className="lg:col-span-7 xl:col-span-7 space-y-6">
 
               <div className="space-y-4 text-base sm:text-lg font-sans-modern text-zinc-700 leading-relaxed">
                 <p>
@@ -69,45 +70,45 @@ export const About: React.FC<AboutProps> = ({ onNavigateToProjects, onNavigateTo
                   )}
                 </div>
               )}
-            </div>
+            </ScrollReveal>
 
             {/* Right Column: Stats & Resume Buttons (Centered horizontally & vertically) */}
-            <div className="lg:col-span-5 xl:col-span-5 flex flex-col items-center justify-center text-center self-center space-y-7 pt-4 lg:pt-0 lg:pl-4 xl:pl-8">
+            <ScrollReveal direction="right" delay={0.12} className="lg:col-span-5 xl:col-span-5 flex flex-col items-center justify-center text-center self-center space-y-7 pt-4 lg:pt-0 lg:pl-4 xl:pl-8">
               
               {/* 3 Metric Counters in a row - Centered */}
-              <div className="grid grid-cols-3 gap-4 sm:gap-8 items-start justify-center text-center w-full max-w-md mx-auto">
+              <StaggerContainer staggerDelay={0.09} className="grid grid-cols-3 gap-4 sm:gap-8 items-start justify-center text-center w-full max-w-md mx-auto">
                 
                 {/* Metric 1: 4+ Months experience */}
-                <div className="flex flex-col items-center text-center">
+                <StaggerItem direction="up" className="flex flex-col items-center text-center">
                   <div className="text-3xl sm:text-4xl lg:text-5xl font-black text-zinc-900 tracking-tight font-sans-modern leading-none">
                     4+
                   </div>
                   <div className="text-xs sm:text-sm font-medium text-zinc-500 mt-2.5 leading-snug">
                     Months<br />experience
                   </div>
-                </div>
+                </StaggerItem>
 
                 {/* Metric 2: 20+ Projects completed */}
-                <div className="flex flex-col items-center text-center">
+                <StaggerItem direction="up" className="flex flex-col items-center text-center">
                   <div className="text-3xl sm:text-4xl lg:text-5xl font-black text-zinc-900 tracking-tight font-sans-modern leading-none">
                     20+
                   </div>
                   <div className="text-xs sm:text-sm font-medium text-zinc-500 mt-2.5 leading-snug">
                     Projects<br />completed
                   </div>
-                </div>
+                </StaggerItem>
 
                 {/* Metric 3: 15+ Skills mastered */}
-                <div className="flex flex-col items-center text-center">
+                <StaggerItem direction="up" className="flex flex-col items-center text-center">
                   <div className="text-3xl sm:text-4xl lg:text-5xl font-black text-zinc-900 tracking-tight font-sans-modern leading-none">
                     15+
                   </div>
                   <div className="text-xs sm:text-sm font-medium text-zinc-500 mt-2.5 leading-snug">
                     Skills<br />mastered
                   </div>
-                </div>
+                </StaggerItem>
 
-              </div>
+              </StaggerContainer>
 
               {/* Resume Action Buttons - Centered in ONE line */}
               <div className="pt-2 flex flex-row items-center justify-center gap-2.5 sm:gap-3 w-full">
@@ -196,10 +197,10 @@ export const About: React.FC<AboutProps> = ({ onNavigateToProjects, onNavigateTo
                 </a>
               </div>
 
-            </div>
+            </ScrollReveal>
 
           </div>
-        </div>
+        </ScrollReveal>
 
       </div>
     </section>

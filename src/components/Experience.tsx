@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { EXPERIENCE_DATA } from '../data/portfolioData';
+import { ScrollReveal, StaggerContainer, StaggerItem } from './MotionPrimitives';
 import {
   Briefcase,
   Calendar,
@@ -61,7 +62,7 @@ export const Experience: React.FC = () => {
 
           {/* Section Header */}
           <div className="flex flex-col md:flex-row md:items-end justify-between mb-6 pb-4 border-b border-zinc-200 gap-3">
-            <div data-reveal="left">
+            <ScrollReveal direction="left">
               <div className="flex items-center gap-2 text-[11px] font-mono text-zinc-600 mb-1.5 tracking-wider font-semibold">
                 <span className="w-2 h-2 rounded-full bg-[#FF6A00] animate-pulse shadow-[0_0_6px_#FF6A00]" />
                 <span>𝑺𝑬𝑪𝑻𝑶𝑹 <span className="text-[#FF6A00] font-bold">06</span> // 𝑪𝑨𝑹𝑬𝑬𝑹 & 𝑾𝑶𝑹𝑲 𝑬𝑿𝑷𝑬𝑹𝑰𝑬𝑵𝑪𝑬</span>
@@ -74,23 +75,23 @@ export const Experience: React.FC = () => {
                 {/* Accent Line */}
                 <div className="mt-2 h-[3px] w-24 bg-gradient-to-r from-[#FF6A00] to-[#FFA726] rounded-full shadow-[0_0_8px_#FF6A00]" />
               </div>
-            </div>
+            </ScrollReveal>
 
-            <div data-reveal="right" className="text-[11px] font-mono text-zinc-500 max-w-xs text-left md:text-right">
+            <ScrollReveal direction="right" className="text-[11px] font-mono text-zinc-500 max-w-xs text-left md:text-right">
               <div>𝑨𝑪𝑻𝑰𝑽𝑬 𝑬𝑵𝑮𝑨𝑮𝑬𝑴𝑬𝑵𝑻: <span className="text-[#FF6A00] font-bold">𝑺𝑫𝑬 𝑰𝑵𝑻𝑬𝑹𝑵𝑺𝑯𝑰𝑷</span></div>
               <div>𝑬𝑵𝑽𝑰𝑹𝑶𝑵𝑴𝑬𝑵𝑻: 𝑷𝑹𝑶𝑫𝑼𝑪𝑻𝑰𝑶𝑵 𝑫𝑬𝑷𝑳𝑶𝒀𝑴𝑬𝑵𝑻𝑺</div>
-            </div>
+            </ScrollReveal>
           </div>
 
           {/* Single Verified Professional Experience Card */}
-          <div data-reveal="up" className="relative p-5 sm:p-7 bg-white border border-zinc-200/90 hover:border-[#FF6A00] rounded-2xl transition-all duration-300 shadow-xs hover:shadow-[0_16px_36px_-6px_rgba(255,106,0,0.2),0_6px_16px_rgba(0,0,0,0.04)] group overflow-hidden">
+          <ScrollReveal direction="up" delay={0.08} className="relative p-5 sm:p-7 bg-white border border-zinc-200/90 hover:border-[#FF6A00] rounded-2xl transition-all duration-300 shadow-xs hover:shadow-[0_16px_36px_-6px_rgba(255,106,0,0.2),0_6px_16px_rgba(0,0,0,0.04)] group overflow-hidden">
 
             {/* Subtle top glow line */}
             <div className="absolute top-0 left-0 right-0 h-[3px] bg-gradient-to-r from-transparent via-[#FF6A00] to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none" />
 
             {/* Header: Title, Company, Date & Mode */}
             <div className="flex flex-col md:flex-row md:items-start justify-between gap-3 border-b border-zinc-200 pb-4 mb-4">
-              <div className="space-y-1.5">
+              <ScrollReveal direction="left" delay={0.1} className="space-y-1.5">
                 <div className="flex items-center gap-2 text-[11px] font-mono text-zinc-600">
                   <Briefcase className="w-3.5 h-3.5 text-[#FF6A00]" />
                   <span className="font-semibold uppercase tracking-wider text-[#FF6A00]">𝑽𝑬𝑹𝑰𝑭𝑰𝑬𝑫 𝑾𝑶𝑹𝑲 𝑬𝑿𝑷𝑬𝑹𝑰𝑬𝑵𝑪𝑬</span>
@@ -121,10 +122,10 @@ export const Experience: React.FC = () => {
                     {exp.description}
                   </p>
                 )}
-              </div>
+              </ScrollReveal>
 
               {/* Date & Remote Tag */}
-              <div className="flex flex-col md:items-end text-[11px] font-mono shrink-0 gap-1.5">
+              <ScrollReveal direction="right" delay={0.12} className="flex flex-col md:items-end text-[11px] font-mono shrink-0 gap-1.5">
                 <span className="px-2.5 py-1 bg-orange-50/80 border border-[#FF6A00]/30 rounded-lg font-bold flex items-center gap-1.5 shadow-2xs text-[#FF6A00]">
                   <Calendar className="w-3.5 h-3.5 text-[#FF6A00]" />
                   <span>{exp.period}</span>
@@ -133,7 +134,7 @@ export const Experience: React.FC = () => {
                   <MapPin className="w-3 h-3 text-zinc-500" />
                   <span>{exp.location || exp.workMode}</span>
                 </span>
-              </div>
+              </ScrollReveal>
             </div>
 
             {/* Key Responsibilities */}
@@ -142,17 +143,18 @@ export const Experience: React.FC = () => {
                 Key Responsibilities ({exp.responsibilities.length} Points):
               </div>
 
-              <div className="space-y-2">
+              <StaggerContainer staggerDelay={0.07} className="space-y-2">
                 {(isExpanded ? exp.responsibilities : exp.responsibilities.slice(0, 3)).map((resp, idx) => (
-                  <div
+                  <StaggerItem
                     key={idx}
+                    direction="up"
                     className="px-3.5 py-2.5 bg-zinc-50 border border-zinc-200/90 rounded-xl hover:border-[#FF6A00]/50 transition-colors flex items-start gap-2.5 text-xs sm:text-sm font-sans-modern text-zinc-700 leading-snug"
                   >
                     <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0 mt-0.5" />
                     <span>{formatBullet(resp)}</span>
-                  </div>
+                  </StaggerItem>
                 ))}
-              </div>
+              </StaggerContainer>
             </div>
 
             {isExpanded && (
@@ -228,7 +230,7 @@ export const Experience: React.FC = () => {
               </button>
             </div>
 
-          </div>
+            </ScrollReveal>
 
         </div>
       </div>

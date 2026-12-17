@@ -2,6 +2,7 @@ import React, { useState, useEffect, useRef } from 'react';
 import { CERTIFICATES_DATA } from '../data/portfolioData';
 import { CertificateItem } from '../types';
 import { ImageLightboxModal } from './ImageLightboxModal';
+import { ScrollReveal } from './MotionPrimitives';
 import { Award, ShieldCheck, ExternalLink, Maximize2, ChevronLeft, ChevronRight } from 'lucide-react';
 
 export const Certificates: React.FC = () => {
@@ -85,16 +86,16 @@ export const Certificates: React.FC = () => {
         <div className="w-full">
         
         {/* Section Header - Only CERTIFICATES + Slide Counter */}
-        <div className="mb-10 flex items-end justify-between gap-4 flex-wrap" data-reveal="left">
-          <div className="relative inline-block">
+        <div className="mb-10 flex items-end justify-between gap-4 flex-wrap">
+          <ScrollReveal direction="left" className="relative inline-block">
             <h2 className="text-3xl sm:text-5xl font-black font-sans-modern text-zinc-900 tracking-tight">
               CERTIFICATES
             </h2>
             <div className="mt-2.5 h-[3px] w-24 bg-gradient-to-r from-[#FF6A00] to-[#FFA726] rounded-full shadow-[0_0_8px_#FF6A00]" />
-          </div>
+          </ScrollReveal>
 
           {total > 1 && (
-            <div className="flex items-center gap-2 text-xs font-mono text-zinc-600">
+            <ScrollReveal direction="right" className="flex items-center gap-2 text-xs font-mono text-zinc-600">
               <button
                 type="button"
                 onClick={handlePrev}
@@ -116,12 +117,14 @@ export const Certificates: React.FC = () => {
               >
                 <ChevronRight className="w-4 h-4" />
               </button>
-            </div>
+            </ScrollReveal>
           )}
         </div>
 
         {/* Single-View Certificate Carousel */}
-        <div
+        <ScrollReveal
+          direction="up"
+          delay={0.08}
           className="relative sm:px-12"
           onMouseEnter={() => setIsHovered(true)}
           onMouseLeave={() => setIsHovered(false)}
@@ -287,7 +290,7 @@ export const Certificates: React.FC = () => {
             </div>
           </div>
 
-        </div>
+        </ScrollReveal>
 
         </div>
       </div>
