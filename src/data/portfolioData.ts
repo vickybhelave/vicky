@@ -40,7 +40,7 @@ export const PERSONAL_INFO = {
   availability: "𝑨𝑽𝑨𝑰𝑳𝑨𝑩𝑳𝑬 𝑭𝑶𝑹 𝑰𝑵𝑻𝑬𝑹𝑵𝑺𝑯𝑰𝑷𝑺",
   statusBadge: "𝑶𝑷𝑬𝑵 𝑻𝑶 𝑶𝑷𝑷𝑶𝑹𝑻𝑼𝑵𝑰𝑻𝑰𝑬𝑺",
   email: "bhelavevicky66@gmail.com",
-  github: "https://github.com/vickyb01",
+  github: "https://github.com/vickybhelave",
   linkedin: "https://linkedin.com/in/vickybhelave",
   resumeUrl: "/resume.pdf",
   heroGreeting: "Hello !",

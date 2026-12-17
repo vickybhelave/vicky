@@ -292,7 +292,7 @@ export const ServicesPage: React.FC<ServicesPageProps> = ({
       areas: "Full-stack development, authentication, database integration, messaging features, and application functionality.",
       technologies: ["React 19", "Node.js", "Express.js", "Socket.IO", "MongoDB", "Firebase", "WebRTC", "Google Gemini AI"],
       liveUrl: "https://calc-chat-ten.vercel.app/",
-      githubUrl: "https://github.com/BhelaveVicky/CalcChat",
+      githubUrl: "https://github.com/vickybhelave/calc-chat",
       image: "/src/assets/images/preview_calcchat_vault_1791614513466.jpg"
     },
     {

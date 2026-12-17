@@ -96,7 +96,7 @@ const defaultPortfolio = (): PortfolioState => ({
     role: 'Full Stack Developer',
     bioTagline: PERSONAL_INFO.bioTagline,
     email: PERSONAL_INFO.email || 'bhelavevicky66@gmail.com',
-    github: PERSONAL_INFO.github || 'https://github.com/vickyb01',
+    github: PERSONAL_INFO.github || 'https://github.com/vickybhelave',
     linkedin: PERSONAL_INFO.linkedin || 'https://linkedin.com/in/vickybhelave',
     resumeUrl: PERSONAL_INFO.resumeUrl || '/resume.pdf',
     heroGreeting: PERSONAL_INFO.heroGreeting || 'Hello !',

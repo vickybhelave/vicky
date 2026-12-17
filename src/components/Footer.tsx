@@ -97,7 +97,7 @@ export const Footer: React.FC<FooterProps> = ({ onScrollToTop, onOpenAdmin }) =>
 
             {/* GitHub */}
             <a
-              href={PERSONAL_INFO.github || 'https://github.com/vickyb01'}
+              href={PERSONAL_INFO.github || 'https://github.com/vickybhelave'}
               target="_blank"
               rel="noopener noreferrer"
               className="p-2.5 border border-zinc-800 bg-zinc-900 text-zinc-300 hover:text-white hover:border-zinc-500 hover:bg-zinc-800 rounded-xl transition-all hover:scale-105 shadow-2xs cursor-pointer"

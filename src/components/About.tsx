@@ -152,7 +152,7 @@ export const About: React.FC<AboutProps> = ({ onNavigateToProjects, onNavigateTo
 
                 {/* GitHub */}
                 <a
-                  href={PERSONAL_INFO.github || 'https://github.com/vickyb01'}
+                  href={PERSONAL_INFO.github || 'https://github.com/vickybhelave'}
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label="𝑮𝒊𝒕𝑯𝒖𝒃"

@@ -22,7 +22,7 @@ const DEFAULT_PORTFOLIO = {
     role: '𝑭𝑼𝑳𝑳-𝑺𝑻𝑨𝑪𝑲 𝑫𝑬𝑽𝑬𝑳𝑶𝑷𝑬𝑹',
     bioTagline: "𝑯𝒊, 𝑰'𝒎 𝑽𝒊𝒄𝒌𝒚 𝑩𝒉𝒆𝒍𝒂𝒗𝒆.",
     email: 'bhelavevicky66@gmail.com',
-    github: 'https://github.com/vickyb01',
+    github: 'https://github.com/vickybhelave',
     linkedin: 'https://linkedin.com/in/vickybhelave',
     resumeUrl: '/resume.pdf',
     heroGreeting: 'Hello !',
