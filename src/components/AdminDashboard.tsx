@@ -38,6 +38,9 @@ type PortfolioState = {
     linkedin: string;
     resumeUrl: string;
     portraitImage: string;
+    portraitZoom?: number;
+    portraitPosX?: number;
+    portraitPosY?: number;
     availability?: string;
   };
   theme: ThemeState;
@@ -69,7 +72,10 @@ const defaultPortfolio = (): PortfolioState => ({
     github: 'https://github.com/vickyb01',
     linkedin: 'https://linkedin.com/in/vickybhelave',
     resumeUrl: '/resume.pdf',
-    portraitImage: '/src/assets/images/vicky_hero_portrait.jpg',
+    portraitImage: '/src/assets/images/vicky_hero_portrait_2.jpg',
+    portraitZoom: 1.08,
+    portraitPosX: 54,
+    portraitPosY: 56,
     availability: 'AVAILABLE FOR INTERNSHIPS'
   },
   theme: {
@@ -247,7 +253,16 @@ export function AdminDashboard() {
     const pageRenderers: Record<AdminPage, React.ReactNode> = {
       home: (
         <div className="space-y-0">
-          <Hero onExploreWork={() => undefined} onContactMe={() => undefined} />
+          <Hero
+            onExploreWork={() => undefined}
+            onContactMe={() => undefined}
+            portraitOverride={{
+              image: portfolio.personalInfo.portraitImage,
+              zoom: portfolio.personalInfo.portraitZoom ?? 1.08,
+              posX: portfolio.personalInfo.portraitPosX ?? 54,
+              posY: portfolio.personalInfo.portraitPosY ?? 56
+            }}
+          />
           <About onNavigateToProjects={() => undefined} onNavigateToContact={() => undefined} />
           <Skills />
           <Projects />
@@ -276,12 +291,41 @@ export function AdminDashboard() {
   };
 
   const renderEditorPanel = () => {
-    const updatePersonal = (field: keyof PortfolioState['personalInfo'], value: string) => {
+    const updatePersonal = (field: keyof PortfolioState['personalInfo'], value: string | number) => {
       setPortfolio((prev) => ({ ...prev, personalInfo: { ...prev.personalInfo, [field]: value } }));
       setDirty(true);
     };
 
+    const handlePortraitUpload = async (event: React.ChangeEvent<HTMLInputElement>) => {
+      const file = event.target.files?.[0];
+      if (!file) return;
+      try {
+        setStatus('Uploading portrait image...');
+        const body = new FormData();
+        body.append('image', file);
+        const response = await fetch('/api/admin/upload', {
+          method: 'POST',
+          credentials: 'same-origin',
+          body
+        });
+        const data = await parseJsonResponse<{ ok?: boolean; url?: string; error?: string }>(response);
+        if (!response.ok || !data?.url) {
+          throw new Error(data?.error || 'Portrait upload failed.');
+        }
+        updatePersonal('portraitImage', data.url);
+        setStatus('Portrait uploaded. Click Save draft or Publish to keep.');
+      } catch (error) {
+        setStatus(error instanceof Error ? error.message : 'Portrait upload failed.');
+      } finally {
+        event.target.value = '';
+      }
+    };
+
     if (page === 'home') {
+      const zoom = Number(portfolio.personalInfo.portraitZoom ?? 1.08);
+      const posX = Number(portfolio.personalInfo.portraitPosX ?? 54);
+      const posY = Number(portfolio.personalInfo.portraitPosY ?? 56);
+
       return (
         <div className="space-y-4">
           <label className="block text-sm font-medium text-slate-700">
@@ -296,6 +340,159 @@ export function AdminDashboard() {
             Hero bio
             <textarea value={portfolio.personalInfo.bioTagline} onChange={(event) => updatePersonal('bioTagline', event.target.value)} rows={4} className="mt-1 w-full rounded-xl border border-slate-200 bg-slate-50 px-3 py-2" />
           </label>
+
+          {/* Hero Portrait Image & Framing Controls */}
+          <div className="rounded-2xl border border-slate-200 bg-slate-50 p-3.5 space-y-3">
+            <div className="flex items-center justify-between">
+              <span className="text-xs font-bold uppercase tracking-wider text-slate-700">
+                Hero Portrait Framing
+              </span>
+              <button
+                type="button"
+                onClick={() => {
+                  setPortfolio((prev) => ({
+                    ...prev,
+                    personalInfo: {
+                      ...prev.personalInfo,
+                      portraitZoom: 1.08,
+                      portraitPosX: 54,
+                      portraitPosY: 56
+                    }
+                  }));
+                  setDirty(true);
+                }}
+                className="text-[11px] font-semibold text-orange-600 hover:underline cursor-pointer"
+              >
+                Reset
+              </button>
+            </div>
+
+            {/* Live Crop Frame Preview */}
+            <div className="relative w-full aspect-[4/3.5] overflow-hidden rounded-xl border border-slate-300 bg-zinc-900">
+              <div
+                className="w-full h-full transition-transform duration-150"
+                style={{
+                  transform: `scale(${zoom})`,
+                  transformOrigin: `${posX}% ${posY}%`
+                }}
+              >
+                <img
+                  src={portfolio.personalInfo.portraitImage}
+                  alt="Hero Portrait Preview"
+                  className="w-full h-full object-cover"
+                  style={{ objectPosition: `${posX}% ${posY}%` }}
+                />
+              </div>
+            </div>
+
+            {/* Quick Presets */}
+            <div className="grid grid-cols-3 gap-1.5">
+              <button
+                type="button"
+                onClick={() => {
+                  setPortfolio((prev) => ({
+                    ...prev,
+                    personalInfo: { ...prev.personalInfo, portraitZoom: 1.08, portraitPosX: 54, portraitPosY: 56 }
+                  }));
+                  setDirty(true);
+                }}
+                className="rounded-lg border border-slate-200 bg-white px-2 py-1.5 text-[11px] font-semibold text-slate-700 hover:border-orange-400 hover:text-orange-600 cursor-pointer"
+              >
+                Balanced
+              </button>
+              <button
+                type="button"
+                onClick={() => {
+                  setPortfolio((prev) => ({
+                    ...prev,
+                    personalInfo: { ...prev.personalInfo, portraitZoom: 1.45, portraitPosX: 55, portraitPosY: 50 }
+                  }));
+                  setDirty(true);
+                }}
+                className="rounded-lg border border-slate-200 bg-white px-2 py-1.5 text-[11px] font-semibold text-slate-700 hover:border-orange-400 hover:text-orange-600 cursor-pointer"
+              >
+                Face Focus
+              </button>
+              <button
+                type="button"
+                onClick={() => {
+                  setPortfolio((prev) => ({
+                    ...prev,
+                    personalInfo: { ...prev.personalInfo, portraitZoom: 1.05, portraitPosX: 54, portraitPosY: 68 }
+                  }));
+                  setDirty(true);
+                }}
+                className="rounded-lg border border-slate-200 bg-white px-2 py-1.5 text-[11px] font-semibold text-slate-700 hover:border-orange-400 hover:text-orange-600 cursor-pointer"
+              >
+                Upper Body
+              </button>
+            </div>
+
+            {/* Zoom Slider */}
+            <label className="block text-xs font-medium text-slate-700">
+              <div className="flex items-center justify-between">
+                <span>Zoom (Kitna dikhna hai)</span>
+                <span className="font-mono font-bold text-orange-600">{Math.round(zoom * 100)}%</span>
+              </div>
+              <input
+                type="range"
+                min={1}
+                max={2.5}
+                step={0.02}
+                value={zoom}
+                onChange={(event) => updatePersonal('portraitZoom', Number(event.target.value))}
+                className="mt-1 w-full accent-[#FF6A00] cursor-pointer"
+              />
+            </label>
+
+            {/* Horizontal Position Slider */}
+            <label className="block text-xs font-medium text-slate-700">
+              <div className="flex items-center justify-between">
+                <span>Left / Right Position</span>
+                <span className="font-mono font-bold text-slate-800">{posX}%</span>
+              </div>
+              <input
+                type="range"
+                min={0}
+                max={100}
+                step={1}
+                value={posX}
+                onChange={(event) => updatePersonal('portraitPosX', Number(event.target.value))}
+                className="mt-1 w-full accent-[#FF6A00] cursor-pointer"
+              />
+            </label>
+
+            {/* Vertical Position Slider */}
+            <label className="block text-xs font-medium text-slate-700">
+              <div className="flex items-center justify-between">
+                <span>Top / Bottom Position</span>
+                <span className="font-mono font-bold text-slate-800">{posY}%</span>
+              </div>
+              <input
+                type="range"
+                min={0}
+                max={100}
+                step={1}
+                value={posY}
+                onChange={(event) => updatePersonal('portraitPosY', Number(event.target.value))}
+                className="mt-1 w-full accent-[#FF6A00] cursor-pointer"
+              />
+            </label>
+
+            {/* Image URL + Upload */}
+            <label className="block text-xs font-medium text-slate-700">
+              Portrait image URL
+              <input
+                value={portfolio.personalInfo.portraitImage}
+                onChange={(event) => updatePersonal('portraitImage', event.target.value)}
+                className="mt-1 w-full rounded-xl border border-slate-200 bg-white px-2.5 py-1.5 text-xs"
+              />
+            </label>
+            <label className="block text-center rounded-xl border border-dashed border-slate-300 bg-white px-3 py-2 text-xs font-semibold text-slate-700 hover:border-orange-400 hover:text-orange-600 cursor-pointer">
+              Upload New Portrait Photo
+              <input type="file" accept="image/*" onChange={handlePortraitUpload} className="hidden" />
+            </label>
+          </div>
         </div>
       );
     }

@@ -25,7 +25,10 @@ const DEFAULT_PORTFOLIO = {
     github: 'https://github.com/vickyb01',
     linkedin: 'https://linkedin.com/in/vickybhelave',
     resumeUrl: '/resume.pdf',
-    portraitImage: '/src/assets/images/vicky_hero_portrait.jpg'
+    portraitImage: '/src/assets/images/vicky_hero_portrait_2.jpg',
+    portraitZoom: 1.08,
+    portraitPosX: 54,
+    portraitPosY: 56
   },
   navigation: [
     { id: 'hero', number: '01', label: '𝑯𝒐𝒎𝒆' },
@@ -375,6 +378,7 @@ const app = express();
 ensureEnv();
 
 app.use(express.json({ limit: '8mb' }));
+app.use('/uploads', express.static(UPLOAD_DIR));
 app.use(
   session({
     secret: process.env.SESSION_SECRET,

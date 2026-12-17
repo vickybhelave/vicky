@@ -14,12 +14,23 @@ import {
 interface HeroProps {
   onExploreWork: () => void;
   onContactMe: () => void;
+  portraitOverride?: {
+    image?: string;
+    zoom?: number;
+    posX?: number;
+    posY?: number;
+  };
 }
 
 export const Hero: React.FC<HeroProps> = ({ 
   onExploreWork, 
-  onContactMe 
+  onContactMe,
+  portraitOverride
 }) => {
+  const portraitSrc = portraitOverride?.image ?? PERSONAL_INFO.portraitImage;
+  const portraitZoom = portraitOverride?.zoom ?? PERSONAL_INFO.portraitZoom ?? 1.08;
+  const portraitPosX = portraitOverride?.posX ?? PERSONAL_INFO.portraitPosX ?? 54;
+  const portraitPosY = portraitOverride?.posY ?? PERSONAL_INFO.portraitPosY ?? 56;
   return (
     <section 
       id="hero" 
@@ -119,13 +130,22 @@ export const Hero: React.FC<HeroProps> = ({
 
             {/* Portrait Image Container */}
             <div className="relative w-full h-full overflow-hidden bg-zinc-100 rounded-xl border border-zinc-200 group-hover:border-[#FF6A00] transition-colors shadow-sm">
-              <img
-                src={PERSONAL_INFO.portraitImage}
-                alt="Developer Portrait"
-                className="w-full h-full object-cover object-[50%_30%] group-hover:scale-105 transition-transform duration-700 ease-out"
-                referrerPolicy="no-referrer"
-                loading="eager"
-              />
+              <div
+                className="w-full h-full transition-transform duration-300 ease-out"
+                style={{
+                  transform: `scale(${portraitZoom})`,
+                  transformOrigin: `${portraitPosX}% ${portraitPosY}%`
+                }}
+              >
+                <img
+                  src={portraitSrc}
+                  alt="Developer Portrait"
+                  className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 ease-out"
+                  style={{ objectPosition: `${portraitPosX}% ${portraitPosY}%` }}
+                  referrerPolicy="no-referrer"
+                  loading="eager"
+                />
+              </div>
 
               {/* Gentle bottom shadow blend */}
               <div className="absolute inset-0 bg-gradient-to-t from-black/20 via-transparent to-transparent pointer-events-none" />

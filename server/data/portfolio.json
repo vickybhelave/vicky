@@ -7,7 +7,10 @@
     "github": "https://github.com/vickyb01",
     "linkedin": "https://linkedin.com/in/vickybhelave",
     "resumeUrl": "/resume.pdf",
-    "portraitImage": "/src/assets/images/vicky_hero_portrait.jpg"
+    "portraitImage": "/src/assets/images/vicky_hero_portrait_2.jpg",
+    "portraitZoom": 1.08,
+    "portraitPosX": 54,
+    "portraitPosY": 56
   },
   "navigation": [
     {
