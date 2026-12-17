@@ -40,8 +40,8 @@ export const Navbar: React.FC<NavbarProps> = ({ activeSection, onNavigate, onOpe
               className="flex items-center gap-2.5 group text-left cursor-pointer"
               aria-label="𝑮𝒐 𝒕𝒐 𝑯𝒐𝒎𝒆"
             >
-              <div className="w-8 h-8 rounded-lg bg-black text-[#FF6A00] border border-[#FF6A00]/40 flex items-center justify-center font-bold text-xs tracking-wider shadow-2xs group-hover:border-[#FF6A00] group-hover:shadow-[0_0_10px_rgba(255,106,0,0.3)] transition-all">
-                VB
+              <div className="w-9 h-9 rounded-lg bg-black border border-[#FF6A00]/40 flex items-center justify-center p-1 shadow-2xs group-hover:border-[#FF6A00] group-hover:shadow-[0_0_10px_rgba(255,106,0,0.3)] transition-all overflow-hidden">
+                <img src="/favicon.png?v=2" alt="VB Logo" className="w-full h-full object-contain" />
               </div>
               <span className="font-bold text-base tracking-tight text-zinc-900 group-hover:text-[#FF6A00] transition-colors">
                 Port<span className="text-[#FF6A00]">folio</span>

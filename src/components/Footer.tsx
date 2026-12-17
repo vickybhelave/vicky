@@ -32,8 +32,8 @@ export const Footer: React.FC<FooterProps> = ({ onScrollToTop, onOpenAdmin }) =>
           
           {/* Brand & Identity */}
           <ScrollReveal direction="left" className="flex items-center gap-3 shrink-0">
-            <div className="w-10 h-10 shrink-0 rounded-xl bg-black text-[#FF6A00] border border-[#FF6A00]/40 flex items-center justify-center font-sans-modern font-black text-sm shadow-[0_0_8px_rgba(255,106,0,0.25)]">
-              VB
+            <div className="w-10 h-10 shrink-0 rounded-xl bg-black border border-[#FF6A00]/40 flex items-center justify-center p-1 shadow-[0_0_8px_rgba(255,106,0,0.25)] overflow-hidden">
+              <img src="/favicon.png?v=2" alt="VB Logo" className="w-full h-full object-contain" />
             </div>
             <div>
               <div className="font-sans-modern font-bold text-base tracking-wide text-white">

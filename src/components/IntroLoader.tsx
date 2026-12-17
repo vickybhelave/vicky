@@ -196,14 +196,9 @@ export const IntroLoader: React.FC<IntroLoaderProps> = ({ isVisible, onComplete 
               initial={prefersReducedMotion ? { opacity: 1, scale: 1 } : { opacity: 0, scale: 0.78, y: 8 }}
               animate={{ opacity: 1, scale: 1, y: 0 }}
               transition={{ duration: 0.45, ease: EASE_SMOOTH }}
-              className="w-14 h-14 sm:w-16 sm:h-16 rounded-2xl bg-[#09090b] flex items-center justify-center shadow-[0_12px_28px_rgba(0,0,0,0.16)] border border-zinc-800/80"
+              className="w-16 h-16 sm:w-[4.25rem] sm:h-[4.25rem] rounded-2xl bg-[#09090b] flex items-center justify-center p-1.5 shadow-[0_12px_28px_rgba(0,0,0,0.16)] border border-zinc-800/80 overflow-hidden"
             >
-              <span
-                className="text-2xl sm:text-[26px] font-black italic tracking-tight text-[#FF6A00]"
-                style={{ fontFamily: "Georgia, 'Times New Roman', serif" }}
-              >
-                VB
-              </span>
+              <img src="/favicon.png?v=2" alt="VB Logo" className="w-full h-full object-contain" />
             </motion.div>
 
             {/* WELCOME TO */}
