@@ -12,9 +12,10 @@ interface NavbarProps {
   activeSection: string;
   onNavigate: (id: string) => void;
   onOpenAdmin?: () => void;
+  embedded?: boolean;
 }
 
-export const Navbar: React.FC<NavbarProps> = ({ activeSection, onNavigate, onOpenAdmin }) => {
+export const Navbar: React.FC<NavbarProps> = ({ activeSection, onNavigate, onOpenAdmin, embedded = false }) => {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
   const handleLinkClick = (id: string) => {
@@ -25,7 +26,11 @@ export const Navbar: React.FC<NavbarProps> = ({ activeSection, onNavigate, onOpe
   return (
     <>
       {/* Clean Full-Width Top Navigation Bar */}
-      <header className="fixed top-0 left-0 right-0 z-40 bg-white/95 backdrop-blur-md border-b border-zinc-200/80 shadow-2xs select-none">
+      <header
+        className={`${
+          embedded ? 'sticky top-0 z-20' : 'fixed top-0 left-0 right-0 z-40'
+        } bg-white/95 backdrop-blur-md border-b border-zinc-200/80 shadow-2xs select-none`}
+      >
         <div className="w-full max-w-[1600px] mx-auto px-4 sm:px-8 xl:px-14 h-16 flex items-center justify-between gap-4">
           
           {/* Left: Brand Logo */}

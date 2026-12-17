@@ -433,9 +433,9 @@ export function AdminDashboard({ onExitAdmin, onPortfolioUpdated }: AdminDashboa
     };
 
     return (
-      <div className="bg-slate-100 min-h-full">
-        <Navbar activeSection="hero" onNavigate={() => undefined} />
-        <div className="pt-16">{pageRenderers[page]}</div>
+      <div className="bg-slate-100 min-h-full overflow-x-hidden">
+        <Navbar activeSection="hero" onNavigate={() => undefined} embedded />
+        <div>{pageRenderers[page]}</div>
       </div>
     );
   };
@@ -1243,8 +1243,8 @@ export function AdminDashboard({ onExitAdmin, onPortfolioUpdated }: AdminDashboa
   }
 
   return (
-    <div className="h-screen overflow-hidden bg-slate-100 text-slate-800">
-      <header className="flex flex-wrap items-center justify-between gap-3 border-b border-slate-200 bg-white px-4 py-3 shadow-sm">
+    <div className="flex flex-col h-screen w-full overflow-hidden bg-slate-100 text-slate-800">
+      <header className="relative z-30 shrink-0 flex flex-wrap items-center justify-between gap-3 border-b border-slate-200 bg-white px-4 py-3 shadow-sm">
         <div className="flex items-center gap-3">
           <button
             type="button"
@@ -1274,9 +1274,9 @@ export function AdminDashboard({ onExitAdmin, onPortfolioUpdated }: AdminDashboa
         </div>
       </header>
 
-      <div className="flex flex-col lg:flex-row h-[calc(100vh-72px)]">
-        <div className="relative flex-1 border-r border-slate-200 bg-slate-100 min-h-0">
-          <div className="flex items-center justify-between border-b border-slate-200 bg-white/90 px-3 py-2 backdrop-blur-sm">
+      <div className="flex flex-1 min-h-0 flex-col lg:flex-row overflow-hidden">
+        <div className="relative flex-1 min-w-0 min-h-0 flex flex-col border-r border-slate-200 bg-slate-100 overflow-hidden">
+          <div className="shrink-0 flex items-center justify-between border-b border-slate-200 bg-white/90 px-3 py-2 backdrop-blur-sm">
             <div className="flex gap-2">
               {(['desktop', 'tablet', 'mobile'] as PreviewDevice[]).map((option) => (
                 <button
@@ -1299,12 +1299,12 @@ export function AdminDashboard({ onExitAdmin, onPortfolioUpdated }: AdminDashboa
             </div>
           </div>
 
-          <div className="h-[calc(100%-52px)] overflow-auto p-4">
+          <div className="flex-1 min-h-0 overflow-auto p-3 sm:p-4">
             <div className={`mx-auto ${previewSize}`}>{renderPreview()}</div>
           </div>
         </div>
 
-        <aside className="w-full lg:w-[27rem] lg:max-w-[42vw] max-h-[50vh] lg:max-h-none overflow-y-auto border-t lg:border-t-0 lg:border-l border-slate-200 bg-white shrink-0">
+        <aside className="w-full lg:w-[400px] xl:w-[430px] shrink-0 max-h-[52vh] lg:max-h-none overflow-y-auto border-t lg:border-t-0 lg:border-l border-slate-200 bg-white">
           <div className="border-b border-slate-200 p-4">
             <p className="text-[10px] font-semibold uppercase tracking-[0.35em] text-slate-500">Section</p>
             <div className="mt-3 grid grid-cols-2 gap-2">
