@@ -19,6 +19,7 @@ import { AdminDashboard } from './components/AdminDashboard';
 import { sound } from './utils/audio';
 import { useUnicodeBoldItalicText, toBoldItalicSerif } from './utils/unicodeFont';
 import { applyPortfolioSnapshot } from './data/portfolioData';
+import { loadLocalPublishedPortfolio } from './utils/portfolioStorage';
 
 interface ClickRipple {
   id: number;
@@ -28,6 +29,7 @@ interface ClickRipple {
 
 export default function App() {
   const [portfolioVersion, setPortfolioVersion] = useState(0);
+  const [showIntro, setShowIntro] = useState(true);
   const [isAdminRoute, setIsAdminRoute] = useState<boolean>(() => {
     if (typeof window === 'undefined') return false;
     return window.location.pathname.startsWith('/admin');
@@ -44,23 +46,76 @@ export default function App() {
   }, []);
 
   useEffect(() => {
+    const localSnapshot = loadLocalPublishedPortfolio();
+    if (localSnapshot) {
+      applyPortfolioSnapshot(localSnapshot);
+      setPortfolioVersion((value) => value + 1);
+    }
+
     fetch('/api/portfolio')
       .then((res) => (res.ok ? res.json() : null))
       .then((data) => {
-        if (data) {
-          applyPortfolioSnapshot(data);
-          setPortfolioVersion((value) => value + 1);
+        if (data && typeof data === 'object') {
+          const localTime = localSnapshot?.updatedAt ? Date.parse(localSnapshot.updatedAt) : 0;
+          const serverTime = data?.updatedAt ? Date.parse(data.updatedAt) : 0;
+          if (!localSnapshot || (serverTime > 0 && serverTime >= localTime)) {
+            applyPortfolioSnapshot(data);
+            setPortfolioVersion((value) => value + 1);
+          }
         }
       })
       .catch(() => {
-        // Keep the static portfolio as the default fallback when the API is unavailable.
+        // Keep localStorage/static portfolio as fallback when the API is unavailable.
       });
   }, []);
 
+  const openAdmin = () => {
+    if (typeof window !== 'undefined' && !window.location.pathname.startsWith('/admin')) {
+      window.history.pushState({}, '', '/admin');
+    }
+    setShowIntro(false);
+    setIsAdminRoute(true);
+  };
+
+  const exitAdmin = () => {
+    const localSnapshot = loadLocalPublishedPortfolio();
+    if (localSnapshot) {
+      applyPortfolioSnapshot(localSnapshot);
+      setPortfolioVersion((value) => value + 1);
+    }
+    if (typeof window !== 'undefined' && window.location.pathname.startsWith('/admin')) {
+      window.history.pushState({}, '', '/');
+    }
+    setIsAdminRoute(false);
+  };
+
   if (isAdminRoute) {
-    return <AdminDashboard />;
+    return (
+      <AdminDashboard
+        onExitAdmin={exitAdmin}
+        onPortfolioUpdated={() => setPortfolioVersion((value) => value + 1)}
+      />
+    );
   }
 
+  return (
+    <PortfolioSite
+      portfolioVersion={portfolioVersion}
+      showIntro={showIntro}
+      onCompleteIntro={() => setShowIntro(false)}
+      onOpenAdmin={openAdmin}
+    />
+  );
+}
+
+interface PortfolioSiteProps {
+  portfolioVersion: number;
+  showIntro: boolean;
+  onCompleteIntro: () => void;
+  onOpenAdmin: () => void;
+}
+
+function PortfolioSite({ portfolioVersion, showIntro, onCompleteIntro, onOpenAdmin }: PortfolioSiteProps) {
   // Activate automatic global Unicode Bold Italic Serif text styling across entire DOM
   useUnicodeBoldItalicText();
 
@@ -78,7 +133,6 @@ export default function App() {
   const [currentView, setCurrentView] = useState<'home' | 'services'>(getInitialRoute);
   const [activeSection, setActiveSection] = useState(() => (getInitialRoute() === 'services' ? 'services' : 'hero'));
   const [ripples, setRipples] = useState<ClickRipple[]>([]);
-  const [showIntro, setShowIntro] = useState(true);
 
   // Dynamic SEO Title and Meta Description update
   useEffect(() => {
@@ -245,9 +299,9 @@ export default function App() {
 
   return (
     <MotionConfig reducedMotion="user">
-    <div className="min-h-screen bg-[#ebedf2] text-zinc-900 relative selection:bg-[#FF6A00] selection:text-white overflow-x-hidden">
+    <div key={portfolioVersion} className="min-h-screen bg-[#ebedf2] text-zinc-900 relative selection:bg-[#FF6A00] selection:text-white overflow-x-hidden">
       {/* Intro Splash Animation */}
-      <IntroLoader isVisible={showIntro} onComplete={() => setShowIntro(false)} />
+      <IntroLoader isVisible={showIntro} onComplete={onCompleteIntro} />
 
       {/* Scroll Progress Bar at very top */}
       <ScrollProgressBar />
@@ -278,6 +332,7 @@ export default function App() {
       <Navbar
         activeSection={activeSection}
         onNavigate={handleNavigate}
+        onOpenAdmin={onOpenAdmin}
       />
 
       {/* Main Content Area (100% full width, edge-to-edge) */}
@@ -318,6 +373,7 @@ export default function App() {
             }
           }} 
           onNavigateToContact={() => handleNavigate('contact')}
+          onOpenAdmin={onOpenAdmin}
         />
       </div>
     </div>

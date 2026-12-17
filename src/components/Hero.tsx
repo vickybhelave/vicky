@@ -1,7 +1,8 @@
 import React from 'react';
 import { PERSONAL_INFO } from '../data/portfolioData';
-import { sound } from '../utils/audio';
 import { ScrollReveal, StaggerContainer, StaggerItem } from './MotionPrimitives';
+import portraitDefaultOne from '../assets/images/vicky_hero_portrait.jpg';
+import portraitDefaultTwo from '../assets/images/vicky_hero_portrait_2.jpg';
 import { 
   ChevronRight, 
   GraduationCap,
@@ -11,6 +12,34 @@ import {
   FileText
 } from 'lucide-react';
 
+const PORTRAIT_ASSET_MAP: Record<string, string> = {
+  '/src/assets/images/vicky_hero_portrait.jpg': portraitDefaultOne,
+  '/src/assets/images/vicky_hero_portrait_2.jpg': portraitDefaultTwo
+};
+
+export function resolvePortraitSrc(src?: string): string {
+  if (!src) return portraitDefaultTwo;
+  return PORTRAIT_ASSET_MAP[src] ?? src;
+}
+
+export type PortraitAspect = '4/3.5' | '1/1' | '3/4' | '4/3' | '16/10' | 'custom';
+
+export function getAspectRatioValue(aspect?: string): string {
+  switch (aspect) {
+    case '1/1':
+      return '1 / 1';
+    case '3/4':
+      return '3 / 4';
+    case '4/3':
+      return '4 / 3';
+    case '16/10':
+      return '16 / 10';
+    case '4/3.5':
+    default:
+      return '4 / 3.5';
+  }
+}
+
 interface HeroProps {
   onExploreWork: () => void;
   onContactMe: () => void;
@@ -19,6 +48,17 @@ interface HeroProps {
     zoom?: number;
     posX?: number;
     posY?: number;
+    width?: number;
+    aspect?: PortraitAspect;
+    customHeight?: number;
+    fit?: 'cover' | 'contain';
+    radius?: number;
+    greeting?: string;
+    name?: string;
+    role?: string;
+    bio?: string;
+    statusBadge?: string;
+    resumeUrl?: string;
   };
 }
 
@@ -27,10 +67,32 @@ export const Hero: React.FC<HeroProps> = ({
   onContactMe,
   portraitOverride
 }) => {
-  const portraitSrc = portraitOverride?.image ?? PERSONAL_INFO.portraitImage;
-  const portraitZoom = portraitOverride?.zoom ?? PERSONAL_INFO.portraitZoom ?? 1.08;
-  const portraitPosX = portraitOverride?.posX ?? PERSONAL_INFO.portraitPosX ?? 54;
-  const portraitPosY = portraitOverride?.posY ?? PERSONAL_INFO.portraitPosY ?? 56;
+  const portraitSrc = resolvePortraitSrc(portraitOverride?.image ?? PERSONAL_INFO.portraitImage);
+  const portraitZoom = Number(portraitOverride?.zoom ?? PERSONAL_INFO.portraitZoom ?? 1.08);
+  const portraitPosX = Number(portraitOverride?.posX ?? PERSONAL_INFO.portraitPosX ?? 54);
+  const portraitPosY = Number(portraitOverride?.posY ?? PERSONAL_INFO.portraitPosY ?? 56);
+  const portraitWidth = Number(portraitOverride?.width ?? PERSONAL_INFO.portraitWidth ?? 480);
+  const portraitAspect = (portraitOverride?.aspect ?? PERSONAL_INFO.portraitAspect ?? '4/3.5') as PortraitAspect;
+  const portraitCustomHeight = Number(portraitOverride?.customHeight ?? PERSONAL_INFO.portraitCustomHeight ?? 420);
+  const portraitFit = portraitOverride?.fit ?? PERSONAL_INFO.portraitFit ?? 'cover';
+  const portraitRadius = Number(portraitOverride?.radius ?? PERSONAL_INFO.portraitRadius ?? 12);
+
+  const heroGreeting = portraitOverride?.greeting ?? PERSONAL_INFO.heroGreeting ?? 'Hello !';
+  const heroName = portraitOverride?.name ?? PERSONAL_INFO.heroName ?? 'Vicky Bhelave';
+  const heroRole = portraitOverride?.role ?? PERSONAL_INFO.heroRole ?? 'Full Stack Developer';
+  const heroBio =
+    portraitOverride?.bio ??
+    PERSONAL_INFO.heroBio ??
+    "I’m Vicky Ashok Bhelave, a passionate Full-Stack Developer with hands-on experience working on 3 live web projects. I build responsive, user-friendly applications using React.js, JavaScript, Node.js, Express.js, MongoDB, and Firebase. I enjoy solving problems, integrating APIs, and using AI tools to build efficient digital solutions";
+  const heroStatusBadge = portraitOverride?.statusBadge ?? PERSONAL_INFO.heroStatusBadge ?? 'READY TO BUILD';
+  const resumeUrl = portraitOverride?.resumeUrl ?? PERSONAL_INFO.resumeUrl ?? '/resume.pdf';
+
+  const frameStyle: React.CSSProperties = {
+    maxWidth: `${Math.min(680, Math.max(200, portraitWidth))}px`,
+    ...(portraitAspect === 'custom'
+      ? { height: `${Math.min(680, Math.max(180, portraitCustomHeight))}px` }
+      : { aspectRatio: getAspectRatioValue(portraitAspect) })
+  };
   return (
     <section 
       id="hero" 
@@ -48,23 +110,24 @@ export const Hero: React.FC<HeroProps> = ({
           <div className="space-y-2 sm:space-y-3">
             <ScrollReveal direction="left">
               <div className="text-2xl sm:text-3xl md:text-4xl font-bold font-sans-modern text-[#3b82f6] tracking-tight">
-                Hello !
+                {heroGreeting}
               </div>
             </ScrollReveal>
             <ScrollReveal direction="center" delay={0.05}>
               <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-5xl xl:text-6xl 2xl:text-7xl font-black font-sans-modern tracking-tight leading-tight whitespace-nowrap">
                 <span className="text-zinc-900 mr-2 sm:mr-3.5">𝑰'𝑴</span>
                 <span className="bg-gradient-to-r from-[#2563eb] via-[#4f46e5] to-[#7c3aed] bg-clip-text text-transparent whitespace-nowrap">
-                  Vicky Bhelave
+                  {heroName}
                 </span>
               </h1>
             </ScrollReveal>
             <ScrollReveal direction="left" delay={0.1}>
               <p className="text-xl sm:text-2xl md:text-3xl lg:text-4xl font-bold font-sans-modern text-zinc-700 tracking-tight pt-1">
-                Full Stack Developer
+                {heroRole}
               </p>
               <p className="text-sm sm:text-base md:text-lg text-zinc-600 font-sans-modern leading-relaxed max-w-2xl pt-2">
-𝑰’𝒎 𝑽𝒊𝒄𝒌𝒚 𝑨𝒔𝒉𝒐𝒌 𝑩𝒉𝒆𝒍𝒂𝒗𝒆, 𝒂 𝒑𝒂𝒔𝒔𝒊𝒐𝒏𝒂𝒕𝒆 𝑭𝒖𝒍𝒍-𝑺𝒕𝒂𝒄𝒌 𝑫𝒆𝒗𝒆𝒍𝒐𝒑𝒆𝒓 𝒘𝒊𝒕𝒉 𝒉𝒂𝒏𝒅𝒔-𝒐𝒏 𝒆𝒙𝒑𝒆𝒓𝒊𝒆𝒏𝒄𝒆 𝒘𝒐𝒓𝒌𝒊𝒏𝒈 𝒐𝒏 𝟑 𝒍𝒊𝒗𝒆 𝒘𝒆𝒃 𝒑𝒓𝒐𝒋𝒆𝒄𝒕𝒔. 𝑰 𝒃𝒖𝒊𝒍𝒅 𝒓𝒆𝒔𝒑𝒐𝒏𝒔𝒊𝒗𝒆, 𝒖𝒔𝒆𝒓-𝒇𝒓𝒊𝒆𝒏𝒅𝒍𝒚 𝒂𝒑𝒑𝒍𝒊𝒄𝒂𝒕𝒊𝒐𝒏𝒔 𝒖𝒔𝒊𝒏𝒈 𝑹𝒆𝒂𝒄𝒕.𝒋𝒔, 𝑱𝒂𝒗𝒂𝑺𝒄𝒓𝒊𝒑𝒕, 𝑵𝒐𝒅𝒆.𝒋𝒔, 𝑬𝒙𝒑𝒓𝒆𝒔𝒔.𝒋𝒔, 𝑴𝒐𝒏𝒈𝒐𝑫𝑩, 𝒂𝒏𝒅 𝑭𝒊𝒓𝒆𝒃𝒂𝒔𝒆. 𝑰 𝒆𝒏𝒋𝒐𝒚 𝒔𝒐𝒍𝒗𝒊𝒏𝒈 𝒑𝒓𝒐𝒃𝒍𝒆𝒎𝒔, 𝒊𝒏𝒕𝒆𝒈𝒓𝒂𝒕𝒊𝒏𝒈 𝑨𝑷𝑰𝒔, 𝒂𝒏𝒅 𝒖𝒔𝒊𝒏𝒈 𝑨𝑰 𝒕𝒐𝒐𝒍𝒔 𝒕𝒐 𝒃𝒖𝒊𝒍𝒅 𝒆𝒇𝒇𝒊𝒄𝒊𝒆𝒏𝒕 𝒅𝒊𝒈𝒊𝒕𝒂𝒍 𝒔𝒐𝒍𝒖𝒕𝒊𝒐𝒏𝒔              </p>
+                {heroBio}
+              </p>
             </ScrollReveal>
           </div>
 
@@ -79,7 +142,7 @@ export const Hero: React.FC<HeroProps> = ({
             </button>
 
             <a
-              href={PERSONAL_INFO.resumeUrl || '/resume.pdf'}
+              href={resumeUrl}
               target="_blank"
               rel="noopener noreferrer"
               className="group relative px-5 py-3.5 rounded-xl bg-white border border-zinc-300 hover:border-[#FF6A00] text-zinc-900 hover:text-[#FF6A00] font-sans-modern font-semibold text-xs tracking-wider uppercase transition-all hover:bg-orange-50/20 cursor-pointer flex items-center justify-center gap-2 shadow-2xs hover:-translate-y-0.5"
@@ -111,51 +174,62 @@ export const Hero: React.FC<HeroProps> = ({
           />
 
           {/* Outer Technical Frame */}
-          <div className="relative w-full max-w-[480px] aspect-[4/3] sm:aspect-[4/3] lg:aspect-[4/3.5] mx-auto group">
-            
-            {/* Corner Reticles */}
-            <div className="absolute -top-2 -left-2 w-5 h-5 border-t-2 border-l-2 border-[#FF6A00] z-20" />
-            <div className="absolute -top-2 -right-2 w-5 h-5 border-t-2 border-r-2 border-[#FF6A00] z-20" />
-            <div className="absolute -bottom-2 -left-2 w-5 h-5 border-b-2 border-l-2 border-[#FF6A00] z-20" />
-            <div className="absolute -bottom-2 -right-2 w-5 h-5 border-b-2 border-r-2 border-[#FF6A00] z-20" />
+          <div className="relative w-full mx-auto group" style={{ maxWidth: frameStyle.maxWidth }}>
+            <div
+              className="relative w-full"
+              style={
+                portraitAspect === 'custom'
+                  ? { height: frameStyle.height }
+                  : { aspectRatio: frameStyle.aspectRatio }
+              }
+            >
+              {/* Corner Reticles */}
+              <div className="absolute -top-2 -left-2 w-5 h-5 border-t-2 border-l-2 border-[#FF6A00] z-20" />
+              <div className="absolute -top-2 -right-2 w-5 h-5 border-t-2 border-r-2 border-[#FF6A00] z-20" />
+              <div className="absolute -bottom-2 -left-2 w-5 h-5 border-b-2 border-l-2 border-[#FF6A00] z-20" />
+              <div className="absolute -bottom-2 -right-2 w-5 h-5 border-b-2 border-r-2 border-[#FF6A00] z-20" />
 
-            {/* Micro-labels floating on image */}
-            <div className="absolute top-3 left-4 z-20 text-[10px] font-mono text-zinc-900 bg-white/95 backdrop-blur-md px-2.5 py-1 rounded border border-zinc-200 shadow-2xs font-semibold">
-              DEVELOPER // <span className="text-[#FF6A00]">𝑺𝒀𝑺: 𝑨𝑪𝑻𝑰𝑽𝑬</span>
-            </div>
-            <div className="absolute bottom-3 right-4 z-20 text-[10px] font-mono text-zinc-900 bg-white/95 backdrop-blur-md px-2.5 py-1 rounded border border-zinc-200 shadow-2xs flex items-center gap-1.5 font-medium">
-              <span className="w-1.5 h-1.5 rounded-full bg-[#FF6A00] animate-ping" />
-              <span>𝑹𝑬𝑨𝑫𝒀 𝑻𝑶 𝑩𝑼𝑰𝑳𝑫</span>
-            </div>
-
-            {/* Portrait Image Container */}
-            <div className="relative w-full h-full overflow-hidden bg-zinc-100 rounded-xl border border-zinc-200 group-hover:border-[#FF6A00] transition-colors shadow-sm">
-              <div
-                className="w-full h-full transition-transform duration-300 ease-out"
-                style={{
-                  transform: `scale(${portraitZoom})`,
-                  transformOrigin: `${portraitPosX}% ${portraitPosY}%`
-                }}
-              >
-                <img
-                  src={portraitSrc}
-                  alt="Developer Portrait"
-                  className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 ease-out"
-                  style={{ objectPosition: `${portraitPosX}% ${portraitPosY}%` }}
-                  referrerPolicy="no-referrer"
-                  loading="eager"
-                />
+              {/* Micro-labels floating on image */}
+              <div className="absolute top-3 left-4 z-20 text-[10px] font-mono text-zinc-900 bg-white/95 backdrop-blur-md px-2.5 py-1 rounded border border-zinc-200 shadow-2xs font-semibold">
+                DEVELOPER // <span className="text-[#FF6A00]">𝑺𝒀𝑺: 𝑨𝑪𝑻𝑰𝑽𝑬</span>
+              </div>
+              <div className="absolute bottom-3 right-4 z-20 text-[10px] font-mono text-zinc-900 bg-white/95 backdrop-blur-md px-2.5 py-1 rounded border border-zinc-200 shadow-2xs flex items-center gap-1.5 font-medium">
+                <span className="w-1.5 h-1.5 rounded-full bg-[#FF6A00] animate-ping" />
+                <span>{heroStatusBadge}</span>
               </div>
 
-              {/* Gentle bottom shadow blend */}
-              <div className="absolute inset-0 bg-gradient-to-t from-black/20 via-transparent to-transparent pointer-events-none" />
+              {/* Portrait Image Container */}
+              <div
+                className="relative w-full h-full overflow-hidden bg-zinc-100 border border-zinc-200 group-hover:border-[#FF6A00] transition-colors shadow-sm"
+                style={{ borderRadius: `${portraitRadius}px` }}
+              >
+                <div
+                  className="w-full h-full transition-transform duration-300 ease-out"
+                  style={{
+                    transform: `scale(${portraitZoom})`,
+                    transformOrigin: `${portraitPosX}% ${portraitPosY}%`
+                  }}
+                >
+                  <img
+                    src={portraitSrc}
+                    alt="Developer Portrait"
+                    className={`w-full h-full ${portraitFit === 'contain' ? 'object-contain' : 'object-cover'} group-hover:scale-105 transition-transform duration-700 ease-out`}
+                    style={{ objectPosition: `${portraitPosX}% ${portraitPosY}%` }}
+                    referrerPolicy="no-referrer"
+                    loading="eager"
+                  />
+                </div>
+
+                {/* Gentle bottom shadow blend */}
+                <div className="absolute inset-0 bg-gradient-to-t from-black/20 via-transparent to-transparent pointer-events-none" />
+              </div>
             </div>
 
             {/* Diagnostic readout below portrait */}
-            <div className="mt-3 flex items-center justify-between text-[10px] font-mono text-zinc-500 px-1">
-              <span>𝑫𝑬𝑽: 𝑽𝑰𝑪𝑲𝒀 𝑩𝑯𝑬𝑳𝑨𝑽𝑬</span>
-              <span>𝑺𝑷𝑬𝑪𝑰𝑨𝑳𝑻𝒀: 𝑭𝑼𝑳𝑳-𝑺𝑻𝑨𝑪𝑲</span>
-              <span className="text-[#FF6A00] font-semibold">𝑽𝑬𝑹𝑰𝑭𝑰𝑬𝑫</span>
+            <div className="mt-3 flex items-center justify-between text-[10px] font-mono text-zinc-500 px-1 gap-2">
+              <span className="truncate">DEV: {heroName.toUpperCase()}</span>
+              <span className="truncate">SPECIALTY: {heroRole.toUpperCase()}</span>
+              <span className="text-[#FF6A00] font-semibold shrink-0">VERIFIED</span>
             </div>
           </div>
 

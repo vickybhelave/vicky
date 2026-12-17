@@ -2,7 +2,7 @@ import React, { useState } from 'react';
 import { PERSONAL_INFO } from '../data/portfolioData';
 import { sound } from '../utils/audio';
 import { ScrollReveal } from './MotionPrimitives';
-import { ArrowUp, Volume2, VolumeX } from 'lucide-react';
+import { ArrowUp, SlidersHorizontal, Volume2, VolumeX } from 'lucide-react';
 import { 
   FaGithub, 
   FaLinkedinIn, 
@@ -14,9 +14,10 @@ import { SiGmail } from 'react-icons/si';
 interface FooterProps {
   onScrollToTop: () => void;
   onNavigateToContact?: () => void;
+  onOpenAdmin?: () => void;
 }
 
-export const Footer: React.FC<FooterProps> = ({ onScrollToTop }) => {
+export const Footer: React.FC<FooterProps> = ({ onScrollToTop, onOpenAdmin }) => {
   const [isMuted, setIsMuted] = useState(sound.getMuted());
 
   const handleSoundToggle = () => {
@@ -129,6 +130,19 @@ export const Footer: React.FC<FooterProps> = ({ onScrollToTop }) => {
             >
               {isMuted ? <VolumeX className="w-4 h-4" /> : <Volume2 className="w-4 h-4 text-[#FF6A00]" />}
             </button>
+
+            {/* Admin Panel */}
+            {onOpenAdmin && (
+              <button
+                onClick={() => onOpenAdmin()}
+                data-no-unicode="true"
+                className="px-3 py-2.5 bg-zinc-900 hover:bg-[#FF6A00] text-zinc-300 hover:text-white border border-zinc-800 hover:border-[#FF6A00] text-xs font-mono font-bold transition-all flex items-center gap-1.5 cursor-pointer rounded-xl shadow-xs hover:scale-105"
+                title="Open Admin Panel"
+              >
+                <SlidersHorizontal className="w-3.5 h-3.5" />
+                <span>ADMIN</span>
+              </button>
+            )}
 
             {/* Back to Top */}
             <button

@@ -25,10 +25,20 @@ const DEFAULT_PORTFOLIO = {
     github: 'https://github.com/vickyb01',
     linkedin: 'https://linkedin.com/in/vickybhelave',
     resumeUrl: '/resume.pdf',
+    heroGreeting: 'Hello !',
+    heroName: 'Vicky Bhelave',
+    heroRole: 'Full Stack Developer',
+    heroBio: 'I’m Vicky Ashok Bhelave, a passionate Full-Stack Developer with hands-on experience working on 3 live web projects. I build responsive, user-friendly applications using React.js, JavaScript, Node.js, Express.js, MongoDB, and Firebase. I enjoy solving problems, integrating APIs, and using AI tools to build efficient digital solutions',
+    heroStatusBadge: 'READY TO BUILD',
     portraitImage: '/src/assets/images/vicky_hero_portrait_2.jpg',
     portraitZoom: 1.08,
     portraitPosX: 54,
-    portraitPosY: 56
+    portraitPosY: 56,
+    portraitWidth: 480,
+    portraitAspect: '4/3.5',
+    portraitCustomHeight: 420,
+    portraitFit: 'cover',
+    portraitRadius: 12
   },
   navigation: [
     { id: 'hero', number: '01', label: '𝑯𝒐𝒎𝒆' },
