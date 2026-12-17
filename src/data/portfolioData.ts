@@ -52,7 +52,7 @@ export const PERSONAL_INFO = {
   portraitZoom: 1.08,
   portraitPosX: 54,
   portraitPosY: 56,
-  portraitWidth: 480,
+  portraitWidth: 440,
   portraitAspect: "4/3.5",
   portraitCustomHeight: 420,
   portraitFit: "cover",

@@ -71,7 +71,7 @@ export const Hero: React.FC<HeroProps> = ({
   const portraitZoom = Number(portraitOverride?.zoom ?? PERSONAL_INFO.portraitZoom ?? 1.08);
   const portraitPosX = Number(portraitOverride?.posX ?? PERSONAL_INFO.portraitPosX ?? 54);
   const portraitPosY = Number(portraitOverride?.posY ?? PERSONAL_INFO.portraitPosY ?? 56);
-  const portraitWidth = Number(portraitOverride?.width ?? PERSONAL_INFO.portraitWidth ?? 480);
+  const portraitWidth = Number(portraitOverride?.width ?? PERSONAL_INFO.portraitWidth ?? 440);
   const portraitAspect = (portraitOverride?.aspect ?? PERSONAL_INFO.portraitAspect ?? '4/3.5') as PortraitAspect;
   const portraitCustomHeight = Number(portraitOverride?.customHeight ?? PERSONAL_INFO.portraitCustomHeight ?? 420);
   const portraitFit = portraitOverride?.fit ?? PERSONAL_INFO.portraitFit ?? 'cover';
@@ -96,43 +96,43 @@ export const Hero: React.FC<HeroProps> = ({
   return (
     <section 
       id="hero" 
-      className="w-full mt-0 mb-6 sm:mb-8 bg-white border-b border-zinc-200/90 shadow-[0_10px_35px_rgba(0,0,0,0.05)] rounded-b-[28px] sm:rounded-b-[36px] lg:rounded-b-[42px] overflow-hidden"
+      className="w-full mt-0 mb-4 sm:mb-6 bg-white border-b border-zinc-200/90 shadow-[0_10px_35px_rgba(0,0,0,0.05)] rounded-b-[28px] sm:rounded-b-[36px] lg:rounded-b-[42px] overflow-hidden"
     >
-      <div className="w-full max-w-[1600px] mx-auto min-h-[calc(100vh-4rem)] flex flex-col justify-start pt-1 sm:pt-2 md:pt-3 pb-8 sm:pb-12 px-4 sm:px-8 xl:px-14 cyber-grid relative">
+      <div className="w-full max-w-[1600px] mx-auto min-h-[calc(100vh-4.25rem)] flex flex-col justify-between pt-2 sm:pt-3 pb-4 sm:pb-6 px-4 sm:px-8 xl:px-14 cyber-grid relative">
 
       {/* Main Asymmetrical Split Hero Body */}
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-6 items-center flex-1 z-10 pt-0">
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-6 items-center flex-1 z-10 pt-0">
         
         {/* CENTER / LEFT CONTENT (7 Columns on large screens) */}
-        <div className="lg:col-span-7 xl:col-span-7 space-y-6 lg:pr-6">
+        <div className="lg:col-span-7 xl:col-span-7 space-y-4 sm:space-y-5 lg:pr-6">
 
           {/* Main Hero Heading */}
-          <div className="space-y-2 sm:space-y-3">
+          <div className="space-y-1.5 sm:space-y-2.5">
             <ScrollReveal direction="left">
-              <div className="text-2xl sm:text-3xl md:text-4xl font-bold font-sans-modern text-[#3b82f6] tracking-tight">
+              <div className="text-2xl sm:text-3xl md:text-3xl xl:text-4xl font-bold font-sans-modern text-[#3b82f6] tracking-tight">
                 {heroGreeting}
               </div>
             </ScrollReveal>
             <ScrollReveal direction="center" delay={0.05}>
-              <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-5xl xl:text-6xl 2xl:text-7xl font-black font-sans-modern tracking-tight leading-tight whitespace-nowrap">
-                <span className="text-zinc-900 mr-2 sm:mr-3.5">𝑰'𝑴</span>
+              <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-5xl xl:text-[3.5rem] 2xl:text-6xl font-black font-sans-modern tracking-tight leading-tight whitespace-nowrap">
+                <span className="text-zinc-900 mr-2 sm:mr-3">𝑰'𝑴</span>
                 <span className="bg-gradient-to-r from-[#2563eb] via-[#4f46e5] to-[#7c3aed] bg-clip-text text-transparent whitespace-nowrap">
                   {heroName}
                 </span>
               </h1>
             </ScrollReveal>
             <ScrollReveal direction="left" delay={0.1}>
-              <p className="text-xl sm:text-2xl md:text-3xl lg:text-4xl font-bold font-sans-modern text-zinc-700 tracking-tight pt-1">
+              <p className="text-xl sm:text-2xl md:text-3xl lg:text-3xl xl:text-4xl font-bold font-sans-modern text-zinc-700 tracking-tight pt-0.5">
                 {heroRole}
               </p>
-              <p className="text-sm sm:text-base md:text-lg text-zinc-600 font-sans-modern leading-relaxed max-w-2xl pt-2">
+              <p className="text-sm sm:text-base md:text-[17px] text-zinc-600 font-sans-modern leading-relaxed max-w-2xl pt-1.5">
                 {heroBio}
               </p>
             </ScrollReveal>
           </div>
 
           {/* Modern Technical CTA Buttons */}
-          <ScrollReveal direction="up" delay={0.16} className="flex flex-wrap items-stretch sm:items-center gap-3.5 pt-4">
+          <ScrollReveal direction="up" delay={0.16} className="flex flex-wrap items-stretch sm:items-center gap-3 pt-2 sm:pt-3">
             <button
               onClick={() => onExploreWork()}
               className="group relative px-6 py-3.5 rounded-xl bg-[#FF6A00] hover:bg-[#FFA726] text-black font-sans-modern font-bold text-xs tracking-wider uppercase transition-all shadow-[0_4px_16px_rgba(255,106,0,0.3)] hover:shadow-[0_6px_20px_rgba(255,106,0,0.45)] cursor-pointer flex items-center justify-center gap-2 hover:-translate-y-0.5"
@@ -237,11 +237,11 @@ export const Hero: React.FC<HeroProps> = ({
       </div>
 
       {/* Bottom Metric Highlight Cards (Below Image and Buttons) */}
-      <StaggerContainer staggerDelay={0.08} className="w-full grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4 lg:gap-5 pt-6 pb-2 z-10">
+      <StaggerContainer staggerDelay={0.08} className="w-full grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4 lg:gap-5 pt-4 pb-1 z-10">
         
         {/* Card 1: Year of Learning (Previously 3) */}
         <StaggerItem direction="up">
-        <div className="h-full p-4 sm:p-5 bg-white border border-zinc-200/90 hover:border-[#4f46e5]/60 rounded-2xl shadow-xs hover:shadow-[0_12px_28px_-6px_rgba(79,70,229,0.18),0_4px_12px_rgba(0,0,0,0.04)] hover:-translate-y-1 transition-all duration-300 group flex items-center gap-3 sm:gap-3.5">
+        <div className="h-full p-3.5 sm:p-4 bg-white border border-zinc-200/90 hover:border-[#4f46e5]/60 rounded-2xl shadow-xs hover:shadow-[0_12px_28px_-6px_rgba(79,70,229,0.18),0_4px_12px_rgba(0,0,0,0.04)] hover:-translate-y-1 transition-all duration-300 group flex items-center gap-3 sm:gap-3.5">
           <div className="w-11 h-11 sm:w-12 sm:h-12 rounded-full bg-[#eef2ff] border border-indigo-100 flex items-center justify-center shrink-0 group-hover:scale-110 group-hover:bg-indigo-100 transition-all duration-300">
             <GraduationCap className="w-5 h-5 sm:w-6 sm:h-6 text-[#4f46e5]" />
           </div>
@@ -258,7 +258,7 @@ export const Hero: React.FC<HeroProps> = ({
 
         {/* Card 2: Hours of Code (Previously 1) */}
         <StaggerItem direction="up">
-        <div className="h-full p-4 sm:p-5 bg-white border border-zinc-200/90 hover:border-[#4f46e5]/60 rounded-2xl shadow-xs hover:shadow-[0_12px_28px_-6px_rgba(79,70,229,0.18),0_4px_12px_rgba(0,0,0,0.04)] hover:-translate-y-1 transition-all duration-300 group flex items-center gap-3 sm:gap-3.5">
+        <div className="h-full p-3.5 sm:p-4 bg-white border border-zinc-200/90 hover:border-[#4f46e5]/60 rounded-2xl shadow-xs hover:shadow-[0_12px_28px_-6px_rgba(79,70,229,0.18),0_4px_12px_rgba(0,0,0,0.04)] hover:-translate-y-1 transition-all duration-300 group flex items-center gap-3 sm:gap-3.5">
           <div className="w-11 h-11 sm:w-12 sm:h-12 rounded-full bg-[#eef2ff] border border-indigo-100 flex items-center justify-center shrink-0 group-hover:scale-110 group-hover:bg-indigo-100 transition-all duration-300">
             <Code2 className="w-5 h-5 sm:w-6 sm:h-6 text-[#4f46e5]" />
           </div>
@@ -275,7 +275,7 @@ export const Hero: React.FC<HeroProps> = ({
 
         {/* Card 3: Technologies Learned (Previously 4) */}
         <StaggerItem direction="up">
-        <div className="h-full p-4 sm:p-5 bg-white border border-zinc-200/90 hover:border-[#4f46e5]/60 rounded-2xl shadow-xs hover:shadow-[0_12px_28px_-6px_rgba(79,70,229,0.18),0_4px_12px_rgba(0,0,0,0.04)] hover:-translate-y-1 transition-all duration-300 group flex items-center gap-3 sm:gap-3.5">
+        <div className="h-full p-3.5 sm:p-4 bg-white border border-zinc-200/90 hover:border-[#4f46e5]/60 rounded-2xl shadow-xs hover:shadow-[0_12px_28px_-6px_rgba(79,70,229,0.18),0_4px_12px_rgba(0,0,0,0.04)] hover:-translate-y-1 transition-all duration-300 group flex items-center gap-3 sm:gap-3.5">
           <div className="w-11 h-11 sm:w-12 sm:h-12 rounded-full bg-[#eef2ff] border border-indigo-100 flex items-center justify-center shrink-0 group-hover:scale-110 group-hover:bg-indigo-100 transition-all duration-300">
             <Cpu className="w-5 h-5 sm:w-6 sm:h-6 text-[#4f46e5]" />
           </div>
@@ -292,7 +292,7 @@ export const Hero: React.FC<HeroProps> = ({
 
         {/* Card 4: Projects Built (Previously 2) */}
         <StaggerItem direction="up">
-        <div className="h-full p-4 sm:p-5 bg-white border border-zinc-200/90 hover:border-[#4f46e5]/60 rounded-2xl shadow-xs hover:shadow-[0_12px_28px_-6px_rgba(79,70,229,0.18),0_4px_12px_rgba(0,0,0,0.04)] hover:-translate-y-1 transition-all duration-300 group flex items-center gap-3 sm:gap-3.5">
+        <div className="h-full p-3.5 sm:p-4 bg-white border border-zinc-200/90 hover:border-[#4f46e5]/60 rounded-2xl shadow-xs hover:shadow-[0_12px_28px_-6px_rgba(79,70,229,0.18),0_4px_12px_rgba(0,0,0,0.04)] hover:-translate-y-1 transition-all duration-300 group flex items-center gap-3 sm:gap-3.5">
           <div className="w-11 h-11 sm:w-12 sm:h-12 rounded-full bg-[#eef2ff] border border-indigo-100 flex items-center justify-center shrink-0 group-hover:scale-110 group-hover:bg-indigo-100 transition-all duration-300">
             <Rocket className="w-5 h-5 sm:w-6 sm:h-6 text-[#4f46e5]" />
           </div>

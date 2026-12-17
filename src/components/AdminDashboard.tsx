@@ -110,7 +110,7 @@ const defaultPortfolio = (): PortfolioState => ({
     portraitZoom: Number(PERSONAL_INFO.portraitZoom ?? 1.08),
     portraitPosX: Number(PERSONAL_INFO.portraitPosX ?? 54),
     portraitPosY: Number(PERSONAL_INFO.portraitPosY ?? 56),
-    portraitWidth: Number(PERSONAL_INFO.portraitWidth ?? 480),
+    portraitWidth: Number(PERSONAL_INFO.portraitWidth ?? 440),
     portraitAspect: (PERSONAL_INFO.portraitAspect as PortraitAspect) || '4/3.5',
     portraitCustomHeight: Number(PERSONAL_INFO.portraitCustomHeight ?? 420),
     portraitFit: PERSONAL_INFO.portraitFit === 'contain' ? 'contain' : 'cover',
@@ -493,7 +493,7 @@ export function AdminDashboard({ onExitAdmin, onPortfolioUpdated }: AdminDashboa
       const zoom = Number(info.portraitZoom ?? 1.08);
       const posX = Number(info.portraitPosX ?? 54);
       const posY = Number(info.portraitPosY ?? 56);
-      const width = Number(info.portraitWidth ?? 480);
+      const width = Number(info.portraitWidth ?? 440);
       const aspect = (info.portraitAspect || '4/3.5') as PortraitAspect;
       const customHeight = Number(info.portraitCustomHeight ?? 420);
       const fit = info.portraitFit === 'contain' ? 'contain' : 'cover';
@@ -547,7 +547,7 @@ export function AdminDashboard({ onExitAdmin, onPortfolioUpdated }: AdminDashboa
                     portraitZoom: 1.08,
                     portraitPosX: 54,
                     portraitPosY: 56,
-                    portraitWidth: 480,
+                    portraitWidth: 440,
                     portraitAspect: '4/3.5',
                     portraitCustomHeight: 420,
                     portraitFit: 'cover',
@@ -664,7 +664,7 @@ export function AdminDashboard({ onExitAdmin, onPortfolioUpdated }: AdminDashboa
                 type="button"
                 onClick={() =>
                   patchPersonal({
-                    portraitWidth: 480,
+                    portraitWidth: 440,
                     portraitAspect: '3/4',
                     portraitZoom: 1.45,
                     portraitPosX: 55,
@@ -681,7 +681,7 @@ export function AdminDashboard({ onExitAdmin, onPortfolioUpdated }: AdminDashboa
                 type="button"
                 onClick={() =>
                   patchPersonal({
-                    portraitWidth: 480,
+                    portraitWidth: 440,
                     portraitAspect: '4/3.5',
                     portraitZoom: 1,
                     portraitPosX: 50,
