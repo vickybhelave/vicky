@@ -930,15 +930,6 @@ export function AdminDashboard({ onExitAdmin, onPortfolioUpdated }: AdminDashboa
             </label>
 
             <label className="block text-xs font-medium text-slate-700">
-              Photo Badge Text
-              <input
-                value={info.heroStatusBadge}
-                onChange={(event) => updatePersonal('heroStatusBadge', event.target.value)}
-                className="mt-1 w-full rounded-xl border border-slate-200 bg-white px-3 py-2 text-sm"
-              />
-            </label>
-
-            <label className="block text-xs font-medium text-slate-700">
               Resume PDF Link
               <input
                 value={info.resumeUrl}

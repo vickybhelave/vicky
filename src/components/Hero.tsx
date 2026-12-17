@@ -84,7 +84,6 @@ export const Hero: React.FC<HeroProps> = ({
     portraitOverride?.bio ??
     PERSONAL_INFO.heroBio ??
     "I’m Vicky Ashok Bhelave, a passionate Full-Stack Developer with hands-on experience working on 3 live web projects. I build responsive, user-friendly applications using React.js, JavaScript, Node.js, Express.js, MongoDB, and Firebase. I enjoy solving problems, integrating APIs, and using AI tools to build efficient digital solutions";
-  const heroStatusBadge = portraitOverride?.statusBadge ?? PERSONAL_INFO.heroStatusBadge ?? 'READY TO BUILD';
   const resumeUrl = portraitOverride?.resumeUrl ?? PERSONAL_INFO.resumeUrl ?? '/resume.pdf';
 
   const frameStyle: React.CSSProperties = {
@@ -189,15 +188,6 @@ export const Hero: React.FC<HeroProps> = ({
               <div className="absolute -bottom-2 -left-2 w-5 h-5 border-b-2 border-l-2 border-[#FF6A00] z-20" />
               <div className="absolute -bottom-2 -right-2 w-5 h-5 border-b-2 border-r-2 border-[#FF6A00] z-20" />
 
-              {/* Micro-labels floating on image */}
-              <div className="absolute top-3 left-4 z-20 text-[10px] font-mono text-zinc-900 bg-white/95 backdrop-blur-md px-2.5 py-1 rounded border border-zinc-200 shadow-2xs font-semibold">
-                DEVELOPER // <span className="text-[#FF6A00]">𝑺𝒀𝑺: 𝑨𝑪𝑻𝑰𝑽𝑬</span>
-              </div>
-              <div className="absolute bottom-3 right-4 z-20 text-[10px] font-mono text-zinc-900 bg-white/95 backdrop-blur-md px-2.5 py-1 rounded border border-zinc-200 shadow-2xs flex items-center gap-1.5 font-medium">
-                <span className="w-1.5 h-1.5 rounded-full bg-[#FF6A00] animate-ping" />
-                <span>{heroStatusBadge}</span>
-              </div>
-
               {/* Portrait Image Container */}
               <div
                 className="relative w-full h-full overflow-hidden bg-zinc-100 border border-zinc-200 group-hover:border-[#FF6A00] transition-colors shadow-sm"
@@ -223,13 +213,6 @@ export const Hero: React.FC<HeroProps> = ({
                 {/* Gentle bottom shadow blend */}
                 <div className="absolute inset-0 bg-gradient-to-t from-black/20 via-transparent to-transparent pointer-events-none" />
               </div>
-            </div>
-
-            {/* Diagnostic readout below portrait */}
-            <div className="mt-3 flex items-center justify-between text-[10px] font-mono text-zinc-500 px-1 gap-2">
-              <span className="truncate">DEV: {heroName.toUpperCase()}</span>
-              <span className="truncate">SPECIALTY: {heroRole.toUpperCase()}</span>
-              <span className="text-[#FF6A00] font-semibold shrink-0">VERIFIED</span>
             </div>
           </div>
 
