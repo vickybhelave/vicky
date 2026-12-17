@@ -39,14 +39,14 @@ export function transformDomToUnicodeBoldItalic(root: Node = document.body): voi
       acceptNode(node: Node) {
         if (node.nodeType === Node.ELEMENT_NODE) {
           const el = node as HTMLElement;
-          if (IGNORED_TAGS.has(el.tagName)) {
+          if (IGNORED_TAGS.has(el.tagName) || el.hasAttribute('data-no-unicode')) {
             return NodeFilter.FILTER_REJECT;
           }
           return NodeFilter.FILTER_ACCEPT;
         }
         if (node.nodeType === Node.TEXT_NODE) {
           const parent = node.parentElement;
-          if (parent && IGNORED_TAGS.has(parent.tagName)) {
+          if (parent && (IGNORED_TAGS.has(parent.tagName) || parent.closest('[data-no-unicode]'))) {
             return NodeFilter.FILTER_REJECT;
           }
           return NodeFilter.FILTER_ACCEPT;

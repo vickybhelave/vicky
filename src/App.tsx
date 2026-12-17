@@ -14,6 +14,7 @@ import { Footer } from './components/Footer';
 import { BackgroundCanvas } from './components/BackgroundCanvas';
 import { CursorGlow } from './components/CursorGlow';
 import { ScrollProgressBar } from './components/ScrollProgressBar';
+import { IntroLoader } from './components/IntroLoader';
 import { AdminDashboard } from './components/AdminDashboard';
 import { sound } from './utils/audio';
 import { useUnicodeBoldItalicText, toBoldItalicSerif } from './utils/unicodeFont';
@@ -77,6 +78,7 @@ export default function App() {
   const [currentView, setCurrentView] = useState<'home' | 'services'>(getInitialRoute);
   const [activeSection, setActiveSection] = useState(() => (getInitialRoute() === 'services' ? 'services' : 'hero'));
   const [ripples, setRipples] = useState<ClickRipple[]>([]);
+  const [showIntro, setShowIntro] = useState(true);
 
   // Dynamic SEO Title and Meta Description update
   useEffect(() => {
@@ -244,6 +246,9 @@ export default function App() {
   return (
     <MotionConfig reducedMotion="user">
     <div className="min-h-screen bg-[#ebedf2] text-zinc-900 relative selection:bg-[#FF6A00] selection:text-white overflow-x-hidden">
+      {/* Intro Splash Animation */}
+      <IntroLoader isVisible={showIntro} onComplete={() => setShowIntro(false)} />
+
       {/* Scroll Progress Bar at very top */}
       <ScrollProgressBar />
 
