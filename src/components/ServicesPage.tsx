@@ -15,7 +15,6 @@ import {
   Sliders, 
   Wrench, 
   Rocket, 
-  ExternalLink, 
   Github, 
   Linkedin, 
   ChevronDown, 
@@ -26,7 +25,6 @@ import {
   Cpu, 
   Laptop, 
   Globe, 
-  ArrowUpRight,
   ShieldCheck,
   Send,
   Workflow,
@@ -326,41 +324,7 @@ export const ServicesPage: React.FC<ServicesPageProps> = ({
     }
   ];
 
-  // Section 7: Featured Projects Data
-  const featuredProjects = [
-    {
-      number: "01",
-      title: "CalcChat: Secret Calculator Chat & Vault",
-      description: "Full-stack real-time private chat, calling, and encrypted vault web application disguised behind an interactive calculator entry.",
-      areas: "Full-stack development, authentication, database integration, messaging features, and application functionality.",
-      technologies: ["React 19", "Node.js", "Express.js", "Socket.IO", "MongoDB", "Firebase", "WebRTC", "Google Gemini AI"],
-      liveUrl: "https://calc-chat-ten.vercel.app/",
-      githubUrl: "https://github.com/vickybhelave/calc-chat",
-      image: "/src/assets/images/preview_calcchat_vault_1791614513466.jpg"
-    },
-    {
-      number: "02",
-      title: "TrivoTours Internship",
-      description: "Production-grade travel and booking web application engineered for speed, responsive booking-flow UX, and fluid animations.",
-      areas: "Website UI improvements, responsive layouts, booking-related features, animations, and feature integration where applicable.",
-      technologies: ["React", "Next.js", "Tailwind CSS", "Node.js", "Express", "MongoDB", "Firebase"],
-      liveUrl: "https://trivotours.com/",
-      githubUrl: null, // Omit source code button when not public/available
-      image: "/src/assets/images/preview_trivotours_travel_1791614554934.jpg"
-    },
-    {
-      number: "03",
-      title: "NianCreation Website & CMS",
-      description: "Dynamic modern web experience integrated with Payload CMS for non-technical content authoring of text, images, and buttons.",
-      areas: "Next.js, React.js, Payload CMS, website UI, and content management functionality where applicable.",
-      technologies: ["Next.js", "React", "Payload CMS", "Tailwind CSS", "MongoDB", "Vercel"],
-      liveUrl: "https://niancreation.com/",
-      githubUrl: null, // Omit source code button when private client repo
-      image: "/src/assets/images/preview_niancreation_cms_1791614542469.jpg"
-    }
-  ];
-
-  // Section 8: FAQs Data
+  // Section 7: FAQs Data
   const faqs = [
     {
       q: "What types of projects do you work on?",
@@ -911,136 +875,7 @@ export const ServicesPage: React.FC<ServicesPageProps> = ({
       </section>
 
       {/* =========================================================================
-          SECTION 7: FEATURED PROJECTS
-          ========================================================================= */}
-      <section 
-        id="featured-projects-preview"
-        className="w-full my-6 sm:my-8 px-2 sm:px-4 lg:px-6"
-      >
-        <div className="w-full max-w-[1600px] mx-auto rounded-[28px] sm:rounded-[36px] lg:rounded-[42px] bg-white text-zinc-900 border border-zinc-300/80 shadow-[0_12px_40px_rgba(0,0,0,0.06)] overflow-hidden py-14 sm:py-18 px-4 sm:px-8 xl:px-14">
-          
-          {/* Header */}
-          <div className="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-4">
-            <ScrollReveal direction="left">
-              <div className="flex items-center gap-2 text-xs font-mono text-zinc-600 mb-2 tracking-wider font-semibold">
-                <span className="w-2 h-2 rounded-full bg-[#FF6A00] animate-pulse shadow-[0_0_6px_#FF6A00]" />
-                <span>𝑺𝑬𝑪𝑻𝑰𝑶𝑵 <span className="text-[#FF6A00] font-bold">07</span> // 𝑽𝑬𝑹𝑰𝑭𝑰𝑬𝑫 𝑾𝑶𝑹𝑲 𝑬𝑿𝑨𝑴𝑷𝑳𝑬𝑺</span>
-              </div>
-              <div className="relative inline-block">
-                <h2 className="text-3xl sm:text-5xl font-black font-sans-modern text-zinc-900 tracking-tight">
-                  <span className="text-[#FF6A00] mr-2 font-mono">//</span>
-                  FEATURED PROJECTS
-                </h2>
-                <div className="mt-2.5 h-[3px] w-24 bg-gradient-to-r from-[#FF6A00] to-[#FFA726] rounded-full shadow-[0_0_8px_#FF6A00]" />
-              </div>
-            </ScrollReveal>
-            <ScrollReveal direction="right" className="text-xs font-mono text-zinc-500 max-w-xs text-left md:text-right">
-              <div>𝑳𝑰𝑽𝑬 𝑩𝑼𝑰𝑳𝑫𝑺: <span className="text-[#FF6A00] font-bold">03 𝑽𝑬𝑹𝑰𝑭𝑰𝑬𝑫</span></div>
-              <button
-                onClick={onNavigateToProjects}
-                className="text-[#FF6A00] hover:underline font-bold mt-1 inline-flex items-center gap-1 cursor-pointer"
-              >
-                <span>𝑽𝒊𝒆𝒘 𝑭𝒖𝒍𝒍 𝑷𝒓𝒐𝒋𝒆𝒄𝒕𝒔 𝑨𝒓𝒄𝒉𝒊𝒗𝒆</span>
-                <ArrowRight className="w-3 h-3" />
-              </button>
-            </ScrollReveal>
-          </div>
-
-          {/* 3 Featured Project Cards */}
-          <div className="space-y-8">
-            {featuredProjects.map((project, idx) => (
-              <motion.div
-                key={project.number}
-                variants={slideUpVariants}
-                initial="hidden"
-                whileInView="visible"
-                viewport={VIEWPORT_CONFIG}
-                transition={{ duration: 0.55, ease: EASE_SMOOTH, delay: idx * 0.08 }}
-                className="group relative bg-white border border-zinc-200/90 hover:border-[#FF6A00] rounded-2xl overflow-hidden transition-all duration-300 shadow-2xs hover:shadow-md"
-              >
-                <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
-                  
-                  {/* Left: Project Image */}
-                  <div className="lg:col-span-5 h-56 sm:h-64 lg:h-full relative overflow-hidden bg-zinc-950">
-                    <img
-                      src={project.image}
-                      alt={project.title}
-                      className="w-full h-full object-cover object-top opacity-90 group-hover:opacity-100 group-hover:scale-105 transition-all duration-500"
-                      loading="lazy"
-                    />
-                    <div className="absolute top-3 left-3">
-                      <span className="px-2.5 py-1 rounded-md text-[10px] font-mono font-bold bg-black/80 backdrop-blur-md text-[#FF6A00] border border-[#FF6A00]/40">
-                        PROJECT #{project.number}
-                      </span>
-                    </div>
-                  </div>
-
-                  {/* Right: Project Details */}
-                  <div className="lg:col-span-7 p-6 lg:p-8 flex flex-col justify-between space-y-4">
-                    <div>
-                      <h3 className="font-sans-modern font-bold text-xl sm:text-2xl text-zinc-900 group-hover:text-[#FF6A00] transition-colors mb-2">
-                        {project.title}
-                      </h3>
-                      <p className="font-sans-modern text-xs sm:text-sm text-zinc-600 leading-relaxed mb-3">
-                        {project.description}
-                      </p>
-                      
-                      {/* Relevant Areas */}
-                      <div className="p-3 bg-zinc-50 border border-zinc-200 rounded-xl text-xs font-sans-modern text-zinc-700">
-                        <span className="font-bold text-zinc-900 font-mono text-[11px] uppercase mr-1">𝑹𝒆𝒍𝒆𝒗𝒂𝒏𝒕 𝑨𝒓𝒆𝒂𝒔:</span>
-                        {project.areas}
-                      </div>
-                    </div>
-
-                    {/* Tech Badges */}
-                    <div className="flex flex-wrap gap-1.5">
-                      {project.technologies.map((tech) => (
-                        <span
-                          key={tech}
-                          className="px-2 py-0.5 text-[11px] font-mono bg-zinc-50 border border-zinc-200 text-zinc-700 rounded-md"
-                        >
-                          {tech}
-                        </span>
-                      ))}
-                    </div>
-
-                    {/* CTA Links */}
-                    <div className="pt-2 flex items-center gap-3">
-                      <a
-                        href={project.liveUrl}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="px-4 py-2 rounded-lg bg-[#FF6A00] hover:bg-[#FFA726] text-black font-sans-modern font-bold text-xs uppercase tracking-wider flex items-center gap-1.5 transition-all shadow-xs"
-                      >
-                        <span>𝑳𝒊𝒗𝒆 𝑫𝒆𝒎𝒐</span>
-                        <ArrowUpRight className="w-3.5 h-3.5" />
-                      </a>
-
-                      {project.githubUrl && (
-                        <a
-                          href={project.githubUrl}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="px-4 py-2 rounded-lg border border-zinc-200 bg-white hover:bg-zinc-50 hover:border-[#FF6A00] text-zinc-800 font-sans-modern font-bold text-xs uppercase tracking-wider flex items-center gap-1.5 transition-all"
-                        >
-                          <Github className="w-3.5 h-3.5" />
-                          <span>𝑺𝒐𝒖𝒓𝒄𝒆 𝑪𝒐𝒅𝒆</span>
-                        </a>
-                      )}
-                    </div>
-
-                  </div>
-
-                </div>
-              </motion.div>
-            ))}
-          </div>
-
-        </div>
-      </section>
-
-      {/* =========================================================================
-          SECTION 8: FREQUENTLY ASKED QUESTIONS
+          SECTION 7: FREQUENTLY ASKED QUESTIONS
           ========================================================================= */}
       <section 
         id="services-faq"
@@ -1053,7 +888,7 @@ export const ServicesPage: React.FC<ServicesPageProps> = ({
             <ScrollReveal direction="left">
               <div className="flex items-center gap-2 text-xs font-mono text-zinc-600 mb-2 tracking-wider font-semibold">
                 <span className="w-2 h-2 rounded-full bg-[#FF6A00] animate-pulse shadow-[0_0_6px_#FF6A00]" />
-                <span>𝑺𝑬𝑪𝑻𝑰𝑶𝑵 <span className="text-[#FF6A00] font-bold">08</span> // 𝑪𝑳𝑨𝑹𝑰𝑭𝑰𝑪𝑨𝑻𝑰𝑶𝑵𝑺</span>
+                <span>𝑺𝑬𝑪𝑻𝑰𝑶𝑵 <span className="text-[#FF6A00] font-bold">07</span> // 𝑪𝑳𝑨𝑹𝑰𝑭𝑰𝑪𝑨𝑻𝑰𝑶𝑵𝑺</span>
               </div>
               <div className="relative inline-block">
                 <h2 className="text-3xl sm:text-5xl font-black font-sans-modern text-zinc-900 tracking-tight">
