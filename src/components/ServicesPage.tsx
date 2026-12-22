@@ -13,8 +13,6 @@ import {
   Layout, 
   Server, 
   Sliders, 
-  KeyRound, 
-  Sparkles, 
   Wrench, 
   Rocket, 
   ExternalLink, 
@@ -33,7 +31,11 @@ import {
   Send,
   Workflow,
   Search,
-  Check
+  Check,
+  CreditCard,
+  AppWindow,
+  TrendingUp,
+  Sparkles
 } from 'lucide-react';
 
 interface ServicesPageProps {
@@ -65,71 +67,112 @@ export const ServicesPage: React.FC<ServicesPageProps> = ({
     }
   };
 
-  // Section 2: Core Services Data
+  // Section 2: Core Services Data (15 Professional Services)
   const coreServices = [
     {
       number: "01",
       title: "Full-Stack Web Development",
-      description: "Development of complete web applications with frontend interfaces, backend functionality, API integration, database connectivity, and authentication where required.",
-      technologies: ["React.js", "Next.js", "Node.js", "Express.js", "MongoDB"],
-      icon: Layers,
-      accentColor: "#FF6A00"
+      description: "End-to-end web application development combining responsive user interfaces, scalable server logic, APIs, and databases.",
+      technologies: ["React.js", "Next.js", "Node.js", "MongoDB"],
+      icon: Layers
     },
     {
       number: "02",
-      title: "Responsive Website Development",
-      description: "Building modern, user-friendly websites that adapt to mobile, tablet, and desktop screens with consistent layouts and intuitive navigation.",
-      technologies: ["HTML", "CSS", "JavaScript", "Tailwind CSS", "React.js"],
-      icon: Layout,
-      accentColor: "#2563EB"
+      title: "Frontend Development",
+      description: "Clean, interactive, and fast user interfaces built with modern components, semantic markup, and smooth user experiences.",
+      technologies: ["HTML5", "CSS3", "JavaScript", "Tailwind CSS"],
+      icon: Layout
     },
     {
       number: "03",
-      title: "Backend & API Development",
-      description: "Developing server-side functionality, REST API integrations, data handling, and communication between frontend applications and backend services.",
-      technologies: ["Node.js", "Express.js", "REST APIs", "MongoDB"],
-      icon: Server,
-      accentColor: "#10B981"
+      title: "Backend Development",
+      description: "Reliable server-side architecture, authentication flows, business logic, and secure data handling for web applications.",
+      technologies: ["Node.js", "Express.js", "Authentication", "Security"],
+      icon: Server
     },
     {
       number: "04",
-      title: "Admin Panels & CMS Development",
-      description: "Building administrative interfaces and content management functionality that make it easier to manage website content, images, buttons, and other supported content.",
-      technologies: ["Next.js", "React.js", "Payload CMS", "MongoDB"],
-      icon: Sliders,
-      accentColor: "#8B5CF6"
+      title: "React.js Development",
+      description: "Modular single-page applications and reusable UI component systems engineered for speed and maintainability.",
+      technologies: ["React.js", "Hooks", "State Management", "TypeScript"],
+      icon: Code2
     },
     {
       number: "05",
-      title: "Authentication & Database Integration",
-      description: "Integrating authentication flows, Google sign-in where appropriate, database operations, and user-specific application functionality.",
-      technologies: ["Firebase Authentication", "MongoDB", "Express.js"],
-      icon: KeyRound,
-      accentColor: "#F59E0B"
+      title: "Next.js Development",
+      description: "Modern Next.js websites with server-side rendering, fast page transitions, and search-friendly routing.",
+      technologies: ["Next.js", "SSR", "App Router", "SEO"],
+      icon: Globe
     },
     {
       number: "06",
-      title: "AI-Powered Web Applications",
-      description: "Building practical web application features with AI APIs, Python-based tools, and AI-assisted development workflows.",
-      technologies: ["Python", "JavaScript", "Streamlit", "AI APIs where applicable"],
-      icon: Sparkles,
-      accentColor: "#EC4899"
+      title: "Node.js & Express.js Development",
+      description: "Lightweight, scalable backend services and middleware built with Node.js and Express.js for production workloads.",
+      technologies: ["Node.js", "Express.js", "Middleware", "Async I/O"],
+      icon: Terminal
     },
     {
       number: "07",
-      title: "Bug Fixing & Website Improvements",
-      description: "Troubleshooting existing web applications, improving responsive layouts, fixing supported UI issues, integrating features, and resolving development problems.",
-      technologies: ["Debugging", "Responsive Fixes", "Feature Integration", "API Troubleshooting"],
-      icon: Wrench,
-      accentColor: "#06B6D4"
+      title: "REST API Development & Integration",
+      description: "Well-structured RESTful APIs and seamless integration of third-party services, webhooks, and external platforms.",
+      technologies: ["REST APIs", "JSON", "Webhooks", "Postman"],
+      icon: Workflow
     },
     {
       number: "08",
-      title: "Deployment & Integration",
-      description: "Helping configure and deploy supported web applications, integrate external services, manage environment configuration, and troubleshoot deployment issues.",
-      technologies: ["Git", "GitHub", "Vercel", "Render"],
-      icon: Rocket,
-      accentColor: "#14B8A6"
+      title: "MongoDB Database Design & Management",
+      description: "Structured database schemas, efficient indexing, CRUD operations, and reliable data modeling in MongoDB.",
+      technologies: ["MongoDB", "Mongoose", "Schemas", "Indexing"],
+      icon: Database
+    },
+    {
+      number: "09",
+      title: "Responsive Website Development",
+      description: "Mobile-first websites designed to look crisp and work smoothly across phones, tablets, laptops, and large displays.",
+      technologies: ["Mobile-First", "Flexbox", "CSS Grid", "Tailwind CSS"],
+      icon: Laptop
+    },
+    {
+      number: "10",
+      title: "Custom Admin Dashboard Development",
+      description: "Intuitive admin panels that let teams easily update website text, images, products, and content without touching code.",
+      technologies: ["Admin UI", "CMS Controls", "Role Access", "Analytics"],
+      icon: Sliders
+    },
+    {
+      number: "11",
+      title: "Custom Web Application Development",
+      description: "Tailored web applications built around your exact business workflow, user roles, and real-time feature requirements.",
+      technologies: ["Custom Logic", "MERN Stack", "Firebase", "Socket.IO"],
+      icon: AppWindow
+    },
+    {
+      number: "12",
+      title: "Payment Gateway Integration",
+      description: "Secure online checkout flows, payment verification webhooks, and order status handling for digital services and stores.",
+      technologies: ["Checkout Flows", "Webhooks", "Verification", "APIs"],
+      icon: CreditCard
+    },
+    {
+      number: "13",
+      title: "Website Deployment & Hosting",
+      description: "Production builds, domain configuration, environment setup, and smooth cloud deployment with continuous updates.",
+      technologies: ["Vercel", "Render", "GitHub", "Custom Domains"],
+      icon: Rocket
+    },
+    {
+      number: "14",
+      title: "Website Maintenance & Bug Fixing",
+      description: "Fast troubleshooting, UI layout repairs, performance cleanup, dependency updates, and ongoing technical support.",
+      technologies: ["Debugging", "UI Fixes", "Performance", "Updates"],
+      icon: Wrench
+    },
+    {
+      number: "15",
+      title: "SEO Optimization",
+      description: "Clean semantic HTML, metadata tuning, Core Web Vitals improvements, and search-engine visibility enhancements.",
+      technologies: ["Meta Tags", "Core Web Vitals", "Semantic HTML", "Analytics"],
+      icon: TrendingUp
     }
   ];
 
@@ -496,13 +539,13 @@ export const ServicesPage: React.FC<ServicesPageProps> = ({
               </div>
             </ScrollReveal>
             <ScrollReveal direction="right" className="text-xs font-mono text-zinc-500 max-w-xs text-left md:text-right">
-              <div>𝑺𝑬𝑹𝑽𝑰𝑪𝑬𝑺 𝑶𝑭𝑭𝑬𝑹𝑬𝑫: <span className="text-[#FF6A00] font-bold">08 𝑺𝑷𝑬𝑪𝑰𝑨𝑳𝑰𝒁𝑨𝑻𝑰𝑶𝑵𝑺</span></div>
+              <div>𝑺𝑬𝑹𝑽𝑰𝑪𝑬𝑺 𝑶𝑭𝑭𝑬𝑹𝑬𝑫: <span className="text-[#FF6A00] font-bold">15 𝑺𝑷𝑬𝑪𝑰𝑨𝑳𝑰𝒁𝑨𝑻𝑰𝑶𝑵𝑺</span></div>
               <div>𝑺𝑻𝑨𝑪𝑲: 𝑴𝑶𝑫𝑬𝑹𝑵 𝑴𝑬𝑹𝑵 & 𝑵𝑬𝑿𝑻.𝑱𝑺</div>
             </ScrollReveal>
           </div>
 
-          {/* 8 Cards Grid */}
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+          {/* 15 Cards Grid (5 balanced rows of 3 on desktop, 2 on tablet, 1 on mobile) */}
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-6">
             {coreServices.map((service, index) => {
               const IconComponent = service.icon;
               return (
@@ -512,8 +555,8 @@ export const ServicesPage: React.FC<ServicesPageProps> = ({
                   initial="hidden"
                   whileInView="visible"
                   viewport={VIEWPORT_CONFIG}
-                  transition={{ duration: 0.55, ease: EASE_SMOOTH, delay: (index % 4) * 0.07 }}
-                  className="group relative bg-white border border-zinc-200/90 hover:border-[#FF6A00] rounded-2xl p-6 flex flex-col justify-between transition-all duration-300 shadow-2xs hover:shadow-[0_16px_32px_-6px_rgba(255,106,0,0.18)] hover:-translate-y-1.5"
+                  transition={{ duration: 0.55, ease: EASE_SMOOTH, delay: (index % 3) * 0.07 }}
+                  className="group relative h-full bg-white border border-zinc-200/90 hover:border-[#FF6A00] rounded-2xl p-6 flex flex-col justify-between transition-all duration-300 shadow-2xs hover:shadow-[0_16px_32px_-6px_rgba(255,106,0,0.18)] hover:-translate-y-1.5"
                 >
                   <div>
                     {/* Top row: Number and Icon */}
@@ -521,7 +564,7 @@ export const ServicesPage: React.FC<ServicesPageProps> = ({
                       <span className="font-mono text-xs font-bold text-zinc-400 group-hover:text-[#FF6A00] transition-colors">
                         SERVICE #{service.number}
                       </span>
-                      <div className="w-10 h-10 rounded-xl bg-orange-50/70 border border-[#FF6A00]/20 flex items-center justify-center text-[#FF6A00] group-hover:bg-[#FF6A00] group-hover:text-black transition-all">
+                      <div className="w-11 h-11 rounded-xl bg-orange-50/70 border border-[#FF6A00]/20 flex items-center justify-center text-[#FF6A00] group-hover:bg-[#FF6A00] group-hover:text-black group-hover:scale-105 transition-all">
                         <IconComponent className="w-5 h-5" />
                       </div>
                     </div>
@@ -532,7 +575,7 @@ export const ServicesPage: React.FC<ServicesPageProps> = ({
                     </h3>
 
                     {/* Description */}
-                    <p className="font-sans-modern text-xs sm:text-sm text-zinc-600 leading-relaxed mb-6">
+                    <p className="font-sans-modern text-xs sm:text-sm text-zinc-600 leading-relaxed mb-5">
                       {service.description}
                     </p>
                   </div>
@@ -540,7 +583,7 @@ export const ServicesPage: React.FC<ServicesPageProps> = ({
                   {/* Technology Badges */}
                   <div className="pt-4 border-t border-zinc-100">
                     <div className="text-[10px] font-mono font-semibold text-zinc-400 uppercase tracking-wider mb-2">
-                      Technologies
+                      Focus Areas
                     </div>
                     <div className="flex flex-wrap gap-1.5">
                       {service.technologies.map((tech) => (
