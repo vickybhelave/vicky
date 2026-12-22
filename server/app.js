@@ -272,7 +272,8 @@ export function createCmsApp(options = {}) {
   const mediaFilePath = path.join(dataDir, 'media.json');
   const authFilePath = path.join(dataDir, 'auth.json');
 
-  if (!process.env.ADMIN_USERNAME) process.env.ADMIN_USERNAME = 'admin';
+  if (!process.env.ADMIN_EMAIL) process.env.ADMIN_EMAIL = 'vickybhelave25@navgurukul.org';
+  if (!process.env.ADMIN_USERNAME) process.env.ADMIN_USERNAME = process.env.ADMIN_EMAIL;
   if (!process.env.ADMIN_PASSWORD) process.env.ADMIN_PASSWORD = 'admin123';
   if (!process.env.SESSION_SECRET) process.env.SESSION_SECRET = 'portfolio-admin-secret-key';
 

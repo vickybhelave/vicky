@@ -632,7 +632,7 @@ export function AdminDashboard({ onExitAdmin, onPortfolioUpdated }: AdminDashboa
           <form onSubmit={handleLogin} className="space-y-4">
             <div>
               <label className="block text-[11px] font-mono font-bold uppercase tracking-wider text-zinc-600 mb-1.5">
-                Username
+                Admin Email
               </label>
               <input
                 type="text"
@@ -640,7 +640,7 @@ export function AdminDashboard({ onExitAdmin, onPortfolioUpdated }: AdminDashboa
                 autoComplete="username"
                 value={loginForm.username}
                 onChange={(e) => setLoginForm((f) => ({ ...f, username: e.target.value }))}
-                placeholder="Enter admin username"
+                placeholder="Enter admin email"
                 className="w-full px-3.5 py-2.5 text-sm rounded-xl border border-zinc-200 bg-zinc-50 focus:bg-white focus:outline-none focus:border-[#FF6A00]"
               />
             </div>

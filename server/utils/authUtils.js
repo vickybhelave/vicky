@@ -23,20 +23,40 @@ export function verifyPassword(password, storedHash) {
   }
 }
 
-export async function ensureAdminUser(authFilePath) {
-  const username = process.env.ADMIN_USERNAME || 'admin';
+function getConfiguredAdminIdentity() {
+  const email = (process.env.ADMIN_EMAIL || 'vickybhelave25@navgurukul.org').trim().toLowerCase();
+  const username = (process.env.ADMIN_USERNAME || email).trim();
   const defaultPassword = process.env.ADMIN_PASSWORD || 'admin123';
+  return { email, username, defaultPassword };
+}
+
+export async function ensureAdminUser(authFilePath) {
+  const { email, username, defaultPassword } = getConfiguredAdminIdentity();
 
   if (isMongoConnected()) {
-    const existing = await AdminUser.findOne({ username });
+    const existing = await AdminUser.findOne({
+      $or: [{ email }, { username }],
+    });
     if (existing) return existing;
 
-    // Migrate passwordHash from legacy auth.json if present
+    // If upgrading from legacy 'admin' account, replace/update when configured email matches
+    const legacyAdmin = await AdminUser.findOne({ username: 'admin' });
+    if (legacyAdmin && (email !== 'admin' || process.env.ADMIN_PASSWORD)) {
+      legacyAdmin.email = email;
+      legacyAdmin.username = username;
+      legacyAdmin.passwordHash = hashPassword(defaultPassword);
+      await legacyAdmin.save();
+      return legacyAdmin;
+    }
+
     let passwordHash = hashPassword(defaultPassword);
     if (authFilePath && existsSync(authFilePath)) {
       try {
         const legacy = JSON.parse(readFileSync(authFilePath, 'utf8'));
-        if (legacy?.username === username && legacy?.passwordHash) {
+        if (
+          legacy?.passwordHash &&
+          (legacy?.email?.toLowerCase() === email || legacy?.username === username)
+        ) {
           passwordHash = legacy.passwordHash;
         }
       } catch {
@@ -44,7 +64,7 @@ export async function ensureAdminUser(authFilePath) {
       }
     }
 
-    return AdminUser.create({ username, passwordHash, role: 'admin' });
+    return AdminUser.create({ username, email, passwordHash, role: 'admin' });
   }
 
   // Legacy file fallback if DB is temporarily disconnected
@@ -52,13 +72,20 @@ export async function ensureAdminUser(authFilePath) {
   if (existsSync(authFilePath)) {
     try {
       const parsed = JSON.parse(readFileSync(authFilePath, 'utf8'));
-      if (parsed?.username && parsed?.passwordHash) return parsed;
+      if (
+        parsed?.passwordHash &&
+        (parsed?.email?.toLowerCase() === email || parsed?.username === username)
+      ) {
+        return parsed;
+      }
     } catch {
       // Fall through to recreate
     }
   }
+
   const initialAuth = {
     username,
+    email,
     passwordHash: hashPassword(defaultPassword),
     role: 'admin',
     updatedAt: new Date().toISOString(),
@@ -67,29 +94,40 @@ export async function ensureAdminUser(authFilePath) {
   return initialAuth;
 }
 
-export async function verifyAdminLogin(username, password, authFilePath) {
-  const trimmed = String(username || '').trim();
+export async function verifyAdminLogin(identifier, password, authFilePath) {
+  const trimmed = String(identifier || '').trim();
+  const normalizedEmail = trimmed.toLowerCase();
   if (!trimmed || !password) return null;
 
   if (isMongoConnected()) {
     await ensureAdminUser(authFilePath);
-    const user = await AdminUser.findOne({ username: trimmed });
+    const user = await AdminUser.findOne({
+      $or: [{ email: normalizedEmail }, { username: trimmed }],
+    });
     if (!user || !verifyPassword(password, user.passwordHash)) return null;
     user.lastLoginAt = new Date();
     await user.save();
-    return { username: user.username, role: user.role || 'admin' };
+    return { username: user.username, email: user.email || user.username, role: user.role || 'admin' };
   }
 
   const fileAuth = await ensureAdminUser(authFilePath);
-  if (trimmed === fileAuth.username && verifyPassword(password, fileAuth.passwordHash)) {
-    return { username: fileAuth.username, role: 'admin' };
+  const matchesId =
+    normalizedEmail === String(fileAuth.email || '').toLowerCase() ||
+    trimmed === fileAuth.username;
+  if (matchesId && verifyPassword(password, fileAuth.passwordHash)) {
+    return { username: fileAuth.username, email: fileAuth.email || fileAuth.username, role: 'admin' };
   }
   return null;
 }
 
-export async function updateAdminPassword(username, currentPassword, newPassword, authFilePath) {
+export async function updateAdminPassword(identifier, currentPassword, newPassword, authFilePath) {
+  const trimmed = String(identifier || '').trim();
+  const normalizedEmail = trimmed.toLowerCase();
+
   if (isMongoConnected()) {
-    const user = await AdminUser.findOne({ username });
+    const user = await AdminUser.findOne({
+      $or: [{ email: normalizedEmail }, { username: trimmed }],
+    });
     if (!user || !verifyPassword(currentPassword, user.passwordHash)) {
       return { ok: false, error: 'Current password is incorrect.' };
     }
@@ -104,6 +142,7 @@ export async function updateAdminPassword(username, currentPassword, newPassword
   }
   const nextAuth = {
     username: fileAuth.username,
+    email: fileAuth.email,
     passwordHash: hashPassword(newPassword),
     role: 'admin',
     updatedAt: new Date().toISOString(),

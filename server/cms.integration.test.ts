@@ -61,6 +61,7 @@ test('Portfolio CMS MongoDB CRUD, auth protection, uploads, draft/publish & rest
   const dataDir = path.join(tmpDir, 'data');
   const uploadDir = path.join(tmpDir, 'uploads');
 
+  process.env.ADMIN_EMAIL = 'admin@test.local';
   process.env.ADMIN_USERNAME = 'admin';
   process.env.ADMIN_PASSWORD = 'test-password-123';
   process.env.SESSION_SECRET = 'test-session-secret';
@@ -93,11 +94,11 @@ test('Portfolio CMS MongoDB CRUD, auth protection, uploads, draft/publish & rest
       const pubData1 = (await pubRes1.json()) as { publishedVersion?: number };
       const v1 = Number(pubData1.publishedVersion || 1);
 
-      // 3. Sign in with valid credentials
+      // 3. Sign in with valid email + credentials
       const loginRes = await fetch(`${url1}/api/admin/login`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ username: 'admin', password: 'test-password-123' }),
+        body: JSON.stringify({ username: 'admin@test.local', password: 'test-password-123' }),
       });
       assert.equal(loginRes.status, 200);
       const cookie = (loginRes.headers.get('set-cookie') || '').split(';')[0];
