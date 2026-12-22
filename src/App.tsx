@@ -13,6 +13,7 @@ import { Contact } from './components/Contact';
 import { Footer } from './components/Footer';
 import { BackgroundCanvas } from './components/BackgroundCanvas';
 import { CursorGlow } from './components/CursorGlow';
+import { SmokeCursorCanvas } from './components/SmokeCursorCanvas';
 import { ScrollProgressBar } from './components/ScrollProgressBar';
 import { IntroLoader } from './components/IntroLoader';
 import { AdminDashboard } from './components/AdminDashboard';
@@ -311,6 +312,9 @@ function PortfolioSite({ portfolioVersion, showIntro, onCompleteIntro, onOpenAdm
 
       {/* Subtle Desktop Mouse Glow */}
       <CursorGlow />
+
+      {/* Colorful Magical Fluid Smoke Cursor Effect */}
+      <SmokeCursorCanvas />
 
       {/* Universal Click Ripple Effect */}
       <div className="fixed inset-0 pointer-events-none z-50 overflow-hidden" aria-hidden="true">
