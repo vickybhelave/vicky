@@ -82,7 +82,11 @@ export const Hero: React.FC<HeroProps> = ({
   const portraitAspect = (portraitOverride?.aspect ?? PERSONAL_INFO.portraitAspect ?? '4/3.5') as PortraitAspect;
   const portraitCustomHeight = Number(portraitOverride?.customHeight ?? PERSONAL_INFO.portraitCustomHeight ?? 420);
   const portraitFit = portraitOverride?.fit ?? PERSONAL_INFO.portraitFit ?? 'cover';
-  const portraitRadius = Number(portraitOverride?.radius ?? PERSONAL_INFO.portraitRadius ?? 12);
+  const portraitRadius = Number(portraitOverride?.radius ?? PERSONAL_INFO.portraitRadius ?? 9999);
+  const portraitShape = ((PERSONAL_INFO as Record<string, any>).portraitShape ?? (portraitRadius >= 999 ? 'circle' : 'rounded')) as 'circle' | 'rounded' | 'square';
+  const isCircle = portraitShape === 'circle' || portraitRadius >= 999;
+  const effectiveAspect = isCircle ? '1/1' : portraitAspect;
+  const effectiveRadius = isCircle ? '9999px' : portraitShape === 'square' ? '0px' : `${portraitRadius}px`;
 
   const heroGreeting = portraitOverride?.greeting ?? PERSONAL_INFO.heroGreeting ?? 'Hello !';
   const heroName = portraitOverride?.name ?? PERSONAL_INFO.heroName ?? 'Vicky Bhelave';
@@ -132,9 +136,9 @@ export const Hero: React.FC<HeroProps> = ({
 
   const frameStyle: React.CSSProperties = {
     maxWidth: `${Math.min(680, Math.max(200, portraitWidth))}px`,
-    ...(portraitAspect === 'custom'
+    ...(effectiveAspect === 'custom'
       ? { height: `${Math.min(680, Math.max(180, portraitCustomHeight))}px` }
-      : { aspectRatio: getAspectRatioValue(portraitAspect) })
+      : { aspectRatio: getAspectRatioValue(effectiveAspect) })
   };
   return (
     <section 
@@ -226,23 +230,35 @@ export const Hero: React.FC<HeroProps> = ({
           {/* Outer Technical Frame */}
           <div className="relative w-full mx-auto group" style={{ maxWidth: frameStyle.maxWidth }}>
             <div
-              className="relative w-full"
+              className={`relative w-full ${
+                isCircle
+                  ? 'p-1.5 rounded-full border-2 border-[#FF6A00]/65 bg-white shadow-[0_0_32px_rgba(255,106,0,0.2)] group-hover:border-[#FF6A00] transition-colors'
+                  : ''
+              }`}
               style={
-                portraitAspect === 'custom'
+                effectiveAspect === 'custom'
                   ? { height: frameStyle.height }
                   : { aspectRatio: frameStyle.aspectRatio }
               }
             >
-              {/* Corner Reticles */}
-              <div className="absolute -top-2 -left-2 w-5 h-5 border-t-2 border-l-2 border-[#FF6A00] z-20" />
-              <div className="absolute -top-2 -right-2 w-5 h-5 border-t-2 border-r-2 border-[#FF6A00] z-20" />
-              <div className="absolute -bottom-2 -left-2 w-5 h-5 border-b-2 border-l-2 border-[#FF6A00] z-20" />
-              <div className="absolute -bottom-2 -right-2 w-5 h-5 border-b-2 border-r-2 border-[#FF6A00] z-20" />
+              {/* Corner Reticles (Rectangular frames only) */}
+              {!isCircle && (
+                <>
+                  <div className="absolute -top-2 -left-2 w-5 h-5 border-t-2 border-l-2 border-[#FF6A00] z-20" />
+                  <div className="absolute -top-2 -right-2 w-5 h-5 border-t-2 border-r-2 border-[#FF6A00] z-20" />
+                  <div className="absolute -bottom-2 -left-2 w-5 h-5 border-b-2 border-l-2 border-[#FF6A00] z-20" />
+                  <div className="absolute -bottom-2 -right-2 w-5 h-5 border-b-2 border-r-2 border-[#FF6A00] z-20" />
+                </>
+              )}
 
               {/* Portrait Image Container */}
               <div
-                className="relative w-full h-full overflow-hidden bg-zinc-100 border border-zinc-200 group-hover:border-[#FF6A00] transition-colors shadow-sm"
-                style={{ borderRadius: `${portraitRadius}px` }}
+                className={`relative w-full h-full overflow-hidden bg-zinc-100 ${
+                  isCircle
+                    ? 'border border-zinc-200'
+                    : 'border border-zinc-200 group-hover:border-[#FF6A00] transition-colors shadow-sm'
+                }`}
+                style={{ borderRadius: effectiveRadius }}
               >
                 <div
                   className="w-full h-full transition-transform duration-300 ease-out"

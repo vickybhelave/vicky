@@ -58,13 +58,15 @@ export const AdminContentManager: React.FC<AdminContentManagerProps> = ({
   };
 
   const posX = Number(info.portraitPosX ?? 54);
-  const posY = Number(info.portraitPosY ?? 56);
+  const posY = Number(info.portraitPosY ?? 38);
   const zoom = Number(info.portraitZoom ?? 1.08);
-  const width = Number(info.portraitWidth ?? 440);
-  const aspect = (info.portraitAspect as PortraitAspect) || '4/3.5';
+  const width = Number(info.portraitWidth ?? 420);
+  const aspect = (info.portraitAspect as PortraitAspect) || '1/1';
   const customHeight = Number(info.portraitCustomHeight ?? 420);
   const fit = info.portraitFit === 'contain' ? 'contain' : 'cover';
-  const radius = Number(info.portraitRadius ?? 12);
+  const radius = Number(info.portraitRadius ?? 9999);
+  const shape = (info.portraitShape || (radius >= 999 ? 'circle' : 'rounded')) as 'circle' | 'rounded' | 'square';
+  const isCircle = shape === 'circle' || radius >= 999;
 
   const handleHeroDragStart = (e: React.PointerEvent<HTMLDivElement>) => {
     e.currentTarget.setPointerCapture(e.pointerId);
@@ -127,9 +129,9 @@ export const AdminContentManager: React.FC<AdminContentManagerProps> = ({
                 className="relative overflow-hidden cursor-grab active:cursor-grabbing border-2 border-[#FF6A00]/40 shadow-lg select-none bg-white"
                 style={{
                   width: previewWidth,
-                  aspectRatio: aspect === 'custom' ? undefined : getAspectRatioValue(aspect),
-                  height: aspect === 'custom' ? Math.min(340, customHeight) : undefined,
-                  borderRadius: `${radius}px`,
+                  aspectRatio: isCircle ? '1 / 1' : aspect === 'custom' ? undefined : getAspectRatioValue(aspect),
+                  height: !isCircle && aspect === 'custom' ? Math.min(340, customHeight) : undefined,
+                  borderRadius: isCircle ? '9999px' : shape === 'square' ? '0px' : `${radius}px`,
                 }}
               >
                 <img
@@ -157,16 +159,73 @@ export const AdminContentManager: React.FC<AdminContentManagerProps> = ({
               }}
             />
 
+            <div>
+              <label className={labelCls}>Frame Shape</label>
+              <div className="grid grid-cols-3 gap-2">
+                <button
+                  type="button"
+                  onClick={() =>
+                    updateInfo({
+                      portraitShape: 'circle',
+                      portraitAspect: '1/1',
+                      portraitRadius: 9999,
+                    })
+                  }
+                  className={`px-2.5 py-2 rounded-xl border text-[11px] font-mono font-bold cursor-pointer transition-all ${
+                    isCircle
+                      ? 'bg-[#FF6A00] border-[#FF6A00] text-white shadow-xs'
+                      : 'bg-white border-zinc-200 text-zinc-700 hover:border-[#FF6A00]'
+                  }`}
+                >
+                  360° Circle
+                </button>
+                <button
+                  type="button"
+                  onClick={() =>
+                    updateInfo({
+                      portraitShape: 'rounded',
+                      portraitAspect: info.portraitAspect === '1/1' ? '4/3.5' : info.portraitAspect || '4/3.5',
+                      portraitRadius: radius >= 999 ? 20 : radius,
+                    })
+                  }
+                  className={`px-2.5 py-2 rounded-xl border text-[11px] font-mono font-bold cursor-pointer transition-all ${
+                    !isCircle && shape === 'rounded'
+                      ? 'bg-zinc-900 border-zinc-900 text-white shadow-xs'
+                      : 'bg-white border-zinc-200 text-zinc-700 hover:border-[#FF6A00]'
+                  }`}
+                >
+                  Rounded
+                </button>
+                <button
+                  type="button"
+                  onClick={() =>
+                    updateInfo({
+                      portraitShape: 'square',
+                      portraitRadius: 0,
+                    })
+                  }
+                  className={`px-2.5 py-2 rounded-xl border text-[11px] font-mono font-bold cursor-pointer transition-all ${
+                    !isCircle && shape === 'square'
+                      ? 'bg-zinc-900 border-zinc-900 text-white shadow-xs'
+                      : 'bg-white border-zinc-200 text-zinc-700 hover:border-[#FF6A00]'
+                  }`}
+                >
+                  Sharp Box
+                </button>
+              </div>
+            </div>
+
             <div className="grid grid-cols-2 gap-2.5 pt-1">
               <div>
                 <label className={labelCls}>Aspect Ratio</label>
                 <select
-                  value={aspect}
+                  value={isCircle ? '1/1' : aspect}
+                  disabled={isCircle}
                   onChange={(e) => updateInfo({ portraitAspect: e.target.value })}
-                  className={inputCls}
+                  className={`${inputCls} disabled:opacity-60`}
                 >
-                  <option value="4/3.5">4 / 3.5 (Default)</option>
                   <option value="1/1">1 / 1 Square</option>
+                  <option value="4/3.5">4 / 3.5</option>
                   <option value="3/4">3 / 4 Portrait</option>
                   <option value="4/3">4 / 3 Landscape</option>
                   <option value="16/10">16 / 10 Wide</option>
@@ -197,14 +256,23 @@ export const AdminContentManager: React.FC<AdminContentManagerProps> = ({
                 />
               </div>
               <div>
-                <label className={labelCls}>Border Radius ({radius}px)</label>
+                <label className={labelCls}>
+                  Border Radius ({isCircle ? '360°' : `${radius}px`})
+                </label>
                 <input
                   type="range"
                   min={0}
-                  max={64}
-                  step={2}
-                  value={radius}
-                  onChange={(e) => updateInfo({ portraitRadius: Number(e.target.value) })}
+                  max={240}
+                  step={4}
+                  value={isCircle ? 240 : Math.min(240, radius)}
+                  onChange={(e) => {
+                    const val = Number(e.target.value);
+                    if (val >= 240) {
+                      updateInfo({ portraitShape: 'circle', portraitAspect: '1/1', portraitRadius: 9999 });
+                    } else {
+                      updateInfo({ portraitShape: val === 0 ? 'square' : 'rounded', portraitRadius: val });
+                    }
+                  }}
                   className="w-full accent-[#FF6A00]"
                 />
               </div>

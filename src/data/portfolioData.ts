@@ -78,12 +78,13 @@ export const PERSONAL_INFO = {
   portraitImage: "/src/assets/images/vicky_hero_portrait_2.jpg",
   portraitZoom: 1.08,
   portraitPosX: 54,
-  portraitPosY: 56,
-  portraitWidth: 440,
-  portraitAspect: "4/3.5",
+  portraitPosY: 38,
+  portraitWidth: 420,
+  portraitAspect: "1/1",
   portraitCustomHeight: 420,
   portraitFit: "cover",
-  portraitRadius: 12
+  portraitShape: "circle" as "circle" | "rounded" | "square",
+  portraitRadius: 9999
 };
 
 export const HERO_METRICS: HeroMetricItem[] = [
