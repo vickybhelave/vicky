@@ -221,6 +221,9 @@ export interface MediaAsset {
   mimeType: string;
   size: number;
   category: MediaCategory;
+  cloudinaryPublicId?: string;
+  resourceType?: 'image' | 'raw';
+  storageProvider?: 'cloudinary' | 'local';
   uploadedAt: string;
 }
 
@@ -245,6 +248,7 @@ export interface PortfolioSnapshot {
   };
   uiSettings: UiSettings;
   mediaLibrary?: MediaAsset[];
+  publishedVersion?: number;
   publishedAt?: string;
   updatedAt?: string;
 }

@@ -170,7 +170,18 @@ export const AdminMediaLibrary: React.FC<AdminMediaLibraryProps> = ({
                     {asset.name}
                   </div>
                   <div className="flex items-center justify-between text-[10px] font-mono text-zinc-500 mt-1">
-                    <span className="uppercase px-1.5 py-0.5 rounded bg-zinc-100">{asset.category}</span>
+                    <div className="flex items-center gap-1">
+                      <span className="uppercase px-1.5 py-0.5 rounded bg-zinc-100">{asset.category}</span>
+                      <span
+                        className={`uppercase px-1.5 py-0.5 rounded ${
+                          asset.storageProvider === 'cloudinary'
+                            ? 'bg-sky-50 text-sky-700 border border-sky-200'
+                            : 'bg-zinc-100 text-zinc-600'
+                        }`}
+                      >
+                        {asset.storageProvider === 'cloudinary' ? 'Cloudinary' : 'Local'}
+                      </span>
+                    </div>
                     <span>{asset.size ? `${Math.max(1, Math.round(asset.size / 1024))} KB` : 'asset'}</span>
                   </div>
                 </div>

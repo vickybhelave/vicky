@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useCallback, useEffect, useState } from 'react';
 import { MotionConfig, motion, useReducedMotion } from 'motion/react';
 import { EASE_SMOOTH } from './components/MotionPrimitives';
 import { Navbar } from './components/Navbar';
@@ -22,7 +22,7 @@ import { sound } from './utils/audio';
 import { useUnicodeBoldItalicText, toBoldItalicSerif } from './utils/unicodeFont';
 import { applyPortfolioSnapshot, UI_SETTINGS } from './data/portfolioData';
 import { applyUiSettings } from './utils/themeEngine';
-import { loadLocalPublishedPortfolio } from './utils/portfolioStorage';
+import { loadLocalPublishedPortfolio, saveLocalPublishedPortfolio } from './utils/portfolioStorage';
 
 interface ClickRipple {
   id: number;
@@ -52,6 +52,24 @@ export default function App() {
     applyUiSettings(UI_SETTINGS);
   }, [portfolioVersion]);
 
+  const fetchPublishedFromServer = useCallback(async () => {
+    try {
+      const res = await fetch(`/api/portfolio?v=${Date.now()}`, {
+        cache: 'no-store',
+        headers: { 'Cache-Control': 'no-cache' },
+      });
+      if (!res.ok) return;
+      const data = await res.json();
+      if (data && typeof data === 'object') {
+        applyPortfolioSnapshot(data);
+        saveLocalPublishedPortfolio(data);
+        setPortfolioVersion((value) => value + 1);
+      }
+    } catch {
+      // Keep localStorage/static portfolio as fallback when the API is unavailable.
+    }
+  }, []);
+
   useEffect(() => {
     const localSnapshot = loadLocalPublishedPortfolio();
     if (localSnapshot) {
@@ -59,22 +77,36 @@ export default function App() {
       setPortfolioVersion((value) => value + 1);
     }
 
-    fetch('/api/portfolio')
-      .then((res) => (res.ok ? res.json() : null))
-      .then((data) => {
-        if (data && typeof data === 'object') {
-          const localTime = localSnapshot?.updatedAt ? Date.parse(localSnapshot.updatedAt) : 0;
-          const serverTime = data?.updatedAt ? Date.parse(data.updatedAt) : 0;
-          if (!localSnapshot || (serverTime > 0 && serverTime >= localTime)) {
-            applyPortfolioSnapshot(data);
-            setPortfolioVersion((value) => value + 1);
-          }
+    fetchPublishedFromServer();
+
+    const handleFocus = () => {
+      fetchPublishedFromServer();
+    };
+    const handleVisibility = () => {
+      if (document.visibilityState === 'visible') {
+        fetchPublishedFromServer();
+      }
+    };
+
+    window.addEventListener('focus', handleFocus);
+    document.addEventListener('visibilitychange', handleVisibility);
+
+    let channel: BroadcastChannel | null = null;
+    if (typeof BroadcastChannel !== 'undefined') {
+      channel = new BroadcastChannel('vicky_portfolio_cms');
+      channel.onmessage = (event) => {
+        if (event.data?.type === 'PUBLISHED') {
+          fetchPublishedFromServer();
         }
-      })
-      .catch(() => {
-        // Keep localStorage/static portfolio as fallback when the API is unavailable.
-      });
-  }, []);
+      };
+    }
+
+    return () => {
+      window.removeEventListener('focus', handleFocus);
+      document.removeEventListener('visibilitychange', handleVisibility);
+      channel?.close();
+    };
+  }, [fetchPublishedFromServer]);
 
   const openAdmin = () => {
     if (typeof window !== 'undefined' && !window.location.pathname.startsWith('/admin')) {
@@ -90,6 +122,7 @@ export default function App() {
       applyPortfolioSnapshot(localSnapshot);
       setPortfolioVersion((value) => value + 1);
     }
+    fetchPublishedFromServer();
     if (typeof window !== 'undefined' && window.location.pathname.startsWith('/admin')) {
       window.history.pushState({}, '', '/');
     }

@@ -143,10 +143,19 @@ const SIDEBAR_TABS: Array<{
 
 export function AdminDashboard({ onExitAdmin, onPortfolioUpdated }: AdminDashboardProps) {
   const [status, setStatus] = useState('');
+  const [statusType, setStatusType] = useState<'info' | 'success' | 'error'>('info');
   const [loading, setLoading] = useState(true);
+  const [isBusy, setIsBusy] = useState(false);
+  const [dbMode, setDbMode] = useState<'mongodb' | 'file-fallback'>('mongodb');
+  const [cloudinaryReady, setCloudinaryReady] = useState(false);
   const [storageMode, setStorageMode] = useState<'server' | 'local'>('server');
   const [loginForm, setLoginForm] = useState({ username: '', password: '' });
   const [isAuthenticated, setIsAuthenticated] = useState(false);
+
+  const setNotice = (message: string, type: 'info' | 'success' | 'error' = 'info') => {
+    setStatus(message);
+    setStatusType(type);
+  };
 
   const [snapshot, setSnapshot] = useState<PortfolioSnapshot>(() =>
     normalizeSnapshot(loadLocalAdminEnvelope()?.draft)
@@ -197,7 +206,11 @@ export function AdminDashboard({ onExitAdmin, onPortfolioUpdated }: AdminDashboa
       const data = await parseJsonResponse<{
         draft?: Partial<PortfolioSnapshot>;
         published?: Partial<PortfolioSnapshot>;
+        database?: 'mongodb' | 'file-fallback';
+        cloudinaryConfigured?: boolean;
       }>(response);
+      if (data?.database) setDbMode(data.database);
+      setCloudinaryReady(Boolean(data?.cloudinaryConfigured));
       const local = loadLocalAdminEnvelope();
       const next = normalizeSnapshot(data?.draft ?? data?.published ?? local?.draft);
 
@@ -219,7 +232,12 @@ export function AdminDashboard({ onExitAdmin, onPortfolioUpdated }: AdminDashboa
       setPublishedAt(data?.published?.publishedAt || local?.published?.publishedAt);
       setStorageMode('server');
       setDirty(false);
-      setStatus('CMS synced with Express backend.');
+      setNotice(
+        data?.database === 'mongodb'
+          ? 'CMS synced with MongoDB.'
+          : 'CMS synced with backend API.',
+        'success'
+      );
       setIsAuthenticated(true);
     } catch {
       const localAuthed =
@@ -274,7 +292,7 @@ export function AdminDashboard({ onExitAdmin, onPortfolioUpdated }: AdminDashboa
 
   const handleLogin = async (event: React.FormEvent) => {
     event.preventDefault();
-    setStatus('Verifying credentials...');
+    setNotice('Verifying credentials...', 'info');
     try {
       const response = await fetch('/api/admin/login', {
         method: 'POST',
@@ -287,7 +305,7 @@ export function AdminDashboard({ onExitAdmin, onPortfolioUpdated }: AdminDashboa
       });
       const data = await parseJsonResponse<{ error?: string }>(response);
       if (!response.ok) {
-        setStatus(data?.error || 'Invalid username or password.');
+        setNotice(data?.error || 'Invalid username or password.', 'error');
         setIsAuthenticated(false);
         return;
       }
@@ -297,7 +315,7 @@ export function AdminDashboard({ onExitAdmin, onPortfolioUpdated }: AdminDashboa
       setLoginForm({ username: '', password: '' });
       await fetchPortfolio();
     } catch {
-      setStatus('CMS backend server is unreachable. Start the server (npm run server) to sign in.');
+      setNotice('CMS backend server is unreachable. Start the server (npm run server) to sign in.', 'error');
       setIsAuthenticated(false);
     }
   };
@@ -313,14 +331,15 @@ export function AdminDashboard({ onExitAdmin, onPortfolioUpdated }: AdminDashboa
     }
     setIsAuthenticated(false);
     setDirty(false);
-    setStatus('Signed out cleanly.');
+    setNotice('Signed out cleanly.', 'info');
   };
 
   const saveDraft = async () => {
+    setIsBusy(true);
     const stamped = { ...snapshot, updatedAt: new Date().toISOString() };
     saveLocalDraftPortfolio(stamped as Record<string, any>);
     try {
-      setStatus('Saving draft...');
+      setNotice('Saving draft...', 'info');
       const response = await fetch('/api/admin/portfolio', {
         method: 'PUT',
         credentials: 'include',
@@ -331,15 +350,18 @@ export function AdminDashboard({ onExitAdmin, onPortfolioUpdated }: AdminDashboa
       if (!response.ok) throw new Error(data?.error || 'Draft save failed.');
       setStorageMode('server');
       setDirty(false);
-      setStatus(data?.message || 'Draft saved on server.');
-    } catch {
+      setNotice(data?.message || 'Draft saved to database.', 'success');
+    } catch (err) {
       setStorageMode('local');
       setDirty(false);
-      setStatus('Draft saved in browser storage.');
+      setNotice(err instanceof Error ? `${err.message} Saved to browser storage.` : 'Draft saved in browser storage.', 'error');
+    } finally {
+      setIsBusy(false);
     }
   };
 
   const publishLive = async () => {
+    setIsBusy(true);
     const now = new Date().toISOString();
     const stamped: PortfolioSnapshot = { ...snapshot, updatedAt: now, publishedAt: now };
     setSnapshot(stamped);
@@ -348,24 +370,45 @@ export function AdminDashboard({ onExitAdmin, onPortfolioUpdated }: AdminDashboa
     onPortfolioUpdated?.();
 
     try {
-      setStatus('Publishing changes live...');
+      setNotice('Publishing changes live...', 'info');
       const response = await fetch('/api/admin/publish', {
         method: 'POST',
         credentials: 'include',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(stamped),
       });
-      const data = await parseJsonResponse<{ message?: string; error?: string }>(response);
+      const data = await parseJsonResponse<{
+        message?: string;
+        error?: string;
+        publishedVersion?: number;
+        publishedAt?: string;
+      }>(response);
       if (!response.ok) throw new Error(data?.error || 'Publish failed.');
+
+      const publishedPayload: PortfolioSnapshot = {
+        ...stamped,
+        publishedVersion: data?.publishedVersion,
+        publishedAt: data?.publishedAt || now,
+      };
+      setSnapshot(publishedPayload);
+      saveLocalPublishedPortfolio(publishedPayload as Record<string, any>);
       setStorageMode('server');
-      setPublishedAt(now);
+      setPublishedAt(publishedPayload.publishedAt);
       setDirty(false);
-      setStatus(data?.message || 'Published live to public portfolio!');
-    } catch {
+      setNotice(data?.message || 'Published live to public portfolio!', 'success');
+
+      if (typeof BroadcastChannel !== 'undefined') {
+        const ch = new BroadcastChannel('vicky_portfolio_cms');
+        ch.postMessage({ type: 'PUBLISHED', publishedVersion: data?.publishedVersion });
+        ch.close();
+      }
+    } catch (err) {
       setStorageMode('local');
       setPublishedAt(now);
       setDirty(false);
-      setStatus('Published live (saved in browser storage).');
+      setNotice(err instanceof Error ? `${err.message} Published locally.` : 'Published live (saved in browser storage).', 'error');
+    } finally {
+      setIsBusy(false);
     }
   };
 
@@ -671,8 +714,23 @@ export function AdminDashboard({ onExitAdmin, onPortfolioUpdated }: AdminDashboa
               CMS Studio
             </span>
             <span className="text-[10px] font-mono px-2 py-0.5 rounded-full bg-zinc-100 border border-zinc-200 text-zinc-600 uppercase">
-              {storageMode === 'server' ? 'Server Sync' : 'Browser Storage'}
+              {storageMode === 'server'
+                ? dbMode === 'mongodb'
+                  ? 'MongoDB'
+                  : 'Server File'
+                : 'Offline Cache'}
             </span>
+            {storageMode === 'server' && (
+              <span
+                className={`text-[10px] font-mono px-2 py-0.5 rounded-full border uppercase ${
+                  cloudinaryReady
+                    ? 'bg-sky-50 border-sky-200 text-sky-700'
+                    : 'bg-zinc-100 border-zinc-200 text-zinc-500'
+                }`}
+              >
+                {cloudinaryReady ? 'Cloudinary' : 'Local Media'}
+              </span>
+            )}
             {dirty ? (
               <span className="text-[10px] font-mono px-2 py-0.5 rounded-full bg-amber-50 border border-amber-200 text-amber-700 font-bold">
                 Unsaved Draft
@@ -739,7 +797,8 @@ export function AdminDashboard({ onExitAdmin, onPortfolioUpdated }: AdminDashboa
           <button
             type="button"
             onClick={saveDraft}
-            className="px-3 py-1.5 rounded-xl border border-zinc-300 bg-white hover:border-zinc-900 text-zinc-900 text-[11px] font-mono font-bold inline-flex items-center gap-1 cursor-pointer"
+            disabled={isBusy}
+            className="px-3 py-1.5 rounded-xl border border-zinc-300 bg-white hover:border-zinc-900 text-zinc-900 text-[11px] font-mono font-bold inline-flex items-center gap-1 cursor-pointer disabled:opacity-50"
           >
             <Save className="w-3.5 h-3.5" />
             Save Draft
@@ -748,10 +807,11 @@ export function AdminDashboard({ onExitAdmin, onPortfolioUpdated }: AdminDashboa
           <button
             type="button"
             onClick={publishLive}
-            className="px-3.5 py-1.5 rounded-xl bg-[#FF6A00] hover:bg-orange-600 text-white text-[11px] font-mono font-bold inline-flex items-center gap-1.5 shadow-xs cursor-pointer"
+            disabled={isBusy}
+            className="px-3.5 py-1.5 rounded-xl bg-[#FF6A00] hover:bg-orange-600 text-white text-[11px] font-mono font-bold inline-flex items-center gap-1.5 shadow-xs cursor-pointer disabled:opacity-50"
           >
             <UploadCloud className="w-3.5 h-3.5" />
-            Publish Live
+            {isBusy ? 'Working...' : 'Publish Live'}
           </button>
 
           <button
@@ -797,7 +857,15 @@ export function AdminDashboard({ onExitAdmin, onPortfolioUpdated }: AdminDashboa
           })}
 
           {status && (
-            <div className="mt-4 p-3 rounded-xl bg-zinc-50 border border-zinc-200 text-[11px] font-mono text-zinc-600 break-words">
+            <div
+              className={`mt-4 p-3 rounded-xl border text-[11px] font-mono break-words ${
+                statusType === 'error'
+                  ? 'bg-red-50 border-red-200 text-red-700'
+                  : statusType === 'success'
+                    ? 'bg-emerald-50 border-emerald-200 text-emerald-700'
+                    : 'bg-zinc-50 border-zinc-200 text-zinc-600'
+              }`}
+            >
               {status}
             </div>
           )}
