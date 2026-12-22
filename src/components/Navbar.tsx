@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { NAV_LINKS, PERSONAL_INFO } from '../data/portfolioData';
+import { BRAND_DATA, NAV_LINKS, PERSONAL_INFO } from '../data/portfolioData';
 import { 
   Github, 
   Linkedin, 
@@ -15,6 +15,8 @@ interface NavbarProps {
 
 export const Navbar: React.FC<NavbarProps> = ({ activeSection, onNavigate, embedded = false }) => {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+
+  const visibleNavLinks = NAV_LINKS.filter((link) => link.visible !== false);
 
   const handleLinkClick = (id: string) => {
     onNavigate(id);
@@ -39,20 +41,19 @@ export const Navbar: React.FC<NavbarProps> = ({ activeSection, onNavigate, embed
               aria-label="𝑮𝒐 𝒕𝒐 𝑯𝒐𝒎𝒆"
             >
               <div className="w-9 h-9 rounded-lg bg-black border border-[#FF6A00]/40 flex items-center justify-center p-1 shadow-2xs group-hover:border-[#FF6A00] group-hover:shadow-[0_0_10px_rgba(255,106,0,0.3)] transition-all overflow-hidden">
-                <img src="/favicon.png?v=2" alt="VB Logo" className="w-full h-full object-contain" />
+                <img src={BRAND_DATA.logoUrl || '/favicon.png?v=2'} alt="VB Logo" className="w-full h-full object-contain" />
               </div>
               <span className="font-bold text-base tracking-tight text-zinc-900 group-hover:text-[#FF6A00] transition-colors">
-                Port<span className="text-[#FF6A00]">folio</span>
+                {BRAND_DATA.titlePrimary}<span className="text-[#FF6A00]">{BRAND_DATA.titleAccent}</span>
               </span>
             </button>
           </div>
-
           {/* Right: Compact Nav Links (Home through Contact) */}
           <nav 
             className="hidden lg:flex items-center gap-0.5 xl:gap-1 ml-auto"
             aria-label="𝑴𝒂𝒊𝒏 𝑵𝒂𝒗𝒊𝒈𝒂𝒕𝒊𝒐𝒏"
           >
-            {NAV_LINKS.map((link) => {
+            {visibleNavLinks.map((link) => {
               const isActive = activeSection === link.id;
               return (
                 <button
@@ -90,7 +91,7 @@ export const Navbar: React.FC<NavbarProps> = ({ activeSection, onNavigate, embed
       {mobileMenuOpen && (
         <div className="lg:hidden fixed inset-0 z-50 bg-white/98 backdrop-blur-xl pt-20 px-6 pb-8 flex flex-col justify-between overflow-y-auto">
           <nav className="space-y-1.5">
-            {NAV_LINKS.map((link) => {
+            {visibleNavLinks.map((link) => {
               const isActive = activeSection === link.id;
               return (
                 <button

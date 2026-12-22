@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { motion } from 'motion/react';
-import { PERSONAL_INFO } from '../data/portfolioData';
+import { PERSONAL_INFO, SERVICES_DATA } from '../data/portfolioData';
 import serviceConversionBrandImg from '../assets/images/service_conversion_brand.jpg';
 import serviceFullstackWebappImg from '../assets/images/service_fullstack_webapp.jpg';
 import serviceCmsAdminImg from '../assets/images/service_cms_admin.jpg';
@@ -71,114 +71,31 @@ export const ServicesPage: React.FC<ServicesPageProps> = ({
     }
   };
 
-  // Section 2: Core Services Data (15 Professional Services)
-  const coreServices = [
-    {
-      number: "01",
-      title: "Full-Stack Web Development",
-      description: "End-to-end web application development combining responsive user interfaces, scalable server logic, APIs, and databases.",
-      technologies: ["React.js", "Next.js", "Node.js", "MongoDB"],
-      icon: Layers
-    },
-    {
-      number: "02",
-      title: "Frontend Development",
-      description: "Clean, interactive, and fast user interfaces built with modern components, semantic markup, and smooth user experiences.",
-      technologies: ["HTML5", "CSS3", "JavaScript", "Tailwind CSS"],
-      icon: Layout
-    },
-    {
-      number: "03",
-      title: "Backend Development",
-      description: "Reliable server-side architecture, authentication flows, business logic, and secure data handling for web applications.",
-      technologies: ["Node.js", "Express.js", "Authentication", "Security"],
-      icon: Server
-    },
-    {
-      number: "04",
-      title: "React.js Development",
-      description: "Modular single-page applications and reusable UI component systems engineered for speed and maintainability.",
-      technologies: ["React.js", "Hooks", "State Management", "TypeScript"],
-      icon: Code2
-    },
-    {
-      number: "05",
-      title: "Next.js Development",
-      description: "Modern Next.js websites with server-side rendering, fast page transitions, and search-friendly routing.",
-      technologies: ["Next.js", "SSR", "App Router", "SEO"],
-      icon: Globe
-    },
-    {
-      number: "06",
-      title: "Node.js & Express.js Development",
-      description: "Lightweight, scalable backend services and middleware built with Node.js and Express.js for production workloads.",
-      technologies: ["Node.js", "Express.js", "Middleware", "Async I/O"],
-      icon: Terminal
-    },
-    {
-      number: "07",
-      title: "REST API Development & Integration",
-      description: "Well-structured RESTful APIs and seamless integration of third-party services, webhooks, and external platforms.",
-      technologies: ["REST APIs", "JSON", "Webhooks", "Postman"],
-      icon: Workflow
-    },
-    {
-      number: "08",
-      title: "MongoDB Database Design & Management",
-      description: "Structured database schemas, efficient indexing, CRUD operations, and reliable data modeling in MongoDB.",
-      technologies: ["MongoDB", "Mongoose", "Schemas", "Indexing"],
-      icon: Database
-    },
-    {
-      number: "09",
-      title: "Responsive Website Development",
-      description: "Mobile-first websites designed to look crisp and work smoothly across phones, tablets, laptops, and large displays.",
-      technologies: ["Mobile-First", "Flexbox", "CSS Grid", "Tailwind CSS"],
-      icon: Laptop
-    },
-    {
-      number: "10",
-      title: "Custom Admin Dashboard Development",
-      description: "Intuitive admin panels that let teams easily update website text, images, products, and content without touching code.",
-      technologies: ["Admin UI", "CMS Controls", "Role Access", "Analytics"],
-      icon: Sliders
-    },
-    {
-      number: "11",
-      title: "Custom Web Application Development",
-      description: "Tailored web applications built around your exact business workflow, user roles, and real-time feature requirements.",
-      technologies: ["Custom Logic", "MERN Stack", "Firebase", "Socket.IO"],
-      icon: AppWindow
-    },
-    {
-      number: "12",
-      title: "Payment Gateway Integration",
-      description: "Secure online checkout flows, payment verification webhooks, and order status handling for digital services and stores.",
-      technologies: ["Checkout Flows", "Webhooks", "Verification", "APIs"],
-      icon: CreditCard
-    },
-    {
-      number: "13",
-      title: "Website Deployment & Hosting",
-      description: "Production builds, domain configuration, environment setup, and smooth cloud deployment with continuous updates.",
-      technologies: ["Vercel", "Render", "GitHub", "Custom Domains"],
-      icon: Rocket
-    },
-    {
-      number: "14",
-      title: "Website Maintenance & Bug Fixing",
-      description: "Fast troubleshooting, UI layout repairs, performance cleanup, dependency updates, and ongoing technical support.",
-      technologies: ["Debugging", "UI Fixes", "Performance", "Updates"],
-      icon: Wrench
-    },
-    {
-      number: "15",
-      title: "SEO Optimization",
-      description: "Clean semantic HTML, metadata tuning, Core Web Vitals improvements, and search-engine visibility enhancements.",
-      technologies: ["Meta Tags", "Core Web Vitals", "Semantic HTML", "Analytics"],
-      icon: TrendingUp
-    }
-  ];
+  const SERVICE_ICON_MAP: Record<string, React.ComponentType<{ className?: string }>> = {
+    Layers,
+    Layout,
+    Server,
+    Code2,
+    Globe,
+    Terminal,
+    Workflow,
+    Database,
+    Laptop,
+    Sliders,
+    AppWindow,
+    CreditCard,
+    Rocket,
+    Wrench,
+    TrendingUp,
+    Sparkles,
+    Cpu
+  };
+
+  // Section 2: Core Services Data from CMS
+  const coreServices = SERVICES_DATA.filter((service) => service.visible !== false).map((service) => ({
+    ...service,
+    icon: SERVICE_ICON_MAP[service.iconName] ?? Layers
+  }));
 
   // Section 3: What I Can Build Data
   const whatICanBuild = [
@@ -515,7 +432,7 @@ export const ServicesPage: React.FC<ServicesPageProps> = ({
               </div>
             </ScrollReveal>
             <ScrollReveal direction="right" className="text-xs font-mono text-zinc-500 max-w-xs text-left md:text-right">
-              <div>𝑺𝑬𝑹𝑽𝑰𝑪𝑬𝑺 𝑶𝑭𝑭𝑬𝑹𝑬𝑫: <span className="text-[#FF6A00] font-bold">15 𝑺𝑷𝑬𝑪𝑰𝑨𝑳𝑰𝒁𝑨𝑻𝑰𝑶𝑵𝑺</span></div>
+              <div>𝑺𝑬𝑹𝑽𝑰𝑪𝑬𝑺 𝑶𝑭𝑭𝑬𝑹𝑬𝑫: <span className="text-[#FF6A00] font-bold">{coreServices.length} 𝑺𝑷𝑬𝑪𝑰𝑨𝑳𝑰𝒁𝑨𝑻𝑰𝑶𝑵𝑺</span></div>
               <div>𝑺𝑻𝑨𝑪𝑲: 𝑴𝑶𝑫𝑬𝑹𝑵 𝑴𝑬𝑹𝑵 & 𝑵𝑬𝑿𝑻.𝑱𝑺</div>
             </ScrollReveal>
           </div>

@@ -14,18 +14,15 @@ import {
 } from 'lucide-react';
 
 export const Experience: React.FC = () => {
-  const [isExpanded, setIsExpanded] = useState(false);
-  const exp = EXPERIENCE_DATA[0] ?? {
-    company: 'TrivoTours',
-    position: 'Software Development Engineer Intern',
-    workMode: 'Remote' as const,
-    location: 'Remote',
-    period: 'August 2026 – November 2026',
-    status: 'CURRENT_ROLE',
-    description: 'Working on full-stack website development, website management, SEO optimization, analytics, and custom admin dashboard development.',
-    responsibilities: ['Experience data is temporarily unavailable.'],
-    projects: [],
-    technologies: []
+  const [expandedMap, setExpandedMap] = useState<Record<number, boolean>>({});
+  const visibleExperiences = EXPERIENCE_DATA.filter((e) => (e as { visible?: boolean }).visible !== false);
+
+  if (visibleExperiences.length === 0) {
+    return null;
+  }
+
+  const toggleExpand = (idx: number) => {
+    setExpandedMap((prev) => ({ ...prev, [idx]: !prev[idx] }));
   };
 
   // Helper to format each bullet point with bold highlights on key phrases
@@ -84,8 +81,15 @@ export const Experience: React.FC = () => {
             </ScrollReveal>
           </div>
 
-          {/* Single Verified Professional Experience Card */}
-          <div className="relative p-5 sm:p-7 bg-white border border-zinc-200/90 hover:border-[#FF6A00] rounded-2xl transition-all duration-300 shadow-xs hover:shadow-[0_16px_36px_-6px_rgba(255,106,0,0.2),0_6px_16px_rgba(0,0,0,0.04)] group overflow-hidden">
+          {/* Verified Professional Experience Cards */}
+          <div className="space-y-5">
+            {visibleExperiences.map((exp, expIdx) => {
+              const isExpanded = !!expandedMap[expIdx];
+              const companyUrl = exp.projects?.[0]?.url || (exp.company.toLowerCase().includes('trivotours') ? 'https://www.trivotours.com/' : undefined);
+              const expWithLogo = exp as typeof exp & { logoUrl?: string };
+
+              return (
+          <div key={`${exp.company}-${exp.position}-${expIdx}`} className="relative p-5 sm:p-7 bg-white border border-zinc-200/90 hover:border-[#FF6A00] rounded-2xl transition-all duration-300 shadow-xs hover:shadow-[0_16px_36px_-6px_rgba(255,106,0,0.2),0_6px_16px_rgba(0,0,0,0.04)] group overflow-hidden">
 
             {/* Subtle top glow line */}
             <div className="absolute top-0 left-0 right-0 h-[3px] bg-gradient-to-r from-transparent via-[#FF6A00] to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none" />
@@ -100,23 +104,40 @@ export const Experience: React.FC = () => {
                   <span className="text-zinc-500">𝑳𝒊𝒗𝒆 𝑷𝒓𝒐𝒅𝒖𝒄𝒕𝒊𝒐𝒏 𝑻𝒆𝒂𝒎</span>
                 </div>
 
-                {/* Job Title & Company as clickable link */}
-                <a
-                  href="https://www.trivotours.com/"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-block group/link cursor-pointer"
-                  title="Visit TrivoTours (https://www.trivotours.com/)"
-                >
-                  <h3 className="text-xl sm:text-2xl font-sans-modern font-bold text-zinc-900 group-hover/link:text-[#FF6A00] transition-colors leading-tight flex flex-wrap items-center gap-2">
-                    <span>{exp.position}</span>
-                    <span className="text-zinc-400 font-normal">—</span>
-                    <span className="text-[#FF6A00] inline-flex items-center gap-1.5">
-                      {exp.company}
-                      <ExternalLink className="w-4 h-4 opacity-75 group-hover/link:opacity-100 group-hover/link:translate-x-0.5 group-hover/link:-translate-y-0.5 transition-all" />
-                    </span>
-                  </h3>
-                </a>
+                {/* Job Title & Company */}
+                <div className="flex items-center gap-3">
+                  {expWithLogo.logoUrl && (
+                    <img
+                      src={expWithLogo.logoUrl}
+                      alt={`${exp.company} logo`}
+                      className="w-10 h-10 rounded-xl object-contain border border-zinc-200 bg-zinc-50 p-1 shrink-0"
+                    />
+                  )}
+                  {companyUrl ? (
+                    <a
+                      href={companyUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-block group/link cursor-pointer"
+                      title={`Visit ${exp.company}`}
+                    >
+                      <h3 className="text-xl sm:text-2xl font-sans-modern font-bold text-zinc-900 group-hover/link:text-[#FF6A00] transition-colors leading-tight flex flex-wrap items-center gap-2">
+                        <span>{exp.position}</span>
+                        <span className="text-zinc-400 font-normal">—</span>
+                        <span className="text-[#FF6A00] inline-flex items-center gap-1.5">
+                          {exp.company}
+                          <ExternalLink className="w-4 h-4 opacity-75 group-hover/link:opacity-100 group-hover/link:translate-x-0.5 group-hover/link:-translate-y-0.5 transition-all" />
+                        </span>
+                      </h3>
+                    </a>
+                  ) : (
+                    <h3 className="text-xl sm:text-2xl font-sans-modern font-bold text-zinc-900 leading-tight flex flex-wrap items-center gap-2">
+                      <span>{exp.position}</span>
+                      <span className="text-zinc-400 font-normal">—</span>
+                      <span className="text-[#FF6A00]">{exp.company}</span>
+                    </h3>
+                  )}
+                </div>
 
                 {exp.description && (
                   <p className="text-xs sm:text-sm font-sans-modern text-zinc-600 leading-relaxed max-w-4xl">
@@ -184,7 +205,7 @@ export const Experience: React.FC = () => {
                     <div className="grid grid-cols-1 sm:grid-cols-3 gap-3.5">
                       {exp.projects.map((proj, pIdx) => (
                         <motion.a
-                          key={proj.url}
+                          key={`${proj.url}-${pIdx}`}
                           initial={{ opacity: 0, x: pIdx % 2 === 0 ? -24 : 24 }}
                           animate={{ opacity: 1, x: 0 }}
                           transition={{ duration: 0.5, ease: EASE_SMOOTH, delay: pIdx * 0.08 }}
@@ -216,39 +237,46 @@ export const Experience: React.FC = () => {
                 )}
 
                 {/* Tech Stack Pills Strip */}
-                <div className="pt-5 pb-6 border-t border-zinc-200 flex flex-wrap items-center gap-2">
-                  <span className="text-xs font-mono text-zinc-500 uppercase tracking-wider font-semibold mr-2">
-                    Technologies Used:
-                  </span>
-                  {exp.technologies.map((tech) => (
-                    <span
-                      key={tech}
-                      className="px-3 py-1 text-xs font-mono bg-zinc-50 border border-zinc-200 text-zinc-800 rounded-lg hover:border-[#FF6A00] hover:text-[#FF6A00] transition-colors shadow-2xs font-medium"
-                    >
-                      {tech}
+                {exp.technologies && exp.technologies.length > 0 && (
+                  <div className="pt-5 pb-6 border-t border-zinc-200 flex flex-wrap items-center gap-2">
+                    <span className="text-xs font-mono text-zinc-500 uppercase tracking-wider font-semibold mr-2">
+                      Technologies Used:
                     </span>
-                  ))}
-                </div>
+                    {exp.technologies.map((tech) => (
+                      <span
+                        key={tech}
+                        className="px-3 py-1 text-xs font-mono bg-zinc-50 border border-zinc-200 text-zinc-800 rounded-lg hover:border-[#FF6A00] hover:text-[#FF6A00] transition-colors shadow-2xs font-medium"
+                      >
+                        {tech}
+                      </span>
+                    ))}
+                  </div>
+                )}
               </>
             )}
 
             {/* Show More / Show Less Toggle Button */}
-            <div className="pt-4 border-t border-zinc-200 flex justify-center">
-              <button
-                type="button"
-                onClick={() => setIsExpanded((prev) => !prev)}
-                className="px-5 py-2.5 rounded-xl bg-zinc-50 hover:bg-[#FF6A00] text-zinc-800 hover:text-black border border-zinc-200 hover:border-[#FF6A00] font-mono text-xs font-bold uppercase tracking-wider transition-all flex items-center gap-2 cursor-pointer shadow-2xs"
-              >
-                <span>{isExpanded ? 'Show Less' : 'Show More'}</span>
-                {isExpanded ? (
-                  <ChevronUp className="w-4 h-4" />
-                ) : (
-                  <ChevronDown className="w-4 h-4" />
-                )}
-              </button>
-            </div>
+            {(exp.responsibilities.length > 3 || (exp.projects && exp.projects.length > 0) || (exp.technologies && exp.technologies.length > 0)) && (
+              <div className="pt-4 border-t border-zinc-200 flex justify-center">
+                <button
+                  type="button"
+                  onClick={() => toggleExpand(expIdx)}
+                  className="px-5 py-2.5 rounded-xl bg-zinc-50 hover:bg-[#FF6A00] text-zinc-800 hover:text-black border border-zinc-200 hover:border-[#FF6A00] font-mono text-xs font-bold uppercase tracking-wider transition-all flex items-center gap-2 cursor-pointer shadow-2xs"
+                >
+                  <span>{isExpanded ? 'Show Less' : 'Show More'}</span>
+                  {isExpanded ? (
+                    <ChevronUp className="w-4 h-4" />
+                  ) : (
+                    <ChevronDown className="w-4 h-4" />
+                  )}
+                </button>
+              </div>
+            )}
 
             </div>
+              );
+            })}
+          </div>
 
         </div>
       </div>

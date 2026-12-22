@@ -20,7 +20,8 @@ import { IntroLoader } from './components/IntroLoader';
 import { AdminDashboard } from './components/AdminDashboard';
 import { sound } from './utils/audio';
 import { useUnicodeBoldItalicText, toBoldItalicSerif } from './utils/unicodeFont';
-import { applyPortfolioSnapshot } from './data/portfolioData';
+import { applyPortfolioSnapshot, UI_SETTINGS } from './data/portfolioData';
+import { applyUiSettings } from './utils/themeEngine';
 import { loadLocalPublishedPortfolio } from './utils/portfolioStorage';
 
 interface ClickRipple {
@@ -46,6 +47,10 @@ export default function App() {
     window.addEventListener('popstate', syncRoute);
     return () => window.removeEventListener('popstate', syncRoute);
   }, []);
+
+  useEffect(() => {
+    applyUiSettings(UI_SETTINGS);
+  }, [portfolioVersion]);
 
   useEffect(() => {
     const localSnapshot = loadLocalPublishedPortfolio();
@@ -300,11 +305,51 @@ function PortfolioSite({ portfolioVersion, showIntro, onCompleteIntro, onOpenAdm
     };
   }, [currentView]);
 
+  const isIntroActive = showIntro && UI_SETTINGS.introLoaderEnabled !== false;
+  const visibleSections = UI_SETTINGS.sectionOrder.filter(
+    (key) => UI_SETTINGS.sectionVisibility[key] !== false
+  );
+
+  const renderSection = (key: string) => {
+    switch (key) {
+      case 'hero':
+        return (
+          <Hero
+            key="hero"
+            onExploreWork={() => handleNavigate('projects')}
+            onContactMe={() => handleNavigate('contact')}
+          />
+        );
+      case 'about':
+        return (
+          <About
+            key="about"
+            onNavigateToProjects={() => handleNavigate('projects')}
+            onNavigateToContact={() => handleNavigate('contact')}
+          />
+        );
+      case 'skills':
+        return <Skills key="skills" />;
+      case 'projects':
+        return <Projects key="projects" />;
+      case 'experience':
+        return <Experience key="experience" />;
+      case 'education':
+        return <Education key="education" />;
+      case 'certificates':
+        return <Certificates key="certificates" />;
+      case 'contact':
+        return <Contact key="contact" />;
+      default:
+        return null;
+    }
+  };
+
   return (
-    <MotionConfig reducedMotion="user">
-    <div data-portfolio-version={portfolioVersion} className="min-h-screen bg-[#ebedf2] text-zinc-900 relative selection:bg-[#FF6A00] selection:text-white overflow-x-clip">
+    <MotionConfig reducedMotion={UI_SETTINGS.animationsEnabled === false ? 'always' : 'user'}>
+    <div data-portfolio-version={portfolioVersion} className="cms-portfolio-shell min-h-screen bg-[#ebedf2] text-zinc-900 relative selection:bg-[#FF6A00] selection:text-white overflow-x-clip">
       {/* Intro Splash Animation */}
-      <IntroLoader isVisible={showIntro} onComplete={onCompleteIntro} />
+      <IntroLoader isVisible={isIntroActive} onComplete={onCompleteIntro} />
 
       {/* Scroll Progress Bar at very top */}
       <ScrollProgressBar />
@@ -316,7 +361,7 @@ function PortfolioSite({ portfolioVersion, showIntro, onCompleteIntro, onOpenAdm
       <CursorGlow />
 
       {/* Colorful Magical Fluid Smoke Cursor Effect */}
-      <SmokeCursorCanvas />
+      {UI_SETTINGS.smokeCursorEnabled !== false && <SmokeCursorCanvas />}
 
       {/* Universal Click Ripple Effect */}
       <div className="fixed inset-0 pointer-events-none z-50 overflow-hidden" aria-hidden="true">
@@ -337,7 +382,7 @@ function PortfolioSite({ portfolioVersion, showIntro, onCompleteIntro, onOpenAdm
       <motion.div
         initial={false}
         animate={{
-          opacity: showIntro ? 0 : 1
+          opacity: isIntroActive ? 0 : 1
         }}
         transition={{
           duration: prefersReducedMotion ? 0.25 : 0.62,
@@ -361,22 +406,7 @@ function PortfolioSite({ portfolioVersion, showIntro, onCompleteIntro, onOpenAdm
               onScrollToTop={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
             />
           ) : (
-            <>
-              <Hero
-                onExploreWork={() => handleNavigate('projects')}
-                onContactMe={() => handleNavigate('contact')}
-              />
-              <About
-                onNavigateToProjects={() => handleNavigate('projects')}
-                onNavigateToContact={() => handleNavigate('contact')}
-              />
-              <Skills />
-              <Projects />
-              <Experience />
-              <Education />
-              <Certificates />
-              <Contact />
-            </>
+            <>{visibleSections.map((sectionKey) => renderSection(sectionKey))}</>
           )}
         </main>
 

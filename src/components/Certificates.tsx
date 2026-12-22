@@ -14,7 +14,8 @@ export const Certificates: React.FC = () => {
   const sectionRef = useRef<HTMLElement | null>(null);
   const touchStartX = useRef<number | null>(null);
 
-  const total = CERTIFICATES_DATA.length;
+  const visibleCertificates = CERTIFICATES_DATA.filter((c) => c.visible !== false);
+  const total = visibleCertificates.length;
   const safeIndex = total > 0 ? currentIndex % total : 0;
 
   useEffect(() => {
@@ -160,7 +161,7 @@ export const Certificates: React.FC = () => {
               className="flex transition-transform duration-500 ease-out"
               style={{ transform: `translateX(-${safeIndex * 100}%)` }}
             >
-              {CERTIFICATES_DATA.map((cert, idx) => (
+              {visibleCertificates.map((cert, idx) => (
                 <div key={cert.id} className="w-full shrink-0">
                   <motion.div
                     initial={{ opacity: 0, y: 36 }}
@@ -288,6 +289,18 @@ export const Certificates: React.FC = () => {
                             <Maximize2 className="w-3.5 h-3.5" />
                             <span>ENLARGE IMAGE</span>
                           </button>
+
+                          {cert.pdfUrl && (
+                            <a
+                              href={cert.pdfUrl}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              className="px-4 py-2.5 border border-zinc-200 bg-zinc-50 hover:border-[#FF6A00] hover:text-[#FF6A00] text-zinc-900 text-xs font-mono font-bold transition-all flex items-center gap-1.5 rounded-xl cursor-pointer"
+                            >
+                              <ExternalLink className="w-3.5 h-3.5" />
+                              <span>VIEW PDF</span>
+                            </a>
+                          )}
                         </div>
                       </div>
 

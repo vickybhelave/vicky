@@ -1,4 +1,23 @@
-import { Project, SkillCategory, ExperienceItem, HudTelemetry, WhatIDoItem, CertificateItem } from '../types';
+import {
+  AboutSectionConfig,
+  CertificateItem,
+  CmsSkillItem,
+  ContactSectionConfig,
+  EducationItem,
+  ExperienceItem,
+  FooterConfig,
+  HeroMetricItem,
+  HudTelemetry,
+  MediaAsset,
+  NavItemConfig,
+  PortfolioSnapshot,
+  Project,
+  ServiceItem,
+  SkillCategory,
+  UiSettings,
+  WhatIDoItem
+} from '../types';
+import { DEFAULT_UI_SETTINGS, applyUiSettings } from '../utils/themeEngine';
 
 export const PERSONAL_INFO = {
   name: '𝑽𝒊𝒄𝒌𝒚 𝑩𝒉𝒆𝒍𝒂𝒗𝒆',
@@ -48,6 +67,11 @@ export const PERSONAL_INFO = {
   heroRole: "Full Stack Developer",
   heroBio: "I’m Vicky Ashok Bhelave, a passionate Full-Stack Developer with hands-on experience working on 3 live web projects. I build responsive, user-friendly applications using React.js, JavaScript, Node.js, Express.js, MongoDB, and Firebase. I enjoy solving problems, integrating APIs, and using AI tools to build efficient digital solutions",
   heroStatusBadge: "READY TO BUILD",
+  heroCtaPrimaryText: "EXPLORE MY WORK",
+  heroCtaSecondaryText: "VIEW RESUME",
+  heroCtaTertiaryText: "CONTACT ME",
+  heroBackgroundImage: "",
+  heroLayout: "split" as "split" | "centered",
   portraitImage: "/src/assets/images/vicky_hero_portrait_2.jpg",
   portraitZoom: 1.08,
   portraitPosX: 54,
@@ -58,6 +82,118 @@ export const PERSONAL_INFO = {
   portraitFit: "cover",
   portraitRadius: 12
 };
+
+export const HERO_METRICS: HeroMetricItem[] = [
+  { id: "m1", value: "1+", label: "Year of Learning", iconName: "GraduationCap" },
+  { id: "m2", value: "1,200+", label: "Hours of Code", iconName: "Code2" },
+  { id: "m3", value: "5+", label: "Technologies Learned", iconName: "Cpu" },
+  { id: "m4", value: "10+", label: "Projects Built", iconName: "Rocket" }
+];
+
+export const ABOUT_DATA: AboutSectionConfig = {
+  heading: "ABOUT ME",
+  paragraphs: [
+    "Hi, I'm Vicky Bhelave, a Full-Stack Developer from Gondia, Maharashtra, India. I'm currently pursuing a Software Development course at NavGurukul Foundation, Dharamshala, where I've spent over a year learning programming and building real-world applications.",
+    "I have worked on 4 live web projects and gained practical experience through my internship at TrivoTours. My technical skills include React.js, Next.js, JavaScript, Node.js, Express.js, MongoDB, Firebase, and Python.",
+    "I'm passionate about full-stack development, AI-assisted coding, and problem-solving. My goal is to become a skilled Software Engineer and build impactful digital products."
+  ],
+  primaryCtaText: "Explore 4 Live Projects",
+  secondaryCtaText: "Get In Touch",
+  downloadCvText: "Download CV",
+  viewResumeText: "View Resume",
+  metrics: [
+    { value: "4+", labelLine1: "Months", labelLine2: "experience" },
+    { value: "20+", labelLine1: "Projects", labelLine2: "completed" },
+    { value: "15+", labelLine1: "Skills", labelLine2: "mastered" }
+  ]
+};
+
+export const CMS_SKILLS: CmsSkillItem[] = [
+  { id: "html5", name: "HTML5", category: "FULL_STACK", iconName: "SiHtml5", color: "#E34F26", visible: true },
+  { id: "css3", name: "CSS3", category: "FULL_STACK", iconName: "SiCss", color: "#1572B6", visible: true },
+  { id: "tailwind", name: "Tailwind CSS", category: "FULL_STACK", iconName: "SiTailwindcss", color: "#06B6D4", visible: true },
+  { id: "javascript", name: "JavaScript (ES6+)", category: "FULL_STACK", iconName: "SiJavascript", color: "#F7DF1E", visible: true },
+  { id: "react", name: "React.js", category: "FULL_STACK", iconName: "SiReact", color: "#00D8FF", visible: true },
+  { id: "nodejs", name: "Node.js", category: "FULL_STACK", iconName: "SiNodedotjs", color: "#539E43", visible: true },
+  { id: "express", name: "Express.js", category: "FULL_STACK", iconName: "SiExpress", color: "#18181b", visible: true },
+  { id: "mongodb", name: "MongoDB", category: "FULL_STACK", iconName: "SiMongodb", color: "#47A248", visible: true },
+  { id: "wordpress", name: "WordPress", category: "FULL_STACK", iconName: "SiWordpress", color: "#21759B", visible: true },
+  { id: "python", name: "Python", category: "FULL_STACK", iconName: "SiPython", color: "#3776AB", visible: true },
+  { id: "numpy", name: "NumPy", category: "FULL_STACK", iconName: "SiNumpy", color: "#013243", visible: true },
+  { id: "streamlit", name: "Streamlit", category: "FULL_STACK", iconName: "SiStreamlit", color: "#FF4B4B", visible: true },
+  { id: "git", name: "Git", category: "TOOLS_DEPLOYMENT", iconName: "SiGit", color: "#F05032", visible: true },
+  { id: "github", name: "GitHub", category: "TOOLS_DEPLOYMENT", iconName: "SiGithub", color: "#18181b", visible: true },
+  { id: "vscode", name: "VS Code", category: "TOOLS_DEPLOYMENT", iconName: "VscVscode", color: "#007ACC", visible: true },
+  { id: "vercel", name: "Vercel", category: "TOOLS_DEPLOYMENT", iconName: "SiVercel", color: "#18181b", visible: true },
+  { id: "netlify", name: "Netlify", category: "TOOLS_DEPLOYMENT", iconName: "SiNetlify", color: "#00C7B7", visible: true },
+  { id: "render", name: "Render", category: "TOOLS_DEPLOYMENT", iconName: "SiRender", color: "#18181b", visible: true },
+  { id: "windsurf", name: "Windsurf", category: "TOOLS_DEPLOYMENT", iconName: "SiWindsurf", color: "#00C7B7", visible: true },
+  { id: "antigravity", name: "Antigravity", category: "TOOLS_DEPLOYMENT", iconName: "Antigravity", color: "#FF6A00", visible: true }
+];
+
+export const SERVICES_DATA: ServiceItem[] = [
+  { id: "srv-01", number: "01", title: "Full-Stack Web Development", description: "End-to-end web application development combining responsive user interfaces, scalable server logic, APIs, and databases.", technologies: ["React.js", "Next.js", "Node.js", "MongoDB"], iconName: "Layers", visible: true },
+  { id: "srv-02", number: "02", title: "Frontend Development", description: "Clean, interactive, and fast user interfaces built with modern components, semantic markup, and smooth user experiences.", technologies: ["HTML5", "CSS3", "JavaScript", "Tailwind CSS"], iconName: "Layout", visible: true },
+  { id: "srv-03", number: "03", title: "Backend Development", description: "Reliable server-side architecture, authentication flows, business logic, and secure data handling for web applications.", technologies: ["Node.js", "Express.js", "Authentication", "Security"], iconName: "Server", visible: true },
+  { id: "srv-04", number: "04", title: "React.js Development", description: "Modular single-page applications and reusable UI component systems engineered for speed and maintainability.", technologies: ["React.js", "Hooks", "State Management", "TypeScript"], iconName: "Code2", visible: true },
+  { id: "srv-05", number: "05", title: "Next.js Development", description: "Modern Next.js websites with server-side rendering, fast page transitions, and search-friendly routing.", technologies: ["Next.js", "SSR", "App Router", "SEO"], iconName: "Globe", visible: true },
+  { id: "srv-06", number: "06", title: "Node.js & Express.js Development", description: "Lightweight, scalable backend services and middleware built with Node.js and Express.js for production workloads.", technologies: ["Node.js", "Express.js", "Middleware", "Async I/O"], iconName: "Terminal", visible: true },
+  { id: "srv-07", number: "07", title: "REST API Development & Integration", description: "Well-structured RESTful APIs and seamless integration of third-party services, webhooks, and external platforms.", technologies: ["REST APIs", "JSON", "Webhooks", "Postman"], iconName: "Workflow", visible: true },
+  { id: "srv-08", number: "08", title: "MongoDB Database Design & Management", description: "Structured database schemas, efficient indexing, CRUD operations, and reliable data modeling in MongoDB.", technologies: ["MongoDB", "Mongoose", "Schemas", "Indexing"], iconName: "Database", visible: true },
+  { id: "srv-09", number: "09", title: "Responsive Website Development", description: "Mobile-first websites designed to look crisp and work smoothly across phones, tablets, laptops, and large displays.", technologies: ["Mobile-First", "Flexbox", "CSS Grid", "Tailwind CSS"], iconName: "Laptop", visible: true },
+  { id: "srv-10", number: "10", title: "Custom Admin Dashboard Development", description: "Intuitive admin panels that let teams easily update website text, images, products, and content without touching code.", technologies: ["Admin UI", "CMS Controls", "Role Access", "Analytics"], iconName: "Sliders", visible: true },
+  { id: "srv-11", number: "11", title: "Custom Web Application Development", description: "Tailored web applications built around your exact business workflow, user roles, and real-time feature requirements.", technologies: ["Custom Logic", "MERN Stack", "Firebase", "Socket.IO"], iconName: "AppWindow", visible: true },
+  { id: "srv-12", number: "12", title: "Payment Gateway Integration", description: "Secure online checkout flows, payment verification webhooks, and order status handling for digital services and stores.", technologies: ["Checkout Flows", "Webhooks", "Verification", "APIs"], iconName: "CreditCard", visible: true },
+  { id: "srv-13", number: "13", title: "Website Deployment & Hosting", description: "Production builds, domain configuration, environment setup, and smooth cloud deployment with continuous updates.", technologies: ["Vercel", "Render", "GitHub", "Custom Domains"], iconName: "Rocket", visible: true },
+  { id: "srv-14", number: "14", title: "Website Maintenance & Bug Fixing", description: "Fast troubleshooting, UI layout repairs, performance cleanup, dependency updates, and ongoing technical support.", technologies: ["Debugging", "UI Fixes", "Performance", "Updates"], iconName: "Wrench", visible: true },
+  { id: "srv-15", number: "15", title: "SEO Optimization", description: "Clean semantic HTML, metadata tuning, Core Web Vitals improvements, and search-engine visibility enhancements.", technologies: ["Meta Tags", "Core Web Vitals", "Semantic HTML", "Analytics"], iconName: "TrendingUp", visible: true }
+];
+
+export const CONTACT_DATA: ContactSectionConfig = {
+  heading: "Contact Me.",
+  formHeading: "Send Me A Message",
+  address: "AT : Ghatkuroda, Tirora, Gondiya, Maharashtra – 441911",
+  pinCode: "PIN: 441911",
+  phones: [
+    { label: "Call / WhatsApp", number: "+91 9272150600", raw: "919272150600" },
+    { label: "Call / WhatsApp", number: "+91 8007316645", raw: "918007316645" }
+  ],
+  personalEmail: "bhelavevicky66@gmail.com",
+  supportEmail: "vickybhelave25@navgurukul.org",
+  instagram: "https://www.instagram.com/vicky_bhelave",
+  whatsapp: "https://wa.me/919272150600",
+  linkedin: "https://linkedin.com/in/vickybhelave",
+  github: "https://github.com/vickybhelave",
+  socialNoteLine1: "Social Media Seriously",
+  socialNoteLine2: "Harm Your Mental Health",
+  responseTimeText: "Inbox Active • Replies in < 24h",
+  newsletterDefault: true
+};
+
+export const FOOTER_DATA: FooterConfig = {
+  roleSubtitle: "FULL-STACK DEVELOPER // NAVGURUKUL",
+  statusText: "STATUS: ACTIVE",
+  locationText: "LOCATION: INDIA",
+  availabilityText: "AVAILABLE FOR INTERNSHIPS",
+  architectureText: "PORTFOLIO ARCHITECTURE // BUILT WITH REACT 19 & TAILWIND CSS",
+  copyrightName: "Vicky Bhelave",
+  showSoundToggle: true,
+  showAdminLink: true
+};
+
+export const BRAND_DATA = {
+  titlePrimary: "Port",
+  titleAccent: "folio",
+  logoUrl: "/favicon.png?v=2"
+};
+
+export const UI_SETTINGS: UiSettings = {
+  ...DEFAULT_UI_SETTINGS,
+  sectionOrder: [...DEFAULT_UI_SETTINGS.sectionOrder],
+  sectionVisibility: { ...DEFAULT_UI_SETTINGS.sectionVisibility }
+};
+
+export const MEDIA_LIBRARY: MediaAsset[] = [];
 
 export const INITIAL_HUD: HudTelemetry = {
   systemStatus: "𝑶𝑵𝑳𝑰𝑵𝑬",
@@ -80,12 +216,24 @@ export function applyPortfolioSnapshot(snapshot: Record<string, any>) {
     PERSONAL_INFO.aboutText = snapshot.aboutText;
   }
 
-  if (snapshot.theme && typeof snapshot.theme === 'object') {
-    Object.assign((globalThis as any).document?.body?.style ?? {}, {});
+  if (Array.isArray(snapshot.heroMetrics)) {
+    HERO_METRICS.splice(0, HERO_METRICS.length, ...snapshot.heroMetrics);
+  }
+
+  if (snapshot.about && typeof snapshot.about === 'object') {
+    Object.assign(ABOUT_DATA, snapshot.about);
+  }
+
+  if (Array.isArray(snapshot.cmsSkills)) {
+    CMS_SKILLS.splice(0, CMS_SKILLS.length, ...snapshot.cmsSkills);
+  }
+
+  if (Array.isArray(snapshot.services)) {
+    SERVICES_DATA.splice(0, SERVICES_DATA.length, ...snapshot.services);
   }
 
   if (Array.isArray(snapshot.navigation)) {
-    (globalThis as any).NAV_LINKS = snapshot.navigation;
+    NAV_LINKS.splice(0, NAV_LINKS.length, ...snapshot.navigation);
   }
 
   if (Array.isArray(snapshot.projects)) {
@@ -109,10 +257,38 @@ export function applyPortfolioSnapshot(snapshot: Record<string, any>) {
   }
 
   if (snapshot.contact && typeof snapshot.contact === 'object') {
-    Object.assign((PERSONAL_INFO as any), snapshot.contact);
+    Object.assign(CONTACT_DATA, snapshot.contact);
+    Object.assign(PERSONAL_INFO as any, snapshot.contact);
   }
 
-  if (snapshot.theme && typeof snapshot.theme === 'object') {
+  if (snapshot.footer && typeof snapshot.footer === 'object') {
+    Object.assign(FOOTER_DATA, snapshot.footer);
+  }
+
+  if (snapshot.brand && typeof snapshot.brand === 'object') {
+    Object.assign(BRAND_DATA, snapshot.brand);
+  }
+
+  if (snapshot.uiSettings && typeof snapshot.uiSettings === 'object') {
+    Object.assign(UI_SETTINGS, {
+      ...DEFAULT_UI_SETTINGS,
+      ...snapshot.uiSettings,
+      sectionOrder: Array.isArray(snapshot.uiSettings.sectionOrder)
+        ? snapshot.uiSettings.sectionOrder
+        : DEFAULT_UI_SETTINGS.sectionOrder,
+      sectionVisibility: {
+        ...DEFAULT_UI_SETTINGS.sectionVisibility,
+        ...(snapshot.uiSettings.sectionVisibility || {})
+      }
+    });
+    applyUiSettings(UI_SETTINGS);
+  }
+
+  if (Array.isArray(snapshot.mediaLibrary)) {
+    MEDIA_LIBRARY.splice(0, MEDIA_LIBRARY.length, ...snapshot.mediaLibrary);
+  }
+
+  if (snapshot.theme && typeof snapshot.theme === 'object' && typeof document !== 'undefined') {
     const root = document.documentElement;
     Object.entries(snapshot.theme).forEach(([key, value]) => {
       if (typeof value === 'string') {
@@ -120,6 +296,29 @@ export function applyPortfolioSnapshot(snapshot: Record<string, any>) {
       }
     });
   }
+}
+
+export function getPortfolioSnapshot(): PortfolioSnapshot {
+  return JSON.parse(
+    JSON.stringify({
+      personalInfo: PERSONAL_INFO,
+      heroMetrics: HERO_METRICS,
+      about: ABOUT_DATA,
+      cmsSkills: CMS_SKILLS,
+      projects: PROJECTS_DATA,
+      skills: SKILL_CATEGORIES,
+      experience: EXPERIENCE_DATA,
+      education: EDUCATION_DATA,
+      certificates: CERTIFICATES_DATA,
+      services: SERVICES_DATA,
+      contact: CONTACT_DATA,
+      footer: FOOTER_DATA,
+      navigation: NAV_LINKS,
+      brand: BRAND_DATA,
+      uiSettings: UI_SETTINGS,
+      mediaLibrary: MEDIA_LIBRARY
+    })
+  ) as PortfolioSnapshot;
 }
 
 export const PROJECTS_DATA: Project[] = [
@@ -670,7 +869,7 @@ export const CERTIFICATES_DATA: CertificateItem[] = [
   }
 ];
 
-export const NAV_LINKS = [
+export const NAV_LINKS: NavItemConfig[] = [
   { id: 'hero', number: '01', label: '𝑯𝒐𝒎𝒆' },
   { id: 'about', number: '02', label: '𝑨𝒃𝒐𝒖𝒕' },
   { id: 'skills', number: '03', label: '𝑺𝒌𝒊𝒍𝒍𝒔' },

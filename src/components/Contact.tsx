@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { PERSONAL_INFO } from '../data/portfolioData';
+import { PERSONAL_INFO, CONTACT_DATA } from '../data/portfolioData';
 import { sound } from '../utils/audio';
 import { ScrollReveal, StaggerContainer, StaggerItem } from './MotionPrimitives';
 import {
@@ -201,9 +201,9 @@ export const Contact: React.FC = () => {
 
               {/* Floating Left Phone Badge */}
               <a
-                href="tel:+919272150600"
+                href={`tel:${CONTACT_DATA.phones[0]?.raw || '+919272150600'}`}
                 className="absolute -left-3.5 sm:-left-5 top-[18%] -translate-y-1/2 w-9 h-9 sm:w-10 sm:h-10 bg-white rounded-xl shadow-md border border-zinc-300 flex items-center justify-center hover:scale-110 hover:border-[#FF4500] transition-all cursor-pointer group"
-                title="𝑪𝒂𝒍𝒍 𝑽𝒊𝒄𝒌𝒚 (+91 9272150600)"
+                title={`Call ${PERSONAL_INFO.name} (${CONTACT_DATA.phones[0]?.number || '+91 9272150600'})`}
               >
                 <Phone className="w-4 h-4 text-[#FF4500] stroke-[2.5] group-hover:rotate-12 transition-transform" />
               </a>
@@ -211,9 +211,9 @@ export const Contact: React.FC = () => {
               {/* Heading: Contact Me. with peach rectangle accent */}
               <div className="mb-3">
                 <h2 className="text-2xl sm:text-3xl lg:text-4xl font-black text-black tracking-tight leading-none inline-block font-sans-modern">
-                  Contact{' '}
+                  {(CONTACT_DATA.heading || 'Contact Me.').split(' ')[0]}{' '}
                   <span className="relative inline-block ml-0.5">
-                    <span className="relative z-10">𝑴𝒆.</span>
+                    <span className="relative z-10">{(CONTACT_DATA.heading || 'Contact Me.').split(' ').slice(1).join(' ') || 'Me.'}</span>
                     <span 
                       className="absolute -left-1 -right-2 top-0.5 bottom-0 bg-[#F2C0B0] -z-0 opacity-85 rounded-xs"
                       aria-hidden="true"
@@ -232,10 +232,10 @@ export const Contact: React.FC = () => {
                       <MapPin className="w-3.5 h-3.5 text-[#FF4500]" />
                       Address
                     </span>
-                    <span className="text-[#FF4500] font-bold text-[10px]">𝑷𝑰𝑵: 441911</span>
+                    <span className="text-[#FF4500] font-bold text-[10px]">PIN: {CONTACT_DATA.pinCode || '441911'}</span>
                   </div>
                   <div className="text-xs sm:text-[13px] font-semibold text-zinc-900 leading-snug">
-                    AT : Ghatkuroda, Tirora, Gondiya, Maharashtra – 441911
+                    {CONTACT_DATA.address}
                   </div>
                 </StaggerItem>
 
@@ -251,61 +251,38 @@ export const Contact: React.FC = () => {
                   </div>
 
                   <div className="space-y-1 text-xs font-mono">
-                    {/* Number 1: +91 9272150600 */}
-                    <div className="flex items-center justify-between gap-2">
-                      <span className="font-bold text-zinc-900 truncate">
-                        Call / WhatsApp:{' '}
-                        <a href="tel:+919272150600" className="hover:text-[#FF4500] underline-offset-2 hover:underline">
-                          +91 9272150600
-                        </a>
-                      </span>
-                      <div className="flex items-center gap-1 shrink-0">
-                        <a
-                          href="tel:+919272150600"
-                          className="p-1 hover:bg-black/10 text-[#FF4500] rounded transition-colors"
-                          title="𝑪𝒂𝒍𝒍"
-                        >
-                          <Phone className="w-3.5 h-3.5" />
-                        </a>
-                        <a
-                          href="https://wa.me/919272150600"
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="p-1 hover:bg-black/10 text-emerald-700 rounded transition-colors"
-                          title="𝑾𝒉𝒂𝒕𝒔𝑨𝒑𝒑"
-                        >
-                          <MessageCircle className="w-3.5 h-3.5" />
-                        </a>
-                      </div>
-                    </div>
-
-                    {/* Number 2: +91 8007316645 */}
-                    <div className="flex items-center justify-between gap-2">
-                      <span className="font-bold text-zinc-900 truncate">
-                        Call / WhatsApp:{' '}
-                        <a href="tel:+918007316645" className="hover:text-[#FF4500] underline-offset-2 hover:underline">
-                          +91 8007316645
-                        </a>
-                      </span>
-                      <div className="flex items-center gap-1 shrink-0">
-                        <a
-                          href="tel:+918007316645"
-                          className="p-1 hover:bg-black/10 text-[#FF4500] rounded transition-colors"
-                          title="𝑪𝒂𝒍𝒍"
-                        >
-                          <Phone className="w-3.5 h-3.5" />
-                        </a>
-                        <a
-                          href="https://wa.me/918007316645"
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="p-1 hover:bg-black/10 text-emerald-700 rounded transition-colors"
-                          title="𝑾𝒉𝒂𝒕𝒔𝑨𝒑𝒑"
-                        >
-                          <MessageCircle className="w-3.5 h-3.5" />
-                        </a>
-                      </div>
-                    </div>
+                    {CONTACT_DATA.phones.map((phoneItem, idx) => {
+                      const digits = (phoneItem.raw || phoneItem.number).replace(/\D/g, '');
+                      const telHref = phoneItem.raw || `+${digits}`;
+                      return (
+                        <div key={`${phoneItem.number}-${idx}`} className="flex items-center justify-between gap-2">
+                          <span className="font-bold text-zinc-900 truncate">
+                            {phoneItem.label || 'Call / WhatsApp'}:{' '}
+                            <a href={`tel:${telHref}`} className="hover:text-[#FF4500] underline-offset-2 hover:underline">
+                              {phoneItem.number}
+                            </a>
+                          </span>
+                          <div className="flex items-center gap-1 shrink-0">
+                            <a
+                              href={`tel:${telHref}`}
+                              className="p-1 hover:bg-black/10 text-[#FF4500] rounded transition-colors"
+                              title="Call"
+                            >
+                              <Phone className="w-3.5 h-3.5" />
+                            </a>
+                            <a
+                              href={`https://wa.me/${digits}`}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              className="p-1 hover:bg-black/10 text-emerald-700 rounded transition-colors"
+                              title="WhatsApp"
+                            >
+                              <MessageCircle className="w-3.5 h-3.5" />
+                            </a>
+                          </div>
+                        </div>
+                      );
+                    })}
                   </div>
                 </StaggerItem>
 
@@ -321,43 +298,44 @@ export const Contact: React.FC = () => {
                   </div>
 
                   <div className="space-y-1 text-xs font-mono">
-                    {/* Personal Email: bhelavevicky66@gmail.com */}
-                    <div className="flex items-center justify-between gap-2">
-                      <span className="font-bold text-zinc-900 truncate">
-                        Personal Email:{' '}
-                        <a href="mailto:bhelavevicky66@gmail.com" className="hover:text-[#FF4500] underline-offset-2 hover:underline">
-                          bhelavevicky66@gmail.com
-                        </a>
-                      </span>
-                      <div className="flex items-center shrink-0">
-                        <a
-                          href="mailto:bhelavevicky66@gmail.com"
-                          className="p-1 hover:bg-black/10 text-[#FF4500] rounded transition-colors"
-                          title="𝑬𝒎𝒂𝒊𝒍"
-                        >
-                          <Mail className="w-3.5 h-3.5" />
-                        </a>
+                    {CONTACT_DATA.personalEmail && (
+                      <div className="flex items-center justify-between gap-2">
+                        <span className="font-bold text-zinc-900 truncate">
+                          Personal Email:{' '}
+                          <a href={`mailto:${CONTACT_DATA.personalEmail}`} className="hover:text-[#FF4500] underline-offset-2 hover:underline">
+                            {CONTACT_DATA.personalEmail}
+                          </a>
+                        </span>
+                        <div className="flex items-center shrink-0">
+                          <a
+                            href={`mailto:${CONTACT_DATA.personalEmail}`}
+                            className="p-1 hover:bg-black/10 text-[#FF4500] rounded transition-colors"
+                            title="Email"
+                          >
+                            <Mail className="w-3.5 h-3.5" />
+                          </a>
+                        </div>
                       </div>
-                    </div>
-
-                    {/* Support: vickybhelave25@navgurukul.org */}
-                    <div className="flex items-center justify-between gap-2">
-                      <span className="font-bold text-zinc-900 truncate">
-                        Support:{' '}
-                        <a href="mailto:vickybhelave25@navgurukul.org" className="hover:text-[#FF4500] underline-offset-2 hover:underline">
-                          vickybhelave25@navgurukul.org
-                        </a>
-                      </span>
-                      <div className="flex items-center shrink-0">
-                        <a
-                          href="mailto:vickybhelave25@navgurukul.org"
-                          className="p-1 hover:bg-black/10 text-[#FF4500] rounded transition-colors"
-                          title="𝑬𝒎𝒂𝒊𝒍"
-                        >
-                          <Mail className="w-3.5 h-3.5" />
-                        </a>
+                    )}
+                    {CONTACT_DATA.supportEmail && (
+                      <div className="flex items-center justify-between gap-2">
+                        <span className="font-bold text-zinc-900 truncate">
+                          Support:{' '}
+                          <a href={`mailto:${CONTACT_DATA.supportEmail}`} className="hover:text-[#FF4500] underline-offset-2 hover:underline">
+                            {CONTACT_DATA.supportEmail}
+                          </a>
+                        </span>
+                        <div className="flex items-center shrink-0">
+                          <a
+                            href={`mailto:${CONTACT_DATA.supportEmail}`}
+                            className="p-1 hover:bg-black/10 text-[#FF4500] rounded transition-colors"
+                            title="Email"
+                          >
+                            <Mail className="w-3.5 h-3.5" />
+                          </a>
+                        </div>
                       </div>
-                    </div>
+                    )}
                   </div>
                 </StaggerItem>
 
@@ -371,8 +349,8 @@ export const Contact: React.FC = () => {
               <div className="flex items-center gap-2">
                 {/* Note */}
                 <div className="text-[11px] sm:text-xs font-semibold text-zinc-900 leading-tight">
-                  <div>𝑺𝒐𝒄𝒊𝒂𝒍 𝑴𝒆𝒅𝒊𝒂 𝑺𝒆𝒓𝒊𝒐𝒖𝒔𝒍𝒚</div>
-                  <div>𝑯𝒂𝒓𝒎 𝒀𝒐𝒖𝒓 𝑴𝒆𝒏𝒕𝒂𝒍 𝑯𝒆𝒂𝒍𝒕𝒉</div>
+                  <div>{CONTACT_DATA.socialNoteLine1 || 'Social Media Seriously'}</div>
+                  <div>{CONTACT_DATA.socialNoteLine2 || 'Harm Your Mental Health'}</div>
                 </div>
 
                 {/* Hand-Drawn Curly Arrow Doodle pointing to socials */}
@@ -394,53 +372,53 @@ export const Contact: React.FC = () => {
               <div className="flex items-center gap-1.5 sm:gap-2">
                 {/* LinkedIn */}
                 <a
-                  href={PERSONAL_INFO.linkedin}
+                  href={CONTACT_DATA.linkedin || PERSONAL_INFO.linkedin}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="w-8 h-8 sm:w-9 sm:h-9 bg-[#505050] hover:bg-[#0077B5] text-white rounded-lg flex items-center justify-center transition-all hover:scale-105 shadow-2xs cursor-pointer"
-                  title="𝑳𝒊𝒏𝒌𝒆𝒅𝑰𝒏 𝑷𝒓𝒐𝒇𝒊𝒍𝒆"
+                  title="LinkedIn Profile"
                 >
                   <FaLinkedinIn className="w-3.5 h-3.5" />
                 </a>
 
                 {/* GitHub */}
                 <a
-                  href={PERSONAL_INFO.github}
+                  href={CONTACT_DATA.github || PERSONAL_INFO.github}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="w-8 h-8 sm:w-9 sm:h-9 bg-[#505050] hover:bg-black text-white rounded-lg flex items-center justify-center transition-all hover:scale-105 shadow-2xs cursor-pointer"
-                  title="𝑮𝒊𝒕𝑯𝒖𝒃 𝑷𝒓𝒐𝒇𝒊𝒍𝒆"
+                  title="GitHub Profile"
                 >
                   <FaGithub className="w-3.5 h-3.5" />
                 </a>
 
                 {/* WhatsApp */}
                 <a
-                  href="https://wa.me/919272150600"
+                  href={CONTACT_DATA.whatsapp || `https://wa.me/${(CONTACT_DATA.phones[0]?.raw || '919272150600').replace(/\D/g, '')}`}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="w-8 h-8 sm:w-9 sm:h-9 bg-[#505050] hover:bg-[#25D366] text-white rounded-lg flex items-center justify-center transition-all hover:scale-105 shadow-2xs cursor-pointer"
-                  title="𝑾𝒉𝒂𝒕𝒔𝑨𝒑𝒑 𝑪𝒉𝒂𝒕"
+                  title="WhatsApp Chat"
                 >
                   <FaWhatsapp className="w-3.5 h-3.5" />
                 </a>
 
                 {/* Gmail */}
                 <a
-                  href="mailto:bhelavevicky66@gmail.com"
+                  href={`mailto:${CONTACT_DATA.personalEmail || 'bhelavevicky66@gmail.com'}`}
                   className="w-8 h-8 sm:w-9 sm:h-9 bg-[#505050] hover:bg-[#EA4335] text-white rounded-lg flex items-center justify-center transition-all hover:scale-105 shadow-2xs cursor-pointer"
-                  title="𝑺𝒆𝒏𝒅 𝑮𝒎𝒂𝒊𝒍"
+                  title="Send Gmail"
                 >
                   <SiGmail className="w-3.5 h-3.5" />
                 </a>
 
                 {/* Instagram */}
                 <a
-                  href="https://instagram.com/"
+                  href={CONTACT_DATA.instagram || 'https://instagram.com/'}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="w-8 h-8 sm:w-9 sm:h-9 bg-[#505050] hover:bg-[#E4405F] text-white rounded-lg flex items-center justify-center transition-all hover:scale-105 shadow-2xs cursor-pointer"
-                  title="𝑰𝒏𝒔𝒕𝒂𝒈𝒓𝒂𝒎"
+                  title="Instagram"
                 >
                   <FaInstagram className="w-3.5 h-3.5" />
                 </a>
@@ -493,7 +471,7 @@ export const Contact: React.FC = () => {
             <ScrollReveal direction="up" delay={0.14}>
               {/* Heading */}
               <h3 className="text-xl sm:text-2xl font-semibold text-white tracking-tight mb-4 sm:mb-5 font-sans-modern">
-                Send Me A Message
+                {CONTACT_DATA.formHeading || 'Send Me A Message'}
               </h3>
 
               {/* The Form */}
@@ -648,9 +626,9 @@ export const Contact: React.FC = () => {
             <ScrollReveal direction="fade-up-soft" delay={0.2} className="mt-5 pt-3 border-t border-zinc-800/80 flex items-center justify-between text-[11px] font-mono text-zinc-500">
               <div className="flex items-center gap-2">
                 <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" />
-                <span>𝑰𝒏𝒃𝒐𝒙 𝑨𝒄𝒕𝒊𝒗𝒆 • 𝑹𝒆𝒑𝒍𝒊𝒆𝒔 𝒊𝒏 &𝒍𝒕; 24𝒉</span>
+                <span>{CONTACT_DATA.responseTimeText || 'Inbox Active • Replies in < 24h'}</span>
               </div>
-              <span className="text-zinc-400">𝒃𝒉𝒆𝒍𝒂𝒗𝒆𝒗𝒊𝒄𝒌𝒚66@𝒈𝒎𝒂𝒊𝒍.𝒄𝒐𝒎</span>
+              <span className="text-zinc-400">{CONTACT_DATA.personalEmail || 'bhelavevicky66@gmail.com'}</span>
             </ScrollReveal>
 
           </div>

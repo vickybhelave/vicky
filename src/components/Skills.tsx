@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { motion } from 'motion/react';
+import { CMS_SKILLS } from '../data/portfolioData';
 import {
   EASE_SMOOTH,
   ScrollReveal
@@ -21,7 +22,13 @@ import {
   SiWindsurf,
   SiWordpress,
   SiNumpy,
-  SiStreamlit
+  SiStreamlit,
+  SiNextdotjs,
+  SiTypescript,
+  SiFirebase,
+  SiDocker,
+  SiLinux,
+  SiPostman
 } from 'react-icons/si';
 import { VscVscode } from 'react-icons/vsc';
 import {
@@ -31,7 +38,9 @@ import {
   Layers,
   Terminal,
   ChevronDown,
-  ChevronUp
+  ChevronUp,
+  Database,
+  Cpu
 } from 'lucide-react';
 
 export type SkillCategoryType = 'fullstack' | 'tools';
@@ -45,220 +54,114 @@ export interface SkillCardItem {
   renderIcon: () => React.ReactNode;
 }
 
+function renderDynamicSkillIcon(iconName: string, color?: string): React.ReactNode {
+  switch (iconName) {
+    case 'SiHtml5':
+      return <SiHtml5 className="w-10 h-10 sm:w-11 sm:h-11 text-[#E34F26] shrink-0" />;
+    case 'SiCss':
+      return <SiCss className="w-10 h-10 sm:w-11 sm:h-11 text-[#1572B6] shrink-0" />;
+    case 'SiTailwindcss':
+      return <SiTailwindcss className="w-10 h-10 sm:w-11 sm:h-11 text-[#06B6D4] shrink-0" />;
+    case 'SiJavascript':
+      return (
+        <div className="w-10 h-10 sm:w-11 sm:h-11 rounded-lg bg-[#F7DF1E] flex items-center justify-center text-black font-sans font-black text-base sm:text-lg tracking-tight shrink-0 shadow-2xs">
+          JS
+        </div>
+      );
+    case 'SiReact':
+      return <SiReact className="w-10 h-10 sm:w-11 sm:h-11 text-[#00D8FF] shrink-0" />;
+    case 'SiNodedotjs':
+      return <SiNodedotjs className="w-10 h-10 sm:w-11 sm:h-11 text-[#539E43] shrink-0" />;
+    case 'SiExpress':
+      return <SiExpress className="w-10 h-10 sm:w-11 sm:h-11 text-zinc-900 shrink-0" />;
+    case 'SiMongodb':
+      return <SiMongodb className="w-10 h-10 sm:w-11 sm:h-11 text-[#47A248] shrink-0" />;
+    case 'SiWordpress':
+      return <SiWordpress className="w-10 h-10 sm:w-11 sm:h-11 text-[#21759B] shrink-0" />;
+    case 'SiPython':
+      return <SiPython className="w-10 h-10 sm:w-11 sm:h-11 text-[#3776AB] shrink-0" />;
+    case 'SiNumpy':
+      return <SiNumpy className="w-10 h-10 sm:w-11 sm:h-11 text-[#013243] shrink-0" />;
+    case 'SiStreamlit':
+      return <SiStreamlit className="w-10 h-10 sm:w-11 sm:h-11 text-[#FF4B4B] shrink-0" />;
+    case 'SiNextdotjs':
+      return <SiNextdotjs className="w-10 h-10 sm:w-11 sm:h-11 text-zinc-900 shrink-0" />;
+    case 'SiTypescript':
+      return <SiTypescript className="w-10 h-10 sm:w-11 sm:h-11 text-[#3178C6] shrink-0" />;
+    case 'SiFirebase':
+      return <SiFirebase className="w-10 h-10 sm:w-11 sm:h-11 text-[#FFCA28] shrink-0" />;
+    case 'SiDocker':
+      return <SiDocker className="w-10 h-10 sm:w-11 sm:h-11 text-[#2496ED] shrink-0" />;
+    case 'SiLinux':
+      return <SiLinux className="w-10 h-10 sm:w-11 sm:h-11 text-zinc-900 shrink-0" />;
+    case 'SiPostman':
+      return <SiPostman className="w-10 h-10 sm:w-11 sm:h-11 text-[#FF6C37] shrink-0" />;
+    case 'SiGit':
+      return (
+        <div className="w-9 h-9 sm:w-10 sm:h-10 rounded-lg bg-black flex items-center justify-center rotate-45 shrink-0 shadow-2xs my-1 mx-1">
+          <SiGit className="w-5 h-5 text-white -rotate-45" />
+        </div>
+      );
+    case 'SiGithub':
+      return (
+        <div className="w-10 h-10 sm:w-11 sm:h-11 rounded-full bg-black flex items-center justify-center p-2 shrink-0 shadow-2xs">
+          <SiGithub className="w-full h-full text-white" />
+        </div>
+      );
+    case 'VscVscode':
+      return <VscVscode className="w-10 h-10 sm:w-11 sm:h-11 text-[#007ACC] shrink-0" />;
+    case 'SiVercel':
+      return (
+        <div className="w-10 h-10 sm:w-11 sm:h-11 rounded-full bg-black flex items-center justify-center p-2.5 shrink-0 shadow-2xs">
+          <SiVercel className="w-full h-full text-white" />
+        </div>
+      );
+    case 'SiNetlify':
+      return <SiNetlify className="w-10 h-10 sm:w-11 sm:h-11 text-[#00C7B7] shrink-0" />;
+    case 'SiRender':
+      return (
+        <div className="w-10 h-10 sm:w-11 sm:h-11 rounded-xl bg-black flex items-center justify-center p-2.5 shrink-0 shadow-2xs">
+          <SiRender className="w-full h-full text-white" />
+        </div>
+      );
+    case 'SiWindsurf':
+      return <SiWindsurf className="w-10 h-10 sm:w-11 sm:h-11 text-[#00C7B7] shrink-0" />;
+    case 'Antigravity':
+      return (
+        <div className="w-10 h-10 sm:w-11 sm:h-11 rounded-xl bg-gradient-to-br from-[#FF6A00] to-amber-600 flex items-center justify-center text-white font-mono font-bold text-xs tracking-wider shrink-0 shadow-2xs">
+          AGY
+        </div>
+      );
+    case 'Database':
+      return <Database className="w-10 h-10 sm:w-11 sm:h-11 shrink-0" style={{ color: color || '#47A248' }} />;
+    case 'Terminal':
+      return <Terminal className="w-10 h-10 sm:w-11 sm:h-11 shrink-0" style={{ color: color || '#18181b' }} />;
+    case 'Cpu':
+      return <Cpu className="w-10 h-10 sm:w-11 sm:h-11 shrink-0" style={{ color: color || '#FF6A00' }} />;
+    default:
+      return <Code2 className="w-10 h-10 sm:w-11 sm:h-11 shrink-0" style={{ color: color || '#FF6A00' }} />;
+  }
+}
+
 export const Skills: React.FC = () => {
   const [activeTab, setActiveTab] = useState<string>('ALL');
   const [searchQuery, setSearchQuery] = useState('');
   const [showAll, setShowAll] = useState(false);
 
-  // 1:1 Matching Skills (Full Stack + Tools & Deployment)
-  const skillCards: SkillCardItem[] = [
-    // ==========================================
-    // 1. FULL STACK (12)
-    // Sequence: HTML -> CSS -> Tailwind CSS -> JS -> React -> Node.js -> Express.js -> MongoDB -> WordPress -> Python -> NumPy -> Streamlit
-    // ==========================================
-    {
-      id: 'html5',
-      name: 'HTML5',
-      category: 'fullstack',
-      categoryLabel: 'Full Stack',
-      renderIcon: () => (
-        <SiHtml5 className="w-10 h-10 sm:w-11 sm:h-11 text-[#E34F26] shrink-0" />
-      )
-    },
-    {
-      id: 'css3',
-      name: 'CSS3',
-      category: 'fullstack',
-      categoryLabel: 'Full Stack',
-      renderIcon: () => (
-        <SiCss className="w-10 h-10 sm:w-11 sm:h-11 text-[#1572B6] shrink-0" />
-      )
-    },
-    {
-      id: 'tailwind',
-      name: 'Tailwind CSS',
-      renderTitle: (
+  const skillCards: SkillCardItem[] = CMS_SKILLS.filter((s) => s.visible !== false).map((skill) => ({
+    id: skill.id,
+    name: skill.name,
+    renderTitle:
+      skill.name === 'Tailwind CSS' ? (
         <div className="text-center leading-tight">
           <div className="font-sans-modern font-semibold sm:font-bold text-zinc-800 text-sm sm:text-base tracking-tight">𝑻𝒂𝒊𝒍𝒘𝒊𝒏𝒅</div>
           <div className="font-sans-modern font-semibold sm:font-bold text-zinc-800 text-sm sm:text-base tracking-tight">𝑪𝑺𝑺</div>
         </div>
-      ),
-      category: 'fullstack',
-      categoryLabel: 'Full Stack',
-      renderIcon: () => (
-        <SiTailwindcss className="w-10 h-10 sm:w-11 sm:h-11 text-[#06B6D4] shrink-0" />
-      )
-    },
-    {
-      id: 'javascript',
-      name: 'JavaScript (ES6+)',
-      category: 'fullstack',
-      categoryLabel: 'Full Stack',
-      renderIcon: () => (
-        <div className="w-10 h-10 sm:w-11 sm:h-11 rounded-lg bg-[#F7DF1E] flex items-center justify-center text-black font-sans font-black text-base sm:text-lg tracking-tight shrink-0 shadow-2xs">
-          JS
-        </div>
-      )
-    },
-    {
-      id: 'react',
-      name: 'React.js',
-      category: 'fullstack',
-      categoryLabel: 'Full Stack',
-      renderIcon: () => (
-        <SiReact className="w-10 h-10 sm:w-11 sm:h-11 text-[#00D8FF] shrink-0" />
-      )
-    },
-    {
-      id: 'nodejs',
-      name: 'Node.js',
-      category: 'fullstack',
-      categoryLabel: 'Full Stack',
-      renderIcon: () => (
-        <SiNodedotjs className="w-10 h-10 sm:w-11 sm:h-11 text-[#539E43] shrink-0" />
-      )
-    },
-    {
-      id: 'express',
-      name: 'Express.js',
-      category: 'fullstack',
-      categoryLabel: 'Full Stack',
-      renderIcon: () => (
-        <SiExpress className="w-10 h-10 sm:w-11 sm:h-11 text-zinc-900 shrink-0" />
-      )
-    },
-    {
-      id: 'mongodb',
-      name: 'MongoDB',
-      category: 'fullstack',
-      categoryLabel: 'Full Stack',
-      renderIcon: () => (
-        <SiMongodb className="w-10 h-10 sm:w-11 sm:h-11 text-[#47A248] shrink-0" />
-      )
-    },
-    {
-      id: 'wordpress',
-      name: 'WordPress',
-      category: 'fullstack',
-      categoryLabel: 'Full Stack',
-      renderIcon: () => (
-        <SiWordpress className="w-10 h-10 sm:w-11 sm:h-11 text-[#21759B] shrink-0" />
-      )
-    },
-    {
-      id: 'python',
-      name: 'Python',
-      category: 'fullstack',
-      categoryLabel: 'Full Stack',
-      renderIcon: () => (
-        <SiPython className="w-10 h-10 sm:w-11 sm:h-11 text-[#3776AB] shrink-0" />
-      )
-    },
-    {
-      id: 'numpy',
-      name: 'NumPy',
-      category: 'fullstack',
-      categoryLabel: 'Full Stack',
-      renderIcon: () => (
-        <SiNumpy className="w-10 h-10 sm:w-11 sm:h-11 text-[#013243] shrink-0" />
-      )
-    },
-    {
-      id: 'streamlit',
-      name: 'Streamlit',
-      category: 'fullstack',
-      categoryLabel: 'Full Stack',
-      renderIcon: () => (
-        <SiStreamlit className="w-10 h-10 sm:w-11 sm:h-11 text-[#FF4B4B] shrink-0" />
-      )
-    },
-
-    // ==========================================
-    // 2. TOOLS & DEPLOYMENT (8)
-    // ==========================================
-    {
-      id: 'git',
-      name: 'Git',
-      category: 'tools',
-      categoryLabel: 'Tools & Deployment',
-      renderIcon: () => (
-        <div className="w-9 h-9 sm:w-10 sm:h-10 rounded-lg bg-black flex items-center justify-center rotate-45 shrink-0 shadow-2xs my-1 mx-1">
-          <SiGit className="w-5 h-5 text-white -rotate-45" />
-        </div>
-      )
-    },
-    {
-      id: 'github',
-      name: 'GitHub',
-      category: 'tools',
-      categoryLabel: 'Tools & Deployment',
-      renderIcon: () => (
-        <div className="w-10 h-10 sm:w-11 sm:h-11 rounded-full bg-black flex items-center justify-center p-2 shrink-0 shadow-2xs">
-          <SiGithub className="w-full h-full text-white" />
-        </div>
-      )
-    },
-    {
-      id: 'vscode',
-      name: 'VS Code',
-      category: 'tools',
-      categoryLabel: 'Tools & Deployment',
-      renderIcon: () => (
-        <VscVscode className="w-10 h-10 sm:w-11 sm:h-11 text-[#007ACC] shrink-0" />
-      )
-    },
-    {
-      id: 'vercel',
-      name: 'Vercel',
-      category: 'tools',
-      categoryLabel: 'Tools & Deployment',
-      renderIcon: () => (
-        <div className="w-10 h-10 sm:w-11 sm:h-11 rounded-full bg-black flex items-center justify-center p-2.5 shrink-0 shadow-2xs">
-          <SiVercel className="w-full h-full text-white" />
-        </div>
-      )
-    },
-    {
-      id: 'netlify',
-      name: 'Netlify',
-      category: 'tools',
-      categoryLabel: 'Tools & Deployment',
-      renderIcon: () => (
-        <SiNetlify className="w-10 h-10 sm:w-11 sm:h-11 text-[#00C7B7] shrink-0" />
-      )
-    },
-    {
-      id: 'render',
-      name: 'Render',
-      category: 'tools',
-      categoryLabel: 'Tools & Deployment',
-      renderIcon: () => (
-        <div className="w-10 h-10 sm:w-11 sm:h-11 rounded-xl bg-black flex items-center justify-center p-2.5 shrink-0 shadow-2xs">
-          <SiRender className="w-full h-full text-white" />
-        </div>
-      )
-    },
-    {
-      id: 'windsurf',
-      name: 'Windsurf',
-      category: 'tools',
-      categoryLabel: 'Tools & Deployment',
-      renderIcon: () => (
-        <SiWindsurf className="w-10 h-10 sm:w-11 sm:h-11 text-[#00C7B7] shrink-0" />
-      )
-    },
-    {
-      id: 'antigravity',
-      name: 'Antigravity',
-      category: 'tools',
-      categoryLabel: 'Tools & Deployment',
-      renderIcon: () => (
-        <div className="w-10 h-10 sm:w-11 sm:h-11 rounded-xl bg-gradient-to-br from-[#FF6A00] to-amber-600 flex items-center justify-center text-white font-mono font-bold text-xs tracking-wider shrink-0 shadow-2xs">
-          AGY
-        </div>
-      )
-    }
-  ];
+      ) : undefined,
+    category: skill.category === 'TOOLS_DEPLOYMENT' ? 'tools' : 'fullstack',
+    categoryLabel: skill.category === 'TOOLS_DEPLOYMENT' ? 'Tools & Deployment' : 'Full Stack',
+    renderIcon: () => renderDynamicSkillIcon(skill.iconName, skill.color)
+  }));
 
   // Category Configuration (All, Full Stack, Tools & Deployment)
   const categoriesList = [

@@ -18,7 +18,8 @@ export const Education: React.FC = () => {
   const sectionRef = useRef<HTMLElement | null>(null);
   const touchStartX = useRef<number | null>(null);
 
-  const educationList = EDUCATION_DATA.length > 0 ? EDUCATION_DATA : [{
+  const visibleEducation = EDUCATION_DATA.filter((e) => (e as any).visible !== false);
+  const educationList = visibleEducation.length > 0 ? visibleEducation : [{
     institution: 'N/A',
     degree: 'Education data unavailable',
     field: 'Information not available',

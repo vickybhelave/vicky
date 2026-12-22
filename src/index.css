@@ -285,3 +285,142 @@
   caret-color: #ffffff !important;
   transition: background-color 5000s ease-in-out 0s;
 }
+
+/* ==========================================================================
+   CMS LIVE UI CUSTOMIZATION ENGINE (Applies cleanly when customized)
+   ========================================================================== */
+:root {
+  --cms-primary: #FF6A00;
+  --cms-secondary: #4f46e5;
+  --cms-bg: #ebedf2;
+  --cms-surface: #ffffff;
+  --cms-text: #09090b;
+  --cms-radius: 28px;
+  --cms-btn-radius: 12px;
+  --cms-container-max: 1600px;
+  --cms-section-gap: 1.5rem;
+  --cms-font-scale: 1;
+}
+
+html[data-cms-font="inter"] .cms-portfolio-shell,
+html[data-cms-font="inter"] .cms-portfolio-shell .font-sans-modern {
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+html[data-cms-font="poppins"] .cms-portfolio-shell,
+html[data-cms-font="poppins"] .cms-portfolio-shell .font-sans-modern {
+  font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
+}
+
+html[data-cms-font="space"] .cms-portfolio-shell,
+html[data-cms-font="space"] .cms-portfolio-shell .font-sans-modern {
+  font-family: 'Rajdhani', 'Orbitron', sans-serif;
+}
+
+html[data-cms-font="mono"] .cms-portfolio-shell,
+html[data-cms-font="mono"] .cms-portfolio-shell .font-sans-modern {
+  font-family: 'JetBrains Mono', monospace;
+}
+
+html[data-cms-custom="true"] .cms-portfolio-shell {
+  background-color: var(--cms-bg);
+  color: var(--cms-text);
+  font-size: calc(1rem * var(--cms-font-scale));
+}
+
+html[data-cms-custom="true"] .cms-portfolio-shell .max-w-\[1600px\] {
+  max-width: var(--cms-container-max) !important;
+}
+
+html[data-cms-custom="true"] .cms-portfolio-shell main > section {
+  margin-top: var(--cms-section-gap);
+  margin-bottom: var(--cms-section-gap);
+}
+
+html[data-cms-custom="true"] .cms-portfolio-shell main > section > div.rounded-\[28px\],
+html[data-cms-custom="true"] .cms-portfolio-shell footer > div {
+  border-radius: var(--cms-radius) !important;
+}
+
+html[data-cms-custom="true"][data-cms-button="pill"] .cms-portfolio-shell button,
+html[data-cms-custom="true"][data-cms-button="pill"] .cms-portfolio-shell a.rounded-xl {
+  border-radius: 9999px !important;
+}
+
+html[data-cms-custom="true"][data-cms-button="sharp"] .cms-portfolio-shell button,
+html[data-cms-custom="true"][data-cms-button="sharp"] .cms-portfolio-shell a.rounded-xl {
+  border-radius: 4px !important;
+}
+
+html[data-cms-custom="true"][data-cms-card="bordered"] .cms-portfolio-shell main > section > div {
+  box-shadow: none !important;
+  border-width: 2px !important;
+}
+
+html[data-cms-custom="true"][data-cms-card="glass"] .cms-portfolio-shell main > section > div {
+  backdrop-filter: blur(18px);
+  background-color: rgba(255, 255, 255, 0.78) !important;
+}
+
+html[data-cms-theme="dark"] .cms-portfolio-shell {
+  background-color: var(--cms-bg) !important;
+  color: #f4f4f5 !important;
+}
+
+html[data-cms-theme="dark"] .cms-portfolio-shell main > section,
+html[data-cms-theme="dark"] .cms-portfolio-shell main > section > div,
+html[data-cms-theme="dark"] .cms-portfolio-shell main .bg-white {
+  background-color: var(--cms-surface) !important;
+  color: #f4f4f5 !important;
+  border-color: #27272a !important;
+}
+
+html[data-cms-theme="dark"] .cms-portfolio-shell main .bg-zinc-50,
+html[data-cms-theme="dark"] .cms-portfolio-shell main .bg-\[\#f0f2f6\],
+html[data-cms-theme="dark"] .cms-portfolio-shell main .bg-zinc-100 {
+  background-color: #18181f !important;
+  border-color: #2e2e38 !important;
+}
+
+html[data-cms-theme="dark"] .cms-portfolio-shell main .text-zinc-900,
+html[data-cms-theme="dark"] .cms-portfolio-shell main .text-zinc-800,
+html[data-cms-theme="dark"] .cms-portfolio-shell main .text-zinc-700 {
+  color: #f4f4f5 !important;
+}
+
+html[data-cms-theme="dark"] .cms-portfolio-shell main .text-zinc-600,
+html[data-cms-theme="dark"] .cms-portfolio-shell main .text-zinc-500 {
+  color: #a1a1aa !important;
+}
+
+html[data-cms-theme="dark"] .cms-portfolio-shell header.bg-white\/95 {
+  background-color: rgba(15, 15, 20, 0.92) !important;
+  border-color: #27272a !important;
+  color: #f4f4f5 !important;
+}
+
+html[data-cms-theme="dark"] .cms-portfolio-shell header .text-zinc-900,
+html[data-cms-theme="dark"] .cms-portfolio-shell header .text-zinc-600 {
+  color: #e4e4e7 !important;
+}
+
+html[data-cms-navbar="minimal"] .cms-portfolio-shell header {
+  background: transparent !important;
+  border-bottom-color: transparent !important;
+  box-shadow: none !important;
+}
+
+html[data-cms-footer="light"] .cms-portfolio-shell footer > div {
+  background-color: #ffffff !important;
+  color: #18181b !important;
+  border-color: #e4e4e7 !important;
+}
+
+html[data-cms-footer="light"] .cms-portfolio-shell footer .text-white,
+html[data-cms-footer="light"] .cms-portfolio-shell footer .text-zinc-300 {
+  color: #18181b !important;
+}
+
+html[data-cms-footer="accent"] .cms-portfolio-shell footer > div {
+  border-color: var(--cms-primary) !important;
+}

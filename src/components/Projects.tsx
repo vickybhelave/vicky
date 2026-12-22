@@ -40,7 +40,8 @@ export const Projects: React.FC = () => {
   const sectionRef = useRef<HTMLElement | null>(null);
   const touchStartX = useRef<number | null>(null);
 
-  const total = PROJECTS_DATA.length;
+  const visibleProjects = PROJECTS_DATA.filter((p) => p.visible !== false);
+  const total = visibleProjects.length;
   const safeIndex = total > 0 ? currentIndex % total : 0;
 
   useEffect(() => {
@@ -183,7 +184,7 @@ export const Projects: React.FC = () => {
                 className="flex transition-transform duration-500 ease-out"
                 style={{ transform: `translateX(-${safeIndex * 100}%)` }}
               >
-                {PROJECTS_DATA.map((project, idx) => (
+                {visibleProjects.map((project, idx) => (
                   <div key={project.id} className="w-full shrink-0">
                     <motion.div
                       initial={{ opacity: 0, y: 36 }}
@@ -230,6 +231,11 @@ export const Projects: React.FC = () => {
                               <span className="text-[10px] font-mono text-zinc-500 uppercase tracking-wider">
                                 OP // {project.role}
                               </span>
+                              {project.featured && (
+                                <span className="px-2 py-0.5 rounded-full text-[9px] font-mono font-bold uppercase tracking-wider bg-orange-100 text-[#FF6A00] border border-[#FF6A00]/30">
+                                  FEATURED
+                                </span>
+                              )}
                             </div>
 
                             <p className="text-xs font-sans-modern text-zinc-700 font-semibold tracking-wide">

@@ -1,6 +1,9 @@
+import { MediaAsset, MediaCategory } from '../types';
+
 export const PORTFOLIO_STORAGE_KEYS = {
   PUBLISHED: 'vicky_portfolio_published_v1',
   DRAFT: 'vicky_portfolio_draft_v1',
+  MEDIA: 'vicky_portfolio_media_v1',
   ADMIN_AUTH: 'vicky_portfolio_admin_local_auth_v1'
 } as const;
 
@@ -68,14 +71,40 @@ export function saveLocalPublishedPortfolio(snapshot: Record<string, any>): void
   }
 }
 
-export function fileToCompressedDataUrl(file: File, maxDimension = 1200, quality = 0.85): Promise<string> {
+export function loadLocalMediaLibrary(): MediaAsset[] {
+  if (typeof window === 'undefined') return [];
+  try {
+    const raw = window.localStorage.getItem(PORTFOLIO_STORAGE_KEYS.MEDIA);
+    if (!raw) return [];
+    const parsed = JSON.parse(raw);
+    return Array.isArray(parsed) ? parsed : [];
+  } catch {
+    return [];
+  }
+}
+
+export function saveLocalMediaLibrary(items: MediaAsset[]): void {
+  if (typeof window === 'undefined') return;
+  try {
+    window.localStorage.setItem(PORTFOLIO_STORAGE_KEYS.MEDIA, JSON.stringify(items));
+  } catch {
+    // Ignore storage quota errors cleanly.
+  }
+}
+
+export function fileToCompressedDataUrl(file: File, maxDimension = 1280, quality = 0.85): Promise<string> {
   return new Promise((resolve, reject) => {
     const reader = new FileReader();
-    reader.onerror = () => reject(new Error('Could not read selected image file.'));
+    reader.onerror = () => reject(new Error('Could not read selected file.'));
     reader.onload = () => {
       const result = typeof reader.result === 'string' ? reader.result : '';
       if (!result) {
-        reject(new Error('Empty image data.'));
+        reject(new Error('Empty file data.'));
+        return;
+      }
+
+      if (file.type === 'application/pdf' || !file.type.startsWith('image/')) {
+        resolve(result);
         return;
       }
 
@@ -105,4 +134,19 @@ export function fileToCompressedDataUrl(file: File, maxDimension = 1200, quality
     };
     reader.readAsDataURL(file);
   });
+}
+
+export async function createLocalMediaAsset(file: File, category: MediaCategory = 'general'): Promise<MediaAsset> {
+  const url = await fileToCompressedDataUrl(file);
+  const isPdf = file.type === 'application/pdf' || file.name.toLowerCase().endsWith('.pdf');
+  return {
+    id: `local-${Date.now()}-${Math.random().toString(36).slice(2, 8)}`,
+    name: file.name,
+    url,
+    type: isPdf ? 'pdf' : 'image',
+    mimeType: file.type || (isPdf ? 'application/pdf' : 'image/jpeg'),
+    size: file.size,
+    category,
+    uploadedAt: new Date().toISOString()
+  };
 }
