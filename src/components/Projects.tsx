@@ -1,10 +1,18 @@
 import React, { useState, useEffect, useRef } from 'react';
+import { motion } from 'motion/react';
 import { PROJECTS_DATA } from '../data/portfolioData';
 import { Project } from '../types';
 import { ProjectModal } from './ProjectModal';
 import { ProjectImageCycler } from './ProjectImageCycler';
 import { ImageLightboxModal } from './ImageLightboxModal';
-import { ImageReveal, ScrollReveal, StaggerContainer, StaggerItem } from './MotionPrimitives';
+import {
+  EASE_SMOOTH,
+  ImageReveal,
+  ScrollReveal,
+  StaggerContainer,
+  StaggerItem,
+  VIEWPORT_CONFIG
+} from './MotionPrimitives';
 import {
   ExternalLink,
   ChevronLeft,
@@ -138,9 +146,7 @@ export const Projects: React.FC = () => {
           </div>
 
           {/* Single-View Projects Carousel */}
-          <ScrollReveal
-            direction="up"
-            delay={0.08}
+          <div
             className="relative sm:px-12"
             onMouseEnter={() => setIsHovered(true)}
             onMouseLeave={() => setIsHovered(false)}
@@ -179,7 +185,14 @@ export const Projects: React.FC = () => {
               >
                 {PROJECTS_DATA.map((project, idx) => (
                   <div key={project.id} className="w-full shrink-0">
-                    <div className="group relative bg-white border border-zinc-200/90 hover:border-[#FF6A00] transition-all duration-300 rounded-2xl overflow-hidden shadow-xs">
+                    <motion.div
+                      initial={{ opacity: 0, y: 36 }}
+                      {...(idx === 0
+                        ? { whileInView: { opacity: 1, y: 0 }, viewport: VIEWPORT_CONFIG }
+                        : { animate: safeIndex === idx ? { opacity: 1, y: 0 } : { opacity: 0.4, y: 16 } })}
+                      transition={{ duration: 0.65, ease: EASE_SMOOTH }}
+                      className="group relative bg-white border border-zinc-200/90 hover:border-[#FF6A00] transition-colors duration-300 rounded-2xl overflow-hidden shadow-xs"
+                    >
                       {/* Top Full-Width Tech Stack Strip */}
                       <div className="w-full bg-zinc-50 border-b border-zinc-200 px-4 sm:px-5 py-2 flex items-center gap-3 overflow-hidden">
                         <div className="flex items-center gap-1.5 text-[10px] font-mono text-zinc-900 tracking-wider shrink-0 uppercase font-bold">
@@ -281,12 +294,12 @@ export const Projects: React.FC = () => {
                         </div>
 
                       </div>
-                    </div>
+                    </motion.div>
                   </div>
                 ))}
               </div>
             </div>
-          </ScrollReveal>
+          </div>
 
           {/* Project Inspector Modal */}
           <ProjectModal

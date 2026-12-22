@@ -371,23 +371,23 @@ export const Skills: React.FC = () => {
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6">
             {visibleSkills.map((item, index) => (
               <motion.div
-                key={item.id}
+                key={`${activeTab}-${item.id}`}
                 variants={{
-                  hidden: { opacity: 0, y: 22, scale: 0.96 },
+                  hidden: { opacity: 0, y: 30, scale: 0.88 },
                   visible: {
                     opacity: 1,
                     y: 0,
                     scale: 1,
                     transition: {
-                      duration: 0.48,
+                      duration: 0.52,
                       ease: EASE_SMOOTH,
-                      delay: Math.min(index * 0.045, 0.5)
+                      delay: Math.min((index % 12) * 0.055, 0.6)
                     }
                   }
                 }}
                 initial="hidden"
                 whileInView="visible"
-                viewport={{ once: true, amount: 0.05 }}
+                viewport={{ once: true, amount: 0.1, margin: '0px 0px -40px 0px' }}
                 className="group relative bg-white rounded-2xl px-5 sm:px-6 py-5 min-h-[84px] sm:min-h-[92px] shadow-[0_10px_25px_-4px_rgba(0,0,0,0.06),0_4px_10px_-2px_rgba(0,0,0,0.04)] hover:shadow-[0_18px_36px_-6px_rgba(0,0,0,0.12),0_6px_14px_rgba(0,0,0,0.06)] border border-zinc-100/80 hover:border-zinc-200/90 transition-all duration-300 hover:-translate-y-1.5 flex items-center cursor-pointer select-none"
               >
                 {/* Left Side: Brand Icon */}

@@ -1,8 +1,9 @@
 import React, { useState, useEffect, useRef } from 'react';
+import { motion } from 'motion/react';
 import { CERTIFICATES_DATA } from '../data/portfolioData';
 import { CertificateItem } from '../types';
 import { ImageLightboxModal } from './ImageLightboxModal';
-import { ImageReveal, ScrollReveal } from './MotionPrimitives';
+import { EASE_SMOOTH, ImageReveal, ScrollReveal, VIEWPORT_CONFIG } from './MotionPrimitives';
 import { Award, ShieldCheck, ExternalLink, Maximize2, ChevronLeft, ChevronRight } from 'lucide-react';
 
 export const Certificates: React.FC = () => {
@@ -122,9 +123,7 @@ export const Certificates: React.FC = () => {
         </div>
 
         {/* Single-View Certificate Carousel */}
-        <ScrollReveal
-          direction="up"
-          delay={0.08}
+        <div
           className="relative sm:px-12"
           onMouseEnter={() => setIsHovered(true)}
           onMouseLeave={() => setIsHovered(false)}
@@ -163,7 +162,14 @@ export const Certificates: React.FC = () => {
             >
               {CERTIFICATES_DATA.map((cert, idx) => (
                 <div key={cert.id} className="w-full shrink-0">
-                  <div className="group relative bg-white border border-zinc-200/90 hover:border-[#FF6A00] transition-all duration-300 rounded-2xl overflow-hidden shadow-xs">
+                  <motion.div
+                    initial={{ opacity: 0, y: 36 }}
+                    {...(idx === 0
+                      ? { whileInView: { opacity: 1, y: 0 }, viewport: VIEWPORT_CONFIG }
+                      : { animate: safeIndex === idx ? { opacity: 1, y: 0 } : { opacity: 0.4, y: 16 } })}
+                    transition={{ duration: 0.65, ease: EASE_SMOOTH }}
+                    className="group relative bg-white border border-zinc-200/90 hover:border-[#FF6A00] transition-colors duration-300 rounded-2xl overflow-hidden shadow-xs"
+                  >
                     {/* Top Full-Width Strip */}
                     <div className="w-full bg-zinc-50 border-b border-zinc-200 px-4 sm:px-6 py-2.5 flex items-center justify-between gap-3 overflow-hidden">
                       <div className="flex items-center gap-2">
@@ -286,13 +292,13 @@ export const Certificates: React.FC = () => {
                       </div>
 
                     </div>
-                  </div>
+                  </motion.div>
                 </div>
               ))}
             </div>
           </div>
 
-        </ScrollReveal>
+        </div>
 
         </div>
       </div>

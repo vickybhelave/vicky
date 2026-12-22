@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { motion } from 'motion/react';
 import { EXPERIENCE_DATA } from '../data/portfolioData';
-import { EASE_SMOOTH, ScrollReveal, StaggerContainer, StaggerItem } from './MotionPrimitives';
+import { EASE_SMOOTH, ScrollReveal } from './MotionPrimitives';
 import {
   Briefcase,
   Calendar,
@@ -85,7 +85,7 @@ export const Experience: React.FC = () => {
           </div>
 
           {/* Single Verified Professional Experience Card */}
-          <ScrollReveal direction="up" delay={0.08} className="relative p-5 sm:p-7 bg-white border border-zinc-200/90 hover:border-[#FF6A00] rounded-2xl transition-all duration-300 shadow-xs hover:shadow-[0_16px_36px_-6px_rgba(255,106,0,0.2),0_6px_16px_rgba(0,0,0,0.04)] group overflow-hidden">
+          <div className="relative p-5 sm:p-7 bg-white border border-zinc-200/90 hover:border-[#FF6A00] rounded-2xl transition-all duration-300 shadow-xs hover:shadow-[0_16px_36px_-6px_rgba(255,106,0,0.2),0_6px_16px_rgba(0,0,0,0.04)] group overflow-hidden">
 
             {/* Subtle top glow line */}
             <div className="absolute top-0 left-0 right-0 h-[3px] bg-gradient-to-r from-transparent via-[#FF6A00] to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none" />
@@ -144,18 +144,19 @@ export const Experience: React.FC = () => {
                 Key Responsibilities ({exp.responsibilities.length} Points):
               </div>
 
-              <StaggerContainer staggerDelay={0.08} className="space-y-2">
+              <div className="space-y-2">
                 {(isExpanded ? exp.responsibilities : exp.responsibilities.slice(0, 3)).map((resp, idx) => (
-                  <StaggerItem
+                  <ScrollReveal
                     key={idx}
                     direction={idx % 2 === 0 ? 'left' : 'right'}
+                    delay={Math.min(idx * 0.08, 0.36)}
                     className="px-3.5 py-2.5 bg-zinc-50 border border-zinc-200/90 rounded-xl hover:border-[#FF6A00]/50 transition-colors flex items-start gap-2.5 text-xs sm:text-sm font-sans-modern text-zinc-700 leading-snug"
                   >
                     <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0 mt-0.5" />
                     <span>{formatBullet(resp)}</span>
-                  </StaggerItem>
+                  </ScrollReveal>
                 ))}
-              </StaggerContainer>
+              </div>
             </div>
 
             {isExpanded && (
@@ -234,7 +235,7 @@ export const Experience: React.FC = () => {
               </button>
             </div>
 
-            </ScrollReveal>
+            </div>
 
         </div>
       </div>

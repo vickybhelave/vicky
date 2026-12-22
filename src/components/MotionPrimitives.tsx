@@ -1,74 +1,65 @@
 import React from 'react';
-import { motion, type Variants, type HTMLMotionProps } from 'motion/react';
+import { motion, useReducedMotion, type Variants, type HTMLMotionProps } from 'motion/react';
 
 export const EASE_SMOOTH: [number, number, number, number] = [0.22, 1, 0.36, 1];
 
 export const VIEWPORT_CONFIG = {
   once: true,
-  amount: 0.12 as const,
+  amount: 0.15 as const,
+  margin: '0px 0px -60px 0px',
 };
 
 export const slideLeftVariants: Variants = {
-  hidden: { opacity: 0, x: -36 },
+  hidden: { opacity: 0, x: -60 },
   visible: {
     opacity: 1,
     x: 0,
-    transition: { duration: 0.62, ease: EASE_SMOOTH },
+    transition: { duration: 0.68, ease: EASE_SMOOTH },
   },
 };
 
 export const slideRightVariants: Variants = {
-  hidden: { opacity: 0, x: 36 },
+  hidden: { opacity: 0, x: 60 },
   visible: {
     opacity: 1,
     x: 0,
-    transition: { duration: 0.62, ease: EASE_SMOOTH },
+    transition: { duration: 0.68, ease: EASE_SMOOTH },
   },
 };
 
 export const slideUpVariants: Variants = {
-  hidden: { opacity: 0, y: 28 },
+  hidden: { opacity: 0, y: 44 },
   visible: {
     opacity: 1,
     y: 0,
-    transition: { duration: 0.6, ease: EASE_SMOOTH },
+    transition: { duration: 0.68, ease: EASE_SMOOTH },
   },
 };
 
 export const fadeUpSoftVariants: Variants = {
-  hidden: { opacity: 0, y: 18 },
+  hidden: { opacity: 0, y: 36 },
   visible: {
     opacity: 1,
     y: 0,
-    transition: { duration: 0.64, ease: EASE_SMOOTH },
+    transition: { duration: 0.68, ease: EASE_SMOOTH },
   },
 };
 
 export const centerRevealVariants: Variants = {
-  hidden: { opacity: 0, scale: 0.94 },
+  hidden: { opacity: 0, scale: 0.92 },
   visible: {
     opacity: 1,
     scale: 1,
-    transition: { duration: 0.6, ease: EASE_SMOOTH },
-  },
-};
-
-export const imageRevealVariants: Variants = {
-  hidden: { opacity: 0, scale: 0.93, y: 16 },
-  visible: {
-    opacity: 1,
-    scale: 1,
-    y: 0,
-    transition: { duration: 0.72, ease: EASE_SMOOTH },
+    transition: { duration: 0.66, ease: EASE_SMOOTH },
   },
 };
 
 export const timelineLineVariants: Variants = {
-  hidden: { scaleX: 0, opacity: 0.35 },
+  hidden: { scaleX: 0, opacity: 0.25 },
   visible: {
     scaleX: 1,
     opacity: 1,
-    transition: { duration: 0.8, ease: EASE_SMOOTH },
+    transition: { duration: 0.9, ease: EASE_SMOOTH },
   },
 };
 
@@ -76,8 +67,8 @@ export const staggerContainerVariants: Variants = {
   hidden: {},
   visible: {
     transition: {
-      staggerChildren: 0.08,
-      delayChildren: 0.06,
+      staggerChildren: 0.09,
+      delayChildren: 0.08,
     },
   },
 };
@@ -116,7 +107,7 @@ export const ScrollReveal: React.FC<RevealProps> = ({
           hidden: base.hidden,
           visible: {
             ...(base.visible as object),
-            transition: { duration: 0.62, ease: EASE_SMOOTH, delay },
+            transition: { duration: 0.68, ease: EASE_SMOOTH, delay },
           },
         }
       : base;
@@ -142,7 +133,7 @@ interface ImageRevealProps extends HTMLMotionProps<'div'> {
 }
 
 /**
- * Smooth scale-and-fade entrance container tailored for project and credential imagery.
+ * Premium image clipping reveal with subtle zoom-out and opacity fade on viewport entry.
  */
 export const ImageReveal: React.FC<ImageRevealProps> = ({
   children,
@@ -150,13 +141,29 @@ export const ImageReveal: React.FC<ImageRevealProps> = ({
   className,
   ...rest
 }) => {
-  const variants: Variants = {
-    hidden: imageRevealVariants.hidden,
-    visible: {
-      ...(imageRevealVariants.visible as object),
-      transition: { duration: 0.72, ease: EASE_SMOOTH, delay },
-    },
-  };
+  const prefersReducedMotion = useReducedMotion();
+
+  const variants: Variants = prefersReducedMotion
+    ? {
+        hidden: { opacity: 0 },
+        visible: {
+          opacity: 1,
+          transition: { duration: 0.35, ease: EASE_SMOOTH },
+        },
+      }
+    : {
+        hidden: {
+          opacity: 0,
+          clipPath: 'inset(14% 6% 14% 6% round 12px)',
+          scale: 1.09,
+        },
+        visible: {
+          opacity: 1,
+          clipPath: 'inset(0% 0% 0% 0% round 12px)',
+          scale: 1,
+          transition: { duration: 0.85, ease: EASE_SMOOTH, delay },
+        },
+      };
 
   return (
     <motion.div
@@ -190,7 +197,7 @@ export const TimelineRail: React.FC<TimelineRailProps> = ({
       initial="hidden"
       whileInView="visible"
       viewport={VIEWPORT_CONFIG}
-      transition={{ duration: 0.85, ease: EASE_SMOOTH, delay }}
+      transition={{ duration: 0.9, ease: EASE_SMOOTH, delay }}
       style={{ originX: 0 }}
       className={className}
       aria-hidden="true"
@@ -210,8 +217,8 @@ interface StaggerContainerProps extends HTMLMotionProps<'div'> {
  */
 export const StaggerContainer: React.FC<StaggerContainerProps> = ({
   children,
-  staggerDelay = 0.08,
-  delayChildren = 0.05,
+  staggerDelay = 0.09,
+  delayChildren = 0.08,
   className,
   ...rest
 }) => {

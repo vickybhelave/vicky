@@ -26,11 +26,11 @@ export const About: React.FC<AboutProps> = ({ onNavigateToProjects, onNavigateTo
         </ScrollReveal>
 
         {/* Profile Content Shell */}
-        <ScrollReveal direction="fade-up-soft" delay={0.05} className="border border-zinc-200 bg-white rounded-2xl p-6 sm:p-10 lg:p-12 shadow-xs">
+        <ScrollReveal direction="up" className="border border-zinc-200 bg-white rounded-2xl p-6 sm:p-10 lg:p-12 shadow-xs">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 xl:gap-12 items-start">
 
             {/* Left Column: About Me Bio and Details */}
-            <StaggerContainer staggerDelay={0.09} delayChildren={0.06} className="lg:col-span-7 xl:col-span-7 space-y-6">
+            <StaggerContainer staggerDelay={0.09} delayChildren={0.12} className="lg:col-span-7 xl:col-span-7 space-y-6">
 
               <div className="space-y-4 text-base sm:text-lg font-sans-modern text-zinc-700 leading-relaxed">
                 <StaggerItem direction="fade-up-soft">
@@ -79,10 +79,10 @@ export const About: React.FC<AboutProps> = ({ onNavigateToProjects, onNavigateTo
             </StaggerContainer>
 
             {/* Right Column: Stats & Resume Buttons (Centered horizontally & vertically) */}
-            <ScrollReveal direction="fade-up-soft" delay={0.14} className="lg:col-span-5 xl:col-span-5 flex flex-col items-center justify-center text-center self-center space-y-7 pt-4 lg:pt-0 lg:pl-4 xl:pl-8">
+            <div className="lg:col-span-5 xl:col-span-5 flex flex-col items-center justify-center text-center self-center space-y-7 pt-4 lg:pt-0 lg:pl-4 xl:pl-8">
               
               {/* 3 Metric Counters in a row - Centered */}
-              <StaggerContainer staggerDelay={0.09} className="grid grid-cols-3 gap-4 sm:gap-8 items-start justify-center text-center w-full max-w-md mx-auto">
+              <StaggerContainer staggerDelay={0.1} delayChildren={0.15} className="grid grid-cols-3 gap-4 sm:gap-8 items-start justify-center text-center w-full max-w-md mx-auto">
                 
                 {/* Metric 1: 4+ Months experience */}
                 <StaggerItem direction="fade-up-soft" className="flex flex-col items-center text-center">
@@ -203,7 +203,7 @@ export const About: React.FC<AboutProps> = ({ onNavigateToProjects, onNavigateTo
                 </a>
               </ScrollReveal>
 
-            </ScrollReveal>
+            </div>
 
           </div>
         </ScrollReveal>

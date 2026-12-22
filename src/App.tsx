@@ -302,7 +302,7 @@ function PortfolioSite({ portfolioVersion, showIntro, onCompleteIntro, onOpenAdm
 
   return (
     <MotionConfig reducedMotion="user">
-    <div data-portfolio-version={portfolioVersion} className="min-h-screen bg-[#ebedf2] text-zinc-900 relative selection:bg-[#FF6A00] selection:text-white overflow-x-hidden">
+    <div data-portfolio-version={portfolioVersion} className="min-h-screen bg-[#ebedf2] text-zinc-900 relative selection:bg-[#FF6A00] selection:text-white overflow-x-clip">
       {/* Intro Splash Animation */}
       <IntroLoader isVisible={showIntro} onComplete={onCompleteIntro} />
 
@@ -337,11 +337,10 @@ function PortfolioSite({ portfolioVersion, showIntro, onCompleteIntro, onOpenAdm
       <motion.div
         initial={false}
         animate={{
-          opacity: showIntro ? 0 : 1,
-          scale: showIntro && !prefersReducedMotion ? 0.985 : 1
+          opacity: showIntro ? 0 : 1
         }}
         transition={{
-          duration: prefersReducedMotion ? 0.25 : 0.65,
+          duration: prefersReducedMotion ? 0.25 : 0.62,
           ease: EASE_SMOOTH
         }}
         className="w-full min-h-screen"

@@ -130,9 +130,7 @@ export const Education: React.FC = () => {
           </div>
 
           {/* Single-View Education Carousel */}
-          <ScrollReveal
-            direction="up"
-            delay={0.08}
+          <div
             className="relative sm:px-12"
             onMouseEnter={() => setIsHovered(true)}
             onMouseLeave={() => setIsHovered(false)}
@@ -171,7 +169,14 @@ export const Education: React.FC = () => {
               >
                 {educationList.map((edu, idx) => (
                   <div key={`${edu.institution}-${idx}`} className="w-full shrink-0">
-                    <div className="group relative p-5 sm:p-8 bg-white border border-zinc-200/90 hover:border-emerald-500/80 rounded-2xl transition-all duration-300 shadow-xs overflow-hidden">
+                    <motion.div
+                      initial={{ opacity: 0, y: 32 }}
+                      {...(idx === 0
+                        ? { whileInView: { opacity: 1, y: 0 }, viewport: VIEWPORT_CONFIG }
+                        : { animate: safeIndex === idx ? { opacity: 1, y: 0 } : { opacity: 0.4, y: 16 } })}
+                      transition={{ duration: 0.65, ease: EASE_SMOOTH }}
+                      className="group relative p-5 sm:p-8 bg-white border border-zinc-200/90 hover:border-emerald-500/80 rounded-2xl transition-colors duration-300 shadow-xs overflow-hidden"
+                    >
                       {/* Subtle Glowing Emerald Top Highlight Bar on Hover */}
                       <div className="absolute top-0 left-0 right-0 h-[3px] bg-gradient-to-r from-transparent via-emerald-500 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none" />
 
@@ -179,16 +184,17 @@ export const Education: React.FC = () => {
                       <div className="flex items-center gap-2.5 mb-4">
                         <motion.span
                           initial={{ scale: 0, opacity: 0 }}
-                          whileInView={{ scale: 1, opacity: 1 }}
-                          viewport={VIEWPORT_CONFIG}
-                          transition={{ duration: 0.45, ease: EASE_SMOOTH }}
-                          className="w-2.5 h-2.5 rounded-full bg-emerald-500 ring-4 ring-emerald-500/20 shrink-0"
+                          {...(idx === 0
+                            ? { whileInView: { scale: 1, opacity: 1 }, viewport: VIEWPORT_CONFIG }
+                            : { animate: safeIndex === idx ? { scale: 1, opacity: 1 } : { scale: 0.6, opacity: 0.4 } })}
+                          transition={{ duration: 0.5, ease: EASE_SMOOTH, delay: 0.05 }}
+                          className="w-3 h-3 rounded-full bg-emerald-500 ring-4 ring-emerald-500/20 shrink-0"
                         />
-                        <TimelineRail delay={0.1} />
+                        <TimelineRail delay={0.14} />
                       </div>
 
                       {/* Top Meta */}
-                      <StaggerContainer staggerDelay={0.07} delayChildren={0.08}>
+                      <StaggerContainer staggerDelay={0.09} delayChildren={0.12}>
                       <StaggerItem direction="fade-up-soft" className="flex flex-wrap items-center justify-between gap-3 border-b border-zinc-200 pb-4 mb-4">
                         <div className="space-y-1">
                           <div className="flex items-center gap-2 text-xs font-mono text-zinc-600 flex-wrap">
@@ -220,18 +226,32 @@ export const Education: React.FC = () => {
                         </div>
                       </StaggerItem>
 
-                      {/* Highlights */}
+                      {/* Highlights with Progressive Vertical Timeline Spine */}
                       <div className="space-y-2 mb-5">
                         <StaggerItem direction="fade-up-soft" className="text-xs font-mono text-zinc-500 uppercase tracking-wider font-semibold">
                           CURRICULUM HIGHLIGHTS & ARCHITECTURAL PRACTICE:
                         </StaggerItem>
-                        <div className="space-y-2">
+                        <div className="relative pl-5 space-y-2">
+                          <motion.div
+                            initial={{ scaleY: 0 }}
+                            {...(idx === 0
+                              ? { whileInView: { scaleY: 1 }, viewport: VIEWPORT_CONFIG }
+                              : { animate: safeIndex === idx ? { scaleY: 1 } : { scaleY: 0 } })}
+                            transition={{ duration: 0.85, ease: EASE_SMOOTH, delay: 0.18 }}
+                            style={{ originY: 0 }}
+                            className="absolute left-1.5 top-2 bottom-2 w-[2px] bg-gradient-to-b from-emerald-500 via-emerald-400/60 to-emerald-200/30 rounded-full"
+                            aria-hidden="true"
+                          />
                           {edu.highlights.map((highlight, hIdx) => (
                             <StaggerItem
                               key={hIdx}
                               direction="fade-up-soft"
-                              className="flex items-start gap-2.5 text-xs sm:text-sm font-sans-modern text-zinc-700 bg-zinc-50 p-3 rounded-xl border border-zinc-200 hover:border-emerald-500/40 hover:bg-emerald-50/20 transition-colors"
+                              className="relative flex items-start gap-2.5 text-xs sm:text-sm font-sans-modern text-zinc-700 bg-zinc-50 p-3 rounded-xl border border-zinc-200 hover:border-emerald-500/40 hover:bg-emerald-50/20 transition-colors"
                             >
+                              <span
+                                className="absolute -left-[19px] top-4 w-2 h-2 rounded-full bg-emerald-500 ring-2 ring-white"
+                                aria-hidden="true"
+                              />
                               <CheckCircle className="w-4 h-4 text-emerald-600 shrink-0 mt-0.5" />
                               <span className="leading-relaxed">{highlight}</span>
                             </StaggerItem>
@@ -258,13 +278,13 @@ export const Education: React.FC = () => {
                         </StaggerItem>
                       )}
                       </StaggerContainer>
-                    </div>
+                    </motion.div>
                   </div>
                 ))}
               </div>
             </div>
 
-          </ScrollReveal>
+          </div>
 
         </div>
       </div>

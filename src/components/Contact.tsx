@@ -191,7 +191,7 @@ export const Contact: React.FC = () => {
           <div className="lg:col-span-5 bg-[#EAEAEA] p-4 sm:p-6 lg:p-7 flex flex-col justify-between relative">
             
             {/* The Main Elevated Light Card */}
-            <ScrollReveal direction="fade-up-soft" delay={0.05} className="relative bg-[#D6D6D6] p-4 sm:p-5 lg:p-6 rounded-2xl sm:rounded-3xl border-b-[5px] border-[#FF4500] shadow-2xs">
+            <ScrollReveal direction="up" delay={0.04} className="relative bg-[#D6D6D6] p-4 sm:p-5 lg:p-6 rounded-2xl sm:rounded-3xl border-b-[5px] border-[#FF4500] shadow-2xs">
               
               {/* Floating Rotated Orange Diamond near Top-Right */}
               <div 
@@ -490,17 +490,18 @@ export const Contact: React.FC = () => {
               </div>
             )}
 
-            <ScrollReveal direction="fade-up-soft" delay={0.12}>
+            <ScrollReveal direction="up" delay={0.14}>
               {/* Heading */}
               <h3 className="text-xl sm:text-2xl font-semibold text-white tracking-tight mb-4 sm:mb-5 font-sans-modern">
                 Send Me A Message
               </h3>
 
               {/* The Form */}
-              <form onSubmit={handleSubmit} className="space-y-3 sm:space-y-3.5">
+              <form onSubmit={handleSubmit}>
+              <StaggerContainer staggerDelay={0.08} delayChildren={0.16} className="space-y-3 sm:space-y-3.5">
                 
                 {/* Row 1: First Name & Email Adress side by side */}
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-4">
+                <StaggerItem direction="fade-up-soft" className="grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-4">
                   
                   {/* First Name */}
                   <div className={`border bg-zinc-900/70 p-2.5 sm:p-3 transition-colors rounded-xs focus-within:border-[#FF4500] ${
@@ -546,10 +547,10 @@ export const Contact: React.FC = () => {
                     )}
                   </div>
 
-                </div>
+                </StaggerItem>
 
                 {/* Row 2: Mobile Number */}
-                <div className={`border bg-zinc-900/70 p-2.5 sm:p-3 transition-colors rounded-xs focus-within:border-[#FF4500] ${
+                <StaggerItem direction="fade-up-soft" className={`border bg-zinc-900/70 p-2.5 sm:p-3 transition-colors rounded-xs focus-within:border-[#FF4500] ${
                   formErrors.phone ? 'border-red-500' : 'border-zinc-700/80 hover:border-zinc-600'
                 }`}>
                   <div className="flex items-center justify-between mb-0.5">
@@ -577,10 +578,10 @@ export const Contact: React.FC = () => {
                       {formErrors.phone}
                     </span>
                   )}
-                </div>
+                </StaggerItem>
 
                 {/* Row 3: Message */}
-                <div className={`border bg-zinc-900/70 p-2.5 sm:p-3 transition-colors rounded-xs focus-within:border-[#FF4500] min-h-[110px] sm:min-h-[120px] flex flex-col ${
+                <StaggerItem direction="fade-up-soft" className={`border bg-zinc-900/70 p-2.5 sm:p-3 transition-colors rounded-xs focus-within:border-[#FF4500] min-h-[110px] sm:min-h-[120px] flex flex-col ${
                   formErrors.message ? 'border-red-500' : 'border-zinc-700/80 hover:border-zinc-600'
                 }`}>
                   <label className="block text-[10px] sm:text-[11px] font-mono text-zinc-400 mb-0.5">
@@ -599,10 +600,10 @@ export const Contact: React.FC = () => {
                       {formErrors.message}
                     </span>
                   )}
-                </div>
+                </StaggerItem>
 
                 {/* Row 4: Controls (Newsletter Checkbox on Left, Send Message Button on Right) */}
-                <div className="pt-1.5 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
+                <StaggerItem direction="fade-up-soft" className="pt-1.5 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
                   
                   {/* Newsletter Checkbox */}
                   <div
@@ -637,8 +638,9 @@ export const Contact: React.FC = () => {
                     )}
                   </button>
 
-                </div>
+                </StaggerItem>
 
+              </StaggerContainer>
               </form>
             </ScrollReveal>
 
