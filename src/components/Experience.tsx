@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
+import { motion } from 'motion/react';
 import { EXPERIENCE_DATA } from '../data/portfolioData';
-import { ScrollReveal, StaggerContainer, StaggerItem } from './MotionPrimitives';
+import { EASE_SMOOTH, ScrollReveal, StaggerContainer, StaggerItem } from './MotionPrimitives';
 import {
   Briefcase,
   Calendar,
@@ -143,11 +144,11 @@ export const Experience: React.FC = () => {
                 Key Responsibilities ({exp.responsibilities.length} Points):
               </div>
 
-              <StaggerContainer staggerDelay={0.07} className="space-y-2">
+              <StaggerContainer staggerDelay={0.08} className="space-y-2">
                 {(isExpanded ? exp.responsibilities : exp.responsibilities.slice(0, 3)).map((resp, idx) => (
                   <StaggerItem
                     key={idx}
-                    direction="up"
+                    direction={idx % 2 === 0 ? 'left' : 'right'}
                     className="px-3.5 py-2.5 bg-zinc-50 border border-zinc-200/90 rounded-xl hover:border-[#FF6A00]/50 transition-colors flex items-start gap-2.5 text-xs sm:text-sm font-sans-modern text-zinc-700 leading-snug"
                   >
                     <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0 mt-0.5" />
@@ -168,8 +169,11 @@ export const Experience: React.FC = () => {
 
                     <div className="grid grid-cols-1 sm:grid-cols-3 gap-3.5">
                       {exp.projects.map((proj, pIdx) => (
-                        <a
+                        <motion.a
                           key={proj.url}
+                          initial={{ opacity: 0, x: pIdx % 2 === 0 ? -24 : 24 }}
+                          animate={{ opacity: 1, x: 0 }}
+                          transition={{ duration: 0.5, ease: EASE_SMOOTH, delay: pIdx * 0.08 }}
                           href={proj.url}
                           target="_blank"
                           rel="noopener noreferrer"
@@ -191,7 +195,7 @@ export const Experience: React.FC = () => {
                           </div>
 
                           <ExternalLink className="w-4 h-4 text-zinc-400 group-hover/proj:text-[#FF6A00] group-hover/proj:translate-x-0.5 group-hover/proj:-translate-y-0.5 transition-all shrink-0" />
-                        </a>
+                        </motion.a>
                       ))}
                     </div>
                   </div>

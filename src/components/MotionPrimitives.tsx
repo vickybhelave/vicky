@@ -9,29 +9,38 @@ export const VIEWPORT_CONFIG = {
 };
 
 export const slideLeftVariants: Variants = {
-  hidden: { opacity: 0, x: -40 },
+  hidden: { opacity: 0, x: -36 },
   visible: {
     opacity: 1,
     x: 0,
-    transition: { duration: 0.65, ease: EASE_SMOOTH },
+    transition: { duration: 0.62, ease: EASE_SMOOTH },
   },
 };
 
 export const slideRightVariants: Variants = {
-  hidden: { opacity: 0, x: 40 },
+  hidden: { opacity: 0, x: 36 },
   visible: {
     opacity: 1,
     x: 0,
-    transition: { duration: 0.65, ease: EASE_SMOOTH },
+    transition: { duration: 0.62, ease: EASE_SMOOTH },
   },
 };
 
 export const slideUpVariants: Variants = {
-  hidden: { opacity: 0, y: 30 },
+  hidden: { opacity: 0, y: 28 },
   visible: {
     opacity: 1,
     y: 0,
     transition: { duration: 0.6, ease: EASE_SMOOTH },
+  },
+};
+
+export const fadeUpSoftVariants: Variants = {
+  hidden: { opacity: 0, y: 18 },
+  visible: {
+    opacity: 1,
+    y: 0,
+    transition: { duration: 0.64, ease: EASE_SMOOTH },
   },
 };
 
@@ -41,6 +50,25 @@ export const centerRevealVariants: Variants = {
     opacity: 1,
     scale: 1,
     transition: { duration: 0.6, ease: EASE_SMOOTH },
+  },
+};
+
+export const imageRevealVariants: Variants = {
+  hidden: { opacity: 0, scale: 0.93, y: 16 },
+  visible: {
+    opacity: 1,
+    scale: 1,
+    y: 0,
+    transition: { duration: 0.72, ease: EASE_SMOOTH },
+  },
+};
+
+export const timelineLineVariants: Variants = {
+  hidden: { scaleX: 0, opacity: 0.35 },
+  visible: {
+    scaleX: 1,
+    opacity: 1,
+    transition: { duration: 0.8, ease: EASE_SMOOTH },
   },
 };
 
@@ -54,12 +82,13 @@ export const staggerContainerVariants: Variants = {
   },
 };
 
-type Direction = 'left' | 'right' | 'up' | 'center';
+type Direction = 'left' | 'right' | 'up' | 'fade-up-soft' | 'center';
 
 const VARIANT_MAP: Record<Direction, Variants> = {
   left: slideLeftVariants,
   right: slideRightVariants,
   up: slideUpVariants,
+  'fade-up-soft': fadeUpSoftVariants,
   center: centerRevealVariants,
 };
 
@@ -103,6 +132,69 @@ export const ScrollReveal: React.FC<RevealProps> = ({
     >
       {children}
     </motion.div>
+  );
+};
+
+interface ImageRevealProps extends HTMLMotionProps<'div'> {
+  children: React.ReactNode;
+  delay?: number;
+  className?: string;
+}
+
+/**
+ * Smooth scale-and-fade entrance container tailored for project and credential imagery.
+ */
+export const ImageReveal: React.FC<ImageRevealProps> = ({
+  children,
+  delay = 0.08,
+  className,
+  ...rest
+}) => {
+  const variants: Variants = {
+    hidden: imageRevealVariants.hidden,
+    visible: {
+      ...(imageRevealVariants.visible as object),
+      transition: { duration: 0.72, ease: EASE_SMOOTH, delay },
+    },
+  };
+
+  return (
+    <motion.div
+      variants={variants}
+      initial="hidden"
+      whileInView="visible"
+      viewport={VIEWPORT_CONFIG}
+      className={className}
+      {...rest}
+    >
+      {children}
+    </motion.div>
+  );
+};
+
+interface TimelineRailProps {
+  className?: string;
+  delay?: number;
+}
+
+/**
+ * Animated horizontal progress line used to draw timeline tracks when entering view.
+ */
+export const TimelineRail: React.FC<TimelineRailProps> = ({
+  className = 'h-[2px] w-full bg-gradient-to-r from-emerald-500 via-emerald-400/70 to-transparent rounded-full',
+  delay = 0.12,
+}) => {
+  return (
+    <motion.div
+      variants={timelineLineVariants}
+      initial="hidden"
+      whileInView="visible"
+      viewport={VIEWPORT_CONFIG}
+      transition={{ duration: 0.85, ease: EASE_SMOOTH, delay }}
+      style={{ originX: 0 }}
+      className={className}
+      aria-hidden="true"
+    />
   );
 };
 

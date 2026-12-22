@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { PERSONAL_INFO } from '../data/portfolioData';
 import { sound } from '../utils/audio';
-import { ScrollReveal } from './MotionPrimitives';
+import { ScrollReveal, StaggerContainer, StaggerItem } from './MotionPrimitives';
 import {
   Phone,
   MessageCircle,
@@ -191,7 +191,7 @@ export const Contact: React.FC = () => {
           <div className="lg:col-span-5 bg-[#EAEAEA] p-4 sm:p-6 lg:p-7 flex flex-col justify-between relative">
             
             {/* The Main Elevated Light Card */}
-            <ScrollReveal direction="left" delay={0.08} className="relative bg-[#D6D6D6] p-4 sm:p-5 lg:p-6 rounded-2xl sm:rounded-3xl border-b-[5px] border-[#FF4500] shadow-2xs">
+            <ScrollReveal direction="fade-up-soft" delay={0.05} className="relative bg-[#D6D6D6] p-4 sm:p-5 lg:p-6 rounded-2xl sm:rounded-3xl border-b-[5px] border-[#FF4500] shadow-2xs">
               
               {/* Floating Rotated Orange Diamond near Top-Right */}
               <div 
@@ -223,10 +223,10 @@ export const Contact: React.FC = () => {
               </div>
 
               {/* Information Blocks directly on card (NO WHITE BOXES) */}
-              <div className="space-y-2.5 pt-0.5">
+              <StaggerContainer staggerDelay={0.08} delayChildren={0.08} className="space-y-2.5 pt-0.5">
                 
                 {/* 1. Address */}
-                <div className="space-y-0.5">
+                <StaggerItem direction="fade-up-soft" className="space-y-0.5">
                   <div className="flex items-center justify-between text-[11px] font-mono font-bold text-zinc-700 uppercase tracking-wide">
                     <span className="flex items-center gap-1.5 text-zinc-950 font-bold">
                       <MapPin className="w-3.5 h-3.5 text-[#FF4500]" />
@@ -237,12 +237,12 @@ export const Contact: React.FC = () => {
                   <div className="text-xs sm:text-[13px] font-semibold text-zinc-900 leading-snug">
                     AT : Ghatkuroda, Tirora, Gondiya, Maharashtra – 441911
                   </div>
-                </div>
+                </StaggerItem>
 
                 <div className="h-[1px] w-full bg-zinc-400/40" />
 
                 {/* 2. Contact Details */}
-                <div className="space-y-1">
+                <StaggerItem direction="fade-up-soft" className="space-y-1">
                   <div className="flex items-center text-[11px] font-mono font-bold text-zinc-700 uppercase tracking-wide">
                     <span className="flex items-center gap-1.5 text-zinc-950 font-bold">
                       <Phone className="w-3.5 h-3.5 text-[#FF4500]" />
@@ -307,12 +307,12 @@ export const Contact: React.FC = () => {
                       </div>
                     </div>
                   </div>
-                </div>
+                </StaggerItem>
 
                 <div className="h-[1px] w-full bg-zinc-400/40" />
 
                 {/* 3. Email Support */}
-                <div className="space-y-1">
+                <StaggerItem direction="fade-up-soft" className="space-y-1">
                   <div className="flex items-center text-[11px] font-mono font-bold text-zinc-700 uppercase tracking-wide">
                     <span className="flex items-center gap-1.5 text-zinc-950 font-bold">
                       <Mail className="w-3.5 h-3.5 text-[#FF4500]" />
@@ -359,14 +359,14 @@ export const Contact: React.FC = () => {
                       </div>
                     </div>
                   </div>
-                </div>
+                </StaggerItem>
 
-              </div>
+              </StaggerContainer>
 
             </ScrollReveal>
 
             {/* Bottom Row: Note + Curly Hand-Drawn Arrow + Social Icons */}
-            <ScrollReveal direction="up" delay={0.14} className="mt-4 pt-1 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
+            <ScrollReveal direction="fade-up-soft" delay={0.18} className="mt-4 pt-1 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
               
               <div className="flex items-center gap-2">
                 {/* Note */}
@@ -490,7 +490,7 @@ export const Contact: React.FC = () => {
               </div>
             )}
 
-            <ScrollReveal direction="right" delay={0.12}>
+            <ScrollReveal direction="fade-up-soft" delay={0.12}>
               {/* Heading */}
               <h3 className="text-xl sm:text-2xl font-semibold text-white tracking-tight mb-4 sm:mb-5 font-sans-modern">
                 Send Me A Message
@@ -643,7 +643,7 @@ export const Contact: React.FC = () => {
             </ScrollReveal>
 
             {/* Quick Status Bar */}
-            <ScrollReveal direction="up" delay={0.18} className="mt-5 pt-3 border-t border-zinc-800/80 flex items-center justify-between text-[11px] font-mono text-zinc-500">
+            <ScrollReveal direction="fade-up-soft" delay={0.2} className="mt-5 pt-3 border-t border-zinc-800/80 flex items-center justify-between text-[11px] font-mono text-zinc-500">
               <div className="flex items-center gap-2">
                 <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" />
                 <span>𝑰𝒏𝒃𝒐𝒙 𝑨𝒄𝒕𝒊𝒗𝒆 • 𝑹𝒆𝒑𝒍𝒊𝒆𝒔 𝒊𝒏 &𝒍𝒕; 24𝒉</span>

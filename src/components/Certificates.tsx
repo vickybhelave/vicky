@@ -2,7 +2,7 @@ import React, { useState, useEffect, useRef } from 'react';
 import { CERTIFICATES_DATA } from '../data/portfolioData';
 import { CertificateItem } from '../types';
 import { ImageLightboxModal } from './ImageLightboxModal';
-import { ScrollReveal } from './MotionPrimitives';
+import { ImageReveal, ScrollReveal } from './MotionPrimitives';
 import { Award, ShieldCheck, ExternalLink, Maximize2, ChevronLeft, ChevronRight } from 'lucide-react';
 
 export const Certificates: React.FC = () => {
@@ -186,6 +186,7 @@ export const Certificates: React.FC = () => {
                       
                       {/* Visual Certificate Preview */}
                       <div className="lg:col-span-5 xl:col-span-5 relative">
+                        <ImageReveal delay={0.1}>
                         <div 
                           onClick={() => handleOpenLightbox(cert)}
                           className="relative aspect-[4/3] w-full rounded-xl overflow-hidden border border-zinc-200/80 bg-white group-hover:border-[#FF6A00]/50 transition-all cursor-pointer shadow-sm group-hover:shadow-lg"
@@ -203,6 +204,7 @@ export const Certificates: React.FC = () => {
                             <span>𝑶𝑭𝑭𝑰𝑪𝑰𝑨𝑳 𝑪𝑹𝑬𝑫𝑬𝑵𝑻𝑰𝑨𝑳</span>
                           </div>
                         </div>
+                        </ImageReveal>
 
                         <div className="flex items-center justify-between text-[10px] font-mono text-zinc-500 mt-2 px-1">
                           <span>𝑪𝑹𝑬𝑫𝑬𝑵𝑻𝑰𝑨𝑳_𝑰𝑫: <span className="text-[#FF6A00] font-bold">{cert.credentialId || 'VERIFIED'}</span></span>

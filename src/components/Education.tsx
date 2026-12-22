@@ -1,6 +1,14 @@
 import React, { useState, useEffect, useRef } from 'react';
+import { motion } from 'motion/react';
 import { EDUCATION_DATA } from '../data/portfolioData';
-import { ScrollReveal } from './MotionPrimitives';
+import {
+  EASE_SMOOTH,
+  ScrollReveal,
+  StaggerContainer,
+  StaggerItem,
+  TimelineRail,
+  VIEWPORT_CONFIG
+} from './MotionPrimitives';
 import { GraduationCap, BookOpen, CheckCircle, ChevronLeft, ChevronRight } from 'lucide-react';
 
 export const Education: React.FC = () => {
@@ -167,8 +175,21 @@ export const Education: React.FC = () => {
                       {/* Subtle Glowing Emerald Top Highlight Bar on Hover */}
                       <div className="absolute top-0 left-0 right-0 h-[3px] bg-gradient-to-r from-transparent via-emerald-500 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none" />
 
+                      {/* Animated Timeline Track Bar */}
+                      <div className="flex items-center gap-2.5 mb-4">
+                        <motion.span
+                          initial={{ scale: 0, opacity: 0 }}
+                          whileInView={{ scale: 1, opacity: 1 }}
+                          viewport={VIEWPORT_CONFIG}
+                          transition={{ duration: 0.45, ease: EASE_SMOOTH }}
+                          className="w-2.5 h-2.5 rounded-full bg-emerald-500 ring-4 ring-emerald-500/20 shrink-0"
+                        />
+                        <TimelineRail delay={0.1} />
+                      </div>
+
                       {/* Top Meta */}
-                      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-zinc-200 pb-4 mb-4">
+                      <StaggerContainer staggerDelay={0.07} delayChildren={0.08}>
+                      <StaggerItem direction="fade-up-soft" className="flex flex-wrap items-center justify-between gap-3 border-b border-zinc-200 pb-4 mb-4">
                         <div className="space-y-1">
                           <div className="flex items-center gap-2 text-xs font-mono text-zinc-600 flex-wrap">
                             <GraduationCap className="w-3.5 h-3.5 text-emerald-600" />
@@ -197,29 +218,30 @@ export const Education: React.FC = () => {
                             <span>{edu.field}</span>
                           </span>
                         </div>
-                      </div>
+                      </StaggerItem>
 
                       {/* Highlights */}
                       <div className="space-y-2 mb-5">
-                        <div className="text-xs font-mono text-zinc-500 uppercase tracking-wider font-semibold">
+                        <StaggerItem direction="fade-up-soft" className="text-xs font-mono text-zinc-500 uppercase tracking-wider font-semibold">
                           CURRICULUM HIGHLIGHTS & ARCHITECTURAL PRACTICE:
-                        </div>
+                        </StaggerItem>
                         <div className="space-y-2">
                           {edu.highlights.map((highlight, hIdx) => (
-                            <div
+                            <StaggerItem
                               key={hIdx}
+                              direction="fade-up-soft"
                               className="flex items-start gap-2.5 text-xs sm:text-sm font-sans-modern text-zinc-700 bg-zinc-50 p-3 rounded-xl border border-zinc-200 hover:border-emerald-500/40 hover:bg-emerald-50/20 transition-colors"
                             >
                               <CheckCircle className="w-4 h-4 text-emerald-600 shrink-0 mt-0.5" />
                               <span className="leading-relaxed">{highlight}</span>
-                            </div>
+                            </StaggerItem>
                           ))}
                         </div>
                       </div>
 
                       {/* Competencies Acquired */}
                       {edu.skillsGained && edu.skillsGained.length > 0 && (
-                        <div>
+                        <StaggerItem direction="fade-up-soft">
                           <div className="text-xs font-mono text-zinc-500 uppercase tracking-wider mb-2 font-semibold">
                             COMPETENCIES ACQUIRED:
                           </div>
@@ -233,8 +255,9 @@ export const Education: React.FC = () => {
                               </span>
                             ))}
                           </div>
-                        </div>
+                        </StaggerItem>
                       )}
+                      </StaggerContainer>
                     </div>
                   </div>
                 ))}

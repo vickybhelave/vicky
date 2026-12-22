@@ -4,7 +4,7 @@ import { Project } from '../types';
 import { ProjectModal } from './ProjectModal';
 import { ProjectImageCycler } from './ProjectImageCycler';
 import { ImageLightboxModal } from './ImageLightboxModal';
-import { ScrollReveal } from './MotionPrimitives';
+import { ImageReveal, ScrollReveal, StaggerContainer, StaggerItem } from './MotionPrimitives';
 import {
   ExternalLink,
   ChevronLeft,
@@ -224,12 +224,14 @@ export const Projects: React.FC = () => {
                             </p>
                           </div>
 
-                          <ProjectImageCycler
-                            images={project.images && project.images.length > 0 ? project.images : [project.image]}
-                            title={project.title}
-                            status={project.status}
-                            onOpenInspect={(imgIndex) => handleOpenInspect(project, imgIndex)}
-                          />
+                          <ImageReveal delay={0.1}>
+                            <ProjectImageCycler
+                              images={project.images && project.images.length > 0 ? project.images : [project.image]}
+                              title={project.title}
+                              status={project.status}
+                              onOpenInspect={(imgIndex) => handleOpenInspect(project, imgIndex)}
+                            />
+                          </ImageReveal>
 
                           <div className="flex items-center justify-between text-[10px] font-mono text-zinc-500 mt-1.5 px-1">
                             <span>𝑺𝑬𝑪𝑻𝑶𝑹_𝑰𝑵𝑫𝑬𝑿: <span className="text-[#FF6A00] font-bold">0{idx + 1}</span></span>
@@ -251,17 +253,21 @@ export const Projects: React.FC = () => {
                           )}
 
                           {/* Architecture Highlights / Key Features */}
-                          <div className={project.architectureHighlights.length > 4 ? 'grid grid-cols-1 sm:grid-cols-2 gap-x-3 gap-y-1 py-0.5' : 'space-y-1.5 py-0.5'}>
+                          <StaggerContainer
+                            staggerDelay={0.04}
+                            delayChildren={0.1}
+                            className={project.architectureHighlights.length > 4 ? 'grid grid-cols-1 sm:grid-cols-2 gap-x-3 gap-y-1 py-0.5' : 'space-y-1.5 py-0.5'}
+                          >
                             {project.architectureHighlights.map((item, hIdx) => (
-                              <div key={hIdx} className="flex items-start gap-1.5 text-xs font-sans-modern text-zinc-700">
+                              <StaggerItem key={hIdx} direction="fade-up-soft" className="flex items-start gap-1.5 text-xs font-sans-modern text-zinc-700">
                                 <span className="text-[#FF6A00] font-mono mt-0.5 shrink-0 font-bold">{'>'}</span>
                                 <span className="leading-snug">{item}</span>
-                              </div>
+                              </StaggerItem>
                             ))}
-                          </div>
+                          </StaggerContainer>
 
                           {/* Action Link Button - Centered */}
-                          <div className="pt-4 flex flex-wrap items-center justify-center gap-3 w-full">
+                          <ScrollReveal direction="fade-up-soft" delay={0.2} className="pt-4 flex flex-wrap items-center justify-center gap-3 w-full">
                             <a
                               href={project.liveUrl}
                               target="_blank"
@@ -271,7 +277,7 @@ export const Projects: React.FC = () => {
                               <span>𝑽𝑰𝑬𝑾 𝑷𝑹𝑶𝑱𝑬𝑪𝑻</span>
                               <ExternalLink className="w-3.5 h-3.5" />
                             </a>
-                          </div>
+                          </ScrollReveal>
                         </div>
 
                       </div>
