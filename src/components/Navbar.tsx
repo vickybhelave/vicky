@@ -4,18 +4,16 @@ import {
   Github, 
   Linkedin, 
   Menu, 
-  SlidersHorizontal,
   X
 } from 'lucide-react';
 
 interface NavbarProps {
   activeSection: string;
   onNavigate: (id: string) => void;
-  onOpenAdmin?: () => void;
   embedded?: boolean;
 }
 
-export const Navbar: React.FC<NavbarProps> = ({ activeSection, onNavigate, onOpenAdmin, embedded = false }) => {
+export const Navbar: React.FC<NavbarProps> = ({ activeSection, onNavigate, embedded = false }) => {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
   const handleLinkClick = (id: string) => {
@@ -49,9 +47,9 @@ export const Navbar: React.FC<NavbarProps> = ({ activeSection, onNavigate, onOpe
             </button>
           </div>
 
-          {/* Center: Clean Nav Links (Home, About, Skills, Projects, Experience, etc.) */}
+          {/* Right: Compact Nav Links (Home through Contact) */}
           <nav 
-            className="hidden lg:flex items-center gap-1 xl:gap-2"
+            className="hidden lg:flex items-center gap-0.5 xl:gap-1 ml-auto"
             aria-label="𝑴𝒂𝒊𝒏 𝑵𝒂𝒗𝒊𝒈𝒂𝒕𝒊𝒐𝒏"
           >
             {NAV_LINKS.map((link) => {
@@ -60,7 +58,7 @@ export const Navbar: React.FC<NavbarProps> = ({ activeSection, onNavigate, onOpe
                 <button
                   key={link.id}
                   onClick={() => handleLinkClick(link.id)}
-                  className={`relative px-3 py-1.5 rounded-lg text-sm font-medium transition-all cursor-pointer ${
+                  className={`relative px-2.5 py-1 rounded-md text-xs font-medium transition-all cursor-pointer whitespace-nowrap ${
                     isActive
                       ? 'text-[#FF6A00] bg-orange-50/90 font-semibold'
                       : 'text-zinc-600 hover:text-[#FF6A00] hover:bg-zinc-50'
@@ -68,40 +66,22 @@ export const Navbar: React.FC<NavbarProps> = ({ activeSection, onNavigate, onOpe
                 >
                   {link.label}
                   {isActive && (
-                    <span className="absolute bottom-0 left-3 right-3 h-[2px] bg-[#FF6A00] rounded-full" />
+                    <span className="absolute bottom-0 left-2.5 right-2.5 h-[2px] bg-[#FF6A00] rounded-full" />
                   )}
                 </button>
               );
             })}
           </nav>
 
-          {/* Right: Admin Panel & Mobile Menu Toggle */}
-          <div className="flex items-center gap-2 shrink-0">
-            {onOpenAdmin && (
-              <button
-                onClick={() => {
-                  setMobileMenuOpen(false);
-                  onOpenAdmin();
-                }}
-                data-no-unicode="true"
-                className="hidden sm:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-zinc-200 bg-zinc-50 text-zinc-700 hover:text-[#FF6A00] hover:border-[#FF6A00] hover:bg-orange-50/60 text-xs font-semibold transition-all cursor-pointer"
-                title="Open Admin Panel"
-                aria-label="Open Admin Panel"
-              >
-                <SlidersHorizontal className="w-3.5 h-3.5 text-[#FF6A00]" />
-                <span>Admin</span>
-              </button>
-            )}
-
-            <div className="flex items-center lg:hidden shrink-0">
-              <button
-                onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-                className="p-2 rounded-lg border border-zinc-200 bg-zinc-50 text-zinc-900 hover:text-[#FF6A00] hover:border-[#FF6A00] transition-colors cursor-pointer"
-                aria-label="Toggle Navigation Menu"
-              >
-                {mobileMenuOpen ? <X className="w-5 h-5 text-[#FF6A00]" /> : <Menu className="w-5 h-5" />}
-              </button>
-            </div>
+          {/* Mobile Hamburger Menu Toggle (Only on smaller screens) */}
+          <div className="flex items-center lg:hidden shrink-0">
+            <button
+              onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
+              className="p-2 rounded-lg border border-zinc-200 bg-zinc-50 text-zinc-900 hover:text-[#FF6A00] hover:border-[#FF6A00] transition-colors cursor-pointer"
+              aria-label="Toggle Navigation Menu"
+            >
+              {mobileMenuOpen ? <X className="w-5 h-5 text-[#FF6A00]" /> : <Menu className="w-5 h-5" />}
+            </button>
           </div>
         </div>
       </header>
@@ -152,19 +132,6 @@ export const Navbar: React.FC<NavbarProps> = ({ activeSection, onNavigate, onOpe
                 <Linkedin className="w-4 h-4" />
               </a>
             </div>
-            {onOpenAdmin && (
-              <button
-                onClick={() => {
-                  setMobileMenuOpen(false);
-                  onOpenAdmin();
-                }}
-                data-no-unicode="true"
-                className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-[#FF6A00] text-white text-xs font-semibold cursor-pointer"
-              >
-                <SlidersHorizontal className="w-3.5 h-3.5" />
-                <span>Admin Panel</span>
-              </button>
-            )}
           </div>
         </div>
       )}

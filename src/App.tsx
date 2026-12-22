@@ -349,7 +349,6 @@ function PortfolioSite({ portfolioVersion, showIntro, onCompleteIntro, onOpenAdm
       <Navbar
         activeSection={activeSection}
         onNavigate={handleNavigate}
-        onOpenAdmin={onOpenAdmin}
       />
 
       {/* Main Content Area (100% full width, edge-to-edge) */}
