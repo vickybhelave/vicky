@@ -37,6 +37,37 @@ function sampleRainbowColor(phase: number): [number, number, number] {
   ];
 }
 
+/**
+ * Returns true whenever the user has non-empty text highlighted in the page
+ * or inside a form input/textarea.
+ */
+function hasActiveTextSelection(): boolean {
+  if (typeof window === 'undefined') return false;
+
+  const selection = window.getSelection();
+  if (selection && !selection.isCollapsed && selection.toString().length > 0) {
+    return true;
+  }
+
+  const activeEl = document.activeElement;
+  if (
+    activeEl &&
+    (activeEl instanceof HTMLInputElement || activeEl instanceof HTMLTextAreaElement)
+  ) {
+    try {
+      const start = activeEl.selectionStart;
+      const end = activeEl.selectionEnd;
+      if (typeof start === 'number' && typeof end === 'number' && end > start) {
+        return true;
+      }
+    } catch {
+      // Ignore selectionStart access errors on non-text input types.
+    }
+  }
+
+  return false;
+}
+
 interface FBO {
   texture: WebGLTexture;
   fbo: WebGLFramebuffer;
@@ -780,6 +811,14 @@ export const SmokeCursorCanvas: React.FC<SmokeCursorCanvasProps> = ({ intensity 
       let lastFrameTime = performance.now();
       let rafId = 0;
       let isRunning = false;
+      let isTextSelected = hasActiveTextSelection();
+
+      const syncSelectionState = () => {
+        isTextSelected = hasActiveTextSelection();
+        if (isTextSelected) {
+          pointers.clear();
+        }
+      };
 
       const wakeLoop = () => {
         lastActivityTime = performance.now();
@@ -791,6 +830,11 @@ export const SmokeCursorCanvas: React.FC<SmokeCursorCanvasProps> = ({ intensity 
       };
 
       const updatePointerMove = (id: number, clientX: number, clientY: number) => {
+        if (isTextSelected || hasActiveTextSelection()) {
+          isTextSelected = true;
+          pointers.clear();
+          return;
+        }
         const texX = clientX / Math.max(1, window.innerWidth);
         const texY = 1 - clientY / Math.max(1, window.innerHeight);
         let pointer = pointers.get(id);
@@ -884,7 +928,10 @@ export const SmokeCursorCanvas: React.FC<SmokeCursorCanvasProps> = ({ intensity 
         }
 
         pointers.forEach((p) => {
-          if (!p.moved) return;
+          if (!p.moved || isTextSelected) {
+            p.moved = false;
+            return;
+          }
           p.moved = false;
           const dist = Math.hypot(p.deltaX, p.deltaY);
           const steps = Math.min(4, Math.max(1, Math.ceil(dist * 35)));
@@ -932,7 +979,10 @@ export const SmokeCursorCanvas: React.FC<SmokeCursorCanvasProps> = ({ intensity 
       window.addEventListener('touchstart', onTouchStart, { passive: true });
       window.addEventListener('touchmove', onTouchMove, { passive: true });
       window.addEventListener('touchend', onTouchEnd, { passive: true });
+      window.addEventListener('mouseup', syncSelectionState, { passive: true });
+      window.addEventListener('keyup', syncSelectionState, { passive: true });
       window.addEventListener('resize', onResize, { passive: true });
+      document.addEventListener('selectionchange', syncSelectionState);
       document.addEventListener('visibilitychange', onVisibilityChange);
 
       return () => {
@@ -942,7 +992,10 @@ export const SmokeCursorCanvas: React.FC<SmokeCursorCanvasProps> = ({ intensity 
         window.removeEventListener('touchstart', onTouchStart);
         window.removeEventListener('touchmove', onTouchMove);
         window.removeEventListener('touchend', onTouchEnd);
+        window.removeEventListener('mouseup', syncSelectionState);
+        window.removeEventListener('keyup', syncSelectionState);
         window.removeEventListener('resize', onResize);
+        document.removeEventListener('selectionchange', syncSelectionState);
         document.removeEventListener('visibilitychange', onVisibilityChange);
         destroyDoubleFBO(dye);
         destroyDoubleFBO(velocity);
@@ -990,6 +1043,15 @@ export const SmokeCursorCanvas: React.FC<SmokeCursorCanvasProps> = ({ intensity 
       let lastFrameTime = performance.now();
       let rafId = 0;
       let isRunning = false;
+      let isTextSelected = hasActiveTextSelection();
+
+      const syncSelectionState = () => {
+        isTextSelected = hasActiveTextSelection();
+        if (isTextSelected) {
+          lastX = null;
+          lastY = null;
+        }
+      };
 
       const resize = () => {
         const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
@@ -1001,6 +1063,12 @@ export const SmokeCursorCanvas: React.FC<SmokeCursorCanvasProps> = ({ intensity 
       resize();
 
       const spawnPuffs = (x: number, y: number) => {
+        if (isTextSelected || hasActiveTextSelection()) {
+          isTextSelected = true;
+          lastX = null;
+          lastY = null;
+          return;
+        }
         const now = performance.now();
         const dx = lastX !== null ? x - lastX : 0;
         const dy = lastY !== null ? y - lastY : 0;
@@ -1094,7 +1162,10 @@ export const SmokeCursorCanvas: React.FC<SmokeCursorCanvasProps> = ({ intensity 
 
       window.addEventListener('mousemove', onMouseMove, { passive: true });
       window.addEventListener('touchmove', onTouchMove, { passive: true });
+      window.addEventListener('mouseup', syncSelectionState, { passive: true });
+      window.addEventListener('keyup', syncSelectionState, { passive: true });
       window.addEventListener('resize', resize, { passive: true });
+      document.addEventListener('selectionchange', syncSelectionState);
       document.addEventListener('visibilitychange', onVisibilityChange);
 
       return () => {
@@ -1103,7 +1174,10 @@ export const SmokeCursorCanvas: React.FC<SmokeCursorCanvasProps> = ({ intensity 
         window.cancelAnimationFrame(rafId);
         window.removeEventListener('mousemove', onMouseMove);
         window.removeEventListener('touchmove', onTouchMove);
+        window.removeEventListener('mouseup', syncSelectionState);
+        window.removeEventListener('keyup', syncSelectionState);
         window.removeEventListener('resize', resize);
+        document.removeEventListener('selectionchange', syncSelectionState);
         document.removeEventListener('visibilitychange', onVisibilityChange);
       };
     };
