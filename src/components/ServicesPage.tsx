@@ -1,6 +1,12 @@
 import React, { useState } from 'react';
 import { motion } from 'motion/react';
 import { PERSONAL_INFO } from '../data/portfolioData';
+import serviceConversionBrandImg from '../assets/images/service_conversion_brand.jpg';
+import serviceFullstackWebappImg from '../assets/images/service_fullstack_webapp.jpg';
+import serviceCmsAdminImg from '../assets/images/service_cms_admin.jpg';
+import serviceSecureAuthImg from '../assets/images/service_secure_auth.jpg';
+import calcchatChatFeedImg from '../assets/images/calcchat_chat_feed_1791869840108.jpg';
+import calcchatGeminiAiImg from '../assets/images/calcchat_gemini_ai_1791869877646.jpg';
 import {
   EASE_SMOOTH,
   ScrollReveal,
@@ -183,8 +189,9 @@ export const ServicesPage: React.FC<ServicesPageProps> = ({
       summary: "Company websites, service pages, and product landing pages.",
       description: "High-conversion, clean, responsive digital presences engineered for brand identity, fast load speeds, and seamless user journeys across all screen sizes.",
       tags: ["Modern Layouts", "SEO Optimized", "Responsive UI"],
-      image: "/src/assets/images/preview_trivotours_travel_1791614554934.jpg",
-      badge: "CONVERSION & BRAND"
+      image: serviceConversionBrandImg,
+      badge: "CONVERSION & BRAND",
+      hasBuiltInLabel: true
     },
     {
       id: "fullstack-apps",
@@ -193,8 +200,9 @@ export const ServicesPage: React.FC<ServicesPageProps> = ({
       summary: "Interactive applications with backend services and database integration.",
       description: "Scalable MERN architectures with modular component design, structured API routes, dynamic state management, and real-time database transactions.",
       tags: ["React 19", "Node.js", "Express", "MongoDB"],
-      image: "/src/assets/images/preview_calcchat_vault_1791614513466.jpg",
-      badge: "FULL-STACK MERN"
+      image: serviceFullstackWebappImg,
+      badge: "FULL-STACK MERN",
+      hasBuiltInLabel: true
     },
     {
       id: "saas-dashboards",
@@ -203,8 +211,9 @@ export const ServicesPage: React.FC<ServicesPageProps> = ({
       summary: "Management interfaces, user dashboards, and content administration tools.",
       description: "Intuitive administration interfaces powered by Next.js and Payload CMS, allowing non-technical teams to author content, update media, and manage application data.",
       tags: ["Payload CMS", "Admin UI", "Next.js SSR"],
-      image: "/src/assets/images/preview_niancreation_cms_1791614542469.jpg",
-      badge: "CMS & ADMIN"
+      image: serviceCmsAdminImg,
+      badge: "CMS & ADMIN",
+      hasBuiltInLabel: true
     },
     {
       id: "auth-apps",
@@ -213,8 +222,9 @@ export const ServicesPage: React.FC<ServicesPageProps> = ({
       summary: "Applications with sign-in flows and user-specific functionality.",
       description: "Protected route architectures featuring Google OAuth, Firebase Auth, JWT validation, custom session guards, and role-based permissions.",
       tags: ["Firebase Auth", "Google Sign-In", "Protected Routes"],
-      image: "/src/assets/images/preview_calcchat_vault_1791614513466.jpg",
-      badge: "SECURE ACCESS"
+      image: serviceSecureAuthImg,
+      badge: "SECURE ACCESS",
+      hasBuiltInLabel: true
     },
     {
       id: "chat-realtime",
@@ -223,8 +233,9 @@ export const ServicesPage: React.FC<ServicesPageProps> = ({
       summary: "Messaging and real-time features where supported by the technology stack.",
       description: "Bidirectional real-time messaging, WebRTC calling protocols, live presence indicators, and instant event synchronization using Socket.IO.",
       tags: ["Socket.IO", "WebRTC", "Real-Time Sync"],
-      image: "/src/assets/images/calcchat_chat_feed_1791869840108.jpg",
-      badge: "BIDIRECTIONAL"
+      image: calcchatChatFeedImg,
+      badge: "BIDIRECTIONAL",
+      hasBuiltInLabel: false
     },
     {
       id: "ai-apps",
@@ -233,8 +244,9 @@ export const ServicesPage: React.FC<ServicesPageProps> = ({
       summary: "Practical applications using supported AI APIs and tools.",
       description: "Practical web applications augmented with Google Gemini generative APIs, Python Streamlit prototypes, and structured prompt engineering pipelines.",
       tags: ["Google Gemini AI", "Python", "Streamlit"],
-      image: "/src/assets/images/calcchat_gemini_ai_1791869877646.jpg",
-      badge: "AI AUGMENTED"
+      image: calcchatGeminiAiImg,
+      badge: "AI AUGMENTED",
+      hasBuiltInLabel: false
     }
   ];
 
@@ -611,22 +623,26 @@ export const ServicesPage: React.FC<ServicesPageProps> = ({
                 className="group relative bg-white border border-zinc-200/90 hover:border-[#FF6A00] rounded-2xl overflow-hidden transition-all duration-300 shadow-2xs hover:shadow-[0_16px_36px_-6px_rgba(255,106,0,0.2)] hover:-translate-y-1.5 flex flex-col justify-between"
               >
                 {/* Visual Preview Header */}
-                <div className="relative h-48 sm:h-52 w-full bg-zinc-950 overflow-hidden border-b border-zinc-200">
+                <div className="relative h-56 sm:h-60 w-full bg-[#06070a] overflow-hidden border-b border-zinc-200">
                   <img
                     src={item.image}
                     alt={item.title}
-                    className="w-full h-full object-cover object-top opacity-90 group-hover:opacity-100 group-hover:scale-105 transition-all duration-500"
+                    className={`w-full h-full ${
+                      item.hasBuiltInLabel ? 'object-contain object-center' : 'object-cover object-top'
+                    } opacity-95 group-hover:opacity-100 group-hover:scale-105 transition-all duration-500`}
                     loading="lazy"
                   />
                   {/* Subtle dark gradient overlay */}
-                  <div className="absolute inset-0 bg-gradient-to-t from-zinc-950 via-zinc-950/20 to-transparent" />
+                  <div className="absolute inset-0 bg-gradient-to-t from-zinc-950/70 via-transparent to-transparent pointer-events-none" />
                   
-                  {/* Category Badge */}
-                  <div className="absolute top-3 left-3">
-                    <span className="px-2.5 py-1 rounded-md text-[10px] font-mono font-bold bg-black/80 backdrop-blur-md text-[#FF6A00] border border-[#FF6A00]/40">
-                      {item.badge}
-                    </span>
-                  </div>
+                  {/* Category Badge (for screenshots without baked-in title) */}
+                  {!item.hasBuiltInLabel && (
+                    <div className="absolute top-3 left-3">
+                      <span className="px-2.5 py-1 rounded-md text-[10px] font-mono font-bold bg-black/80 backdrop-blur-md text-[#FF6A00] border border-[#FF6A00]/40">
+                        {item.badge}
+                      </span>
+                    </div>
+                  )}
 
                   {/* Number */}
                   <div className="absolute bottom-3 right-3 text-xs font-mono font-bold text-white/80">
