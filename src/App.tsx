@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from 'react';
-import { MotionConfig } from 'motion/react';
+import { MotionConfig, motion, useReducedMotion } from 'motion/react';
+import { EASE_SMOOTH } from './components/MotionPrimitives';
 import { Navbar } from './components/Navbar';
 import { Hero } from './components/Hero';
 import { About } from './components/About';
@@ -117,6 +118,7 @@ interface PortfolioSiteProps {
 }
 
 function PortfolioSite({ portfolioVersion, showIntro, onCompleteIntro, onOpenAdmin }: PortfolioSiteProps) {
+  const prefersReducedMotion = useReducedMotion();
   // Activate automatic global Unicode Bold Italic Serif text styling across entire DOM
   useUnicodeBoldItalicText();
 
@@ -300,7 +302,7 @@ function PortfolioSite({ portfolioVersion, showIntro, onCompleteIntro, onOpenAdm
 
   return (
     <MotionConfig reducedMotion="user">
-    <div key={portfolioVersion} className="min-h-screen bg-[#ebedf2] text-zinc-900 relative selection:bg-[#FF6A00] selection:text-white overflow-x-hidden">
+    <div data-portfolio-version={portfolioVersion} className="min-h-screen bg-[#ebedf2] text-zinc-900 relative selection:bg-[#FF6A00] selection:text-white overflow-x-hidden">
       {/* Intro Splash Animation */}
       <IntroLoader isVisible={showIntro} onComplete={onCompleteIntro} />
 
@@ -332,6 +334,18 @@ function PortfolioSite({ portfolioVersion, showIntro, onCompleteIntro, onOpenAdm
         ))}
       </div>
 
+      <motion.div
+        initial={false}
+        animate={{
+          opacity: showIntro ? 0 : 1,
+          scale: showIntro && !prefersReducedMotion ? 0.985 : 1
+        }}
+        transition={{
+          duration: prefersReducedMotion ? 0.25 : 0.65,
+          ease: EASE_SMOOTH
+        }}
+        className="w-full min-h-screen"
+      >
       {/* Navigation Panel (Desktop topbar / Mobile drawer) */}
       <Navbar
         activeSection={activeSection}
@@ -380,6 +394,7 @@ function PortfolioSite({ portfolioVersion, showIntro, onCompleteIntro, onOpenAdm
           onOpenAdmin={onOpenAdmin}
         />
       </div>
+      </motion.div>
     </div>
     </MotionConfig>
   );

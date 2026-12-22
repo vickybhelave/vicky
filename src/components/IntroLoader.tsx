@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { AnimatePresence, motion, useReducedMotion } from 'motion/react';
 import { EASE_SMOOTH } from './MotionPrimitives';
 
@@ -11,56 +11,91 @@ const DOT_MATRIX = Array.from({ length: 25 }, (_, index) => index);
 
 /**
  * Full-screen light cyber-grid welcome intro matching the VB orange/black portfolio theme.
+ * Plays once on initial page load, transitions through "PORTFOLIO READY" at 100%,
+ * and reveals the portfolio cleanly without flicker.
  */
 export const IntroLoader: React.FC<IntroLoaderProps> = ({ isVisible, onComplete }) => {
   const prefersReducedMotion = useReducedMotion();
-  const [progress, setProgress] = useState(0);
+  const [progress, setProgress] = useState(() => (prefersReducedMotion ? 100 : 0));
+  const [isReady, setIsReady] = useState(() => Boolean(prefersReducedMotion));
+  const onCompleteRef = useRef(onComplete);
+  const completedRef = useRef(false);
+
+  onCompleteRef.current = onComplete;
 
   useEffect(() => {
     if (!isVisible) return;
 
+    completedRef.current = false;
+    const finishIntro = () => {
+      if (completedRef.current) return;
+      completedRef.current = true;
+      onCompleteRef.current();
+    };
+
     const prevOverflow = document.body.style.overflow;
     document.body.style.overflow = 'hidden';
-    setProgress(prefersReducedMotion ? 100 : 0);
 
-    const totalDuration = prefersReducedMotion ? 650 : 2550;
-    const fillDuration = prefersReducedMotion ? 300 : 2100;
+    if (prefersReducedMotion) {
+      setProgress(100);
+      setIsReady(true);
+      const reducedTimer = window.setTimeout(finishIntro, 450);
+      const handleKeyDown = (e: KeyboardEvent) => {
+        if (e.key === 'Escape' || e.key === 'Enter' || e.key === ' ') {
+          finishIntro();
+        }
+      };
+      window.addEventListener('keydown', handleKeyDown);
+      return () => {
+        window.clearTimeout(reducedTimer);
+        window.removeEventListener('keydown', handleKeyDown);
+        document.body.style.overflow = prevOverflow;
+      };
+    }
+
+    setProgress(0);
+    setIsReady(false);
+
+    const fillDuration = 1850;
+    const completionHoldMs = 500;
     const startTime = performance.now();
     let rafId = 0;
+    let holdTimer = 0;
 
     const tick = (now: number) => {
       const elapsed = now - startTime;
       const ratio = Math.min(1, elapsed / fillDuration);
-      // Smooth ease-out curve for the percentage counter
-      const eased = 1 - Math.pow(1 - ratio, 2.2);
-      setProgress(Math.round(eased * 100));
+      // Smooth ease-out curve for the fluid percentage bar
+      const eased = 1 - Math.pow(1 - ratio, 2.25);
+      const nextProgress = ratio >= 1 ? 100 : Math.min(99.9, eased * 100);
+      setProgress(nextProgress);
+
       if (ratio < 1) {
         rafId = window.requestAnimationFrame(tick);
+      } else {
+        setIsReady(true);
+        holdTimer = window.setTimeout(finishIntro, completionHoldMs);
       }
     };
 
-    if (!prefersReducedMotion) {
-      rafId = window.requestAnimationFrame(tick);
-    }
-
-    const timer = window.setTimeout(() => {
-      onComplete();
-    }, totalDuration);
+    rafId = window.requestAnimationFrame(tick);
 
     const handleKeyDown = (e: KeyboardEvent) => {
       if (e.key === 'Escape' || e.key === 'Enter' || e.key === ' ') {
-        onComplete();
+        finishIntro();
       }
     };
     window.addEventListener('keydown', handleKeyDown);
 
     return () => {
       window.cancelAnimationFrame(rafId);
-      window.clearTimeout(timer);
+      window.clearTimeout(holdTimer);
       window.removeEventListener('keydown', handleKeyDown);
       document.body.style.overflow = prevOverflow;
     };
-  }, [isVisible, onComplete, prefersReducedMotion]);
+  }, [isVisible, prefersReducedMotion]);
+
+  const displayPercent = Math.round(progress);
 
   return (
     <AnimatePresence>
@@ -68,16 +103,22 @@ export const IntroLoader: React.FC<IntroLoaderProps> = ({ isVisible, onComplete 
         <motion.div
           key="portfolio-intro-loader"
           data-no-unicode="true"
-          initial={{ opacity: 1 }}
+          initial={{ opacity: 1, scale: 1 }}
           exit={{
             opacity: 0,
-            scale: prefersReducedMotion ? 1 : 1.02,
-            transition: { duration: 0.45, ease: EASE_SMOOTH }
+            scale: prefersReducedMotion ? 1 : 1.045,
+            filter: prefersReducedMotion ? 'blur(0px)' : 'blur(4px)',
+            transition: { duration: 0.58, ease: EASE_SMOOTH }
           }}
-          onClick={onComplete}
-          className="fixed inset-0 z-[100] flex flex-col items-center justify-center bg-[#fcfcfd] text-zinc-900 select-none cursor-pointer overflow-hidden"
+          onClick={() => {
+            if (!completedRef.current) {
+              completedRef.current = true;
+              onCompleteRef.current();
+            }
+          }}
+          className="fixed inset-0 z-[100] flex flex-col items-center justify-center bg-[#fcfcfd] text-zinc-900 select-none cursor-pointer overflow-hidden will-change-transform"
           role="status"
-          aria-label="Welcome To My Portfolio"
+          aria-label={isReady ? 'Portfolio Ready' : 'Welcome To My Portfolio'}
         >
           {/* Subtle faint square background grid */}
           <div
@@ -191,15 +232,35 @@ export const IntroLoader: React.FC<IntroLoaderProps> = ({ isVisible, onComplete 
 
           {/* Center Hero Splash Stack */}
           <div className="relative z-10 flex flex-col items-center justify-center px-6 text-center max-w-2xl w-full">
-            {/* VB Rounded Square Badge */}
-            <motion.div
-              initial={prefersReducedMotion ? { opacity: 1, scale: 1 } : { opacity: 0, scale: 0.78, y: 8 }}
-              animate={{ opacity: 1, scale: 1, y: 0 }}
-              transition={{ duration: 0.45, ease: EASE_SMOOTH }}
-              className="w-16 h-16 sm:w-[4.25rem] sm:h-[4.25rem] rounded-2xl bg-[#09090b] flex items-center justify-center p-1.5 shadow-[0_12px_28px_rgba(0,0,0,0.16)] border border-zinc-800/80 overflow-hidden"
-            >
-              <img src="/favicon.png?v=2" alt="VB Logo" className="w-full h-full object-contain" />
-            </motion.div>
+            {/* VB Rounded Square Badge with Subtle Completion Glow */}
+            <div className="relative flex items-center justify-center">
+              {isReady && !prefersReducedMotion && (
+                <motion.div
+                  initial={{ opacity: 0.7, scale: 0.9 }}
+                  animate={{ opacity: 0, scale: 1.75 }}
+                  transition={{ duration: 0.55, ease: EASE_SMOOTH }}
+                  className="absolute inset-0 rounded-2xl border-2 border-[#FF6A00]/60 pointer-events-none"
+                  aria-hidden="true"
+                />
+              )}
+
+              <motion.div
+                initial={prefersReducedMotion ? { opacity: 1, scale: 1 } : { opacity: 0, scale: 0.78, y: 8 }}
+                animate={{
+                  opacity: 1,
+                  scale: isReady && !prefersReducedMotion ? 1.06 : 1,
+                  y: 0,
+                  boxShadow: isReady
+                    ? '0 0 34px rgba(255, 106, 0, 0.42), 0 14px 32px rgba(0, 0, 0, 0.18)'
+                    : '0 12px 28px rgba(0, 0, 0, 0.16)',
+                  borderColor: isReady ? 'rgba(255, 106, 0, 0.75)' : 'rgba(39, 39, 42, 0.8)'
+                }}
+                transition={{ duration: 0.42, ease: EASE_SMOOTH }}
+                className="w-16 h-16 sm:w-[4.25rem] sm:h-[4.25rem] rounded-2xl bg-[#09090b] flex items-center justify-center p-1.5 border overflow-hidden"
+              >
+                <img src="/favicon.png?v=2" alt="VB Logo" className="w-full h-full object-contain" />
+              </motion.div>
+            </div>
 
             {/* WELCOME TO */}
             <motion.p
@@ -265,14 +326,47 @@ export const IntroLoader: React.FC<IntroLoaderProps> = ({ isVisible, onComplete 
             >
               <div className="flex-1 h-[3px] rounded-full bg-orange-100 overflow-hidden">
                 <div
-                  className="h-full rounded-full bg-gradient-to-r from-[#FF6A00] to-[#FF8A2B] transition-[width] duration-75 ease-out"
-                  style={{ width: `${progress}%` }}
+                  className="h-full rounded-full bg-gradient-to-r from-[#FF6A00] to-[#FF8A2B]"
+                  style={{
+                    width: `${progress}%`,
+                    boxShadow: isReady ? '0 0 10px rgba(255, 106, 0, 0.65)' : 'none'
+                  }}
                 />
               </div>
               <span className="text-[11px] sm:text-xs font-bold tabular-nums text-zinc-900 min-w-[2.4rem] text-right">
-                {progress}%
+                {displayPercent}%
               </span>
             </motion.div>
+
+            {/* Dynamic Status Text: transitions smoothly to PORTFOLIO READY at 100% */}
+            <div className="mt-3 h-5 flex items-center justify-center">
+              <AnimatePresence mode="wait">
+                {isReady ? (
+                  <motion.div
+                    key="portfolio-ready"
+                    initial={prefersReducedMotion ? { opacity: 1 } : { opacity: 0, y: 4 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    exit={{ opacity: 0 }}
+                    transition={{ duration: 0.25, ease: EASE_SMOOTH }}
+                    className="flex items-center gap-1.5 text-[10px] sm:text-[11px] font-mono font-bold tracking-[0.28em] text-[#FF6A00] uppercase"
+                  >
+                    <span className="w-1.5 h-1.5 rounded-full bg-[#FF6A00] shadow-[0_0_6px_#FF6A00]" />
+                    <span>PORTFOLIO READY</span>
+                  </motion.div>
+                ) : (
+                  <motion.div
+                    key="portfolio-loading"
+                    initial={{ opacity: 0 }}
+                    animate={{ opacity: 1 }}
+                    exit={{ opacity: 0, y: -3 }}
+                    transition={{ duration: 0.18 }}
+                    className="text-[10px] sm:text-[11px] font-mono font-medium tracking-[0.26em] text-zinc-400 uppercase"
+                  >
+                    INITIALIZING
+                  </motion.div>
+                )}
+              </AnimatePresence>
+            </div>
           </div>
         </motion.div>
       )}
