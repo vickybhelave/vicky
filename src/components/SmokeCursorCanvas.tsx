@@ -251,17 +251,18 @@ export const SmokeCursorCanvas: React.FC<SmokeCursorCanvasProps> = ({ intensity 
         varying vec2 vUv;
         uniform sampler2D uTexture;
         uniform float uIntensity;
+        uniform float uFade;
         void main () {
           vec3 c = texture2D(uTexture, vUv).rgb;
           float maxCh = max(c.r, max(c.g, c.b));
-          if (maxCh < 0.004) {
+          if (maxCh < 0.004 || uFade <= 0.001) {
             gl_FragColor = vec4(0.0);
             return;
           }
           // Preserve vivid rainbow hues even when multiple plumes mix
           vec3 vivid = c / max(1.0, maxCh);
           vivid = mix(vivid, sqrt(vivid), 0.25);
-          float alpha = clamp(pow(maxCh, 0.78) * 0.52 * uIntensity, 0.0, 0.52);
+          float alpha = clamp(pow(maxCh, 0.78) * 0.54 * uIntensity * uFade, 0.0, 0.54);
           gl_FragColor = vec4(vivid * alpha, alpha);
         }
       `;
@@ -575,13 +576,39 @@ export const SmokeCursorCanvas: React.FC<SmokeCursorCanvasProps> = ({ intensity 
 
       const SIM_RESOLUTION = 128;
       const DYE_RESOLUTION = window.innerWidth < 768 ? 384 : 512;
-      const DENSITY_DISSIPATION = 1.65;
-      const VELOCITY_DISSIPATION = 0.85;
+      const SMOKE_LIFETIME_MS = 1500;
+      const DENSITY_DISSIPATION = 3.85;
+      const VELOCITY_DISSIPATION = 2.2;
       const PRESSURE = 0.8;
       const PRESSURE_ITERATIONS = 14;
       const CURL = 28;
       const SPLAT_RADIUS = 0.2;
       const SPLAT_FORCE = 4200;
+
+      const clearFBO = (target: FBO | null) => {
+        if (!target) return;
+        gl!.bindFramebuffer(gl!.FRAMEBUFFER, target.fbo);
+        gl!.viewport(0, 0, target.width, target.height);
+        gl!.clearColor(0, 0, 0, 0);
+        gl!.clear(gl!.COLOR_BUFFER_BIT);
+      };
+
+      const clearSimulationBuffers = () => {
+        if (dye) {
+          clearFBO(dye.read);
+          clearFBO(dye.write);
+        }
+        if (velocity) {
+          clearFBO(velocity.read);
+          clearFBO(velocity.write);
+        }
+        if (pressure) {
+          clearFBO(pressure.read);
+          clearFBO(pressure.write);
+        }
+        clearFBO(divergence);
+        clearFBO(curl);
+      };
 
       const filtering = supportLinearFiltering ? gl.LINEAR : gl.NEAREST;
 
@@ -731,7 +758,7 @@ export const SmokeCursorCanvas: React.FC<SmokeCursorCanvasProps> = ({ intensity 
         dye.swap();
       };
 
-      const render = () => {
+      const render = (fadeFactor: number) => {
         if (!dye) return;
         gl!.viewport(0, 0, gl!.drawingBufferWidth, gl!.drawingBufferHeight);
         gl!.bindFramebuffer(gl!.FRAMEBUFFER, null);
@@ -743,6 +770,7 @@ export const SmokeCursorCanvas: React.FC<SmokeCursorCanvasProps> = ({ intensity 
         displayProgram.bind();
         gl!.uniform1i(displayProgram.uniforms.uTexture, dye.read.attach(0));
         gl!.uniform1f(displayProgram.uniforms.uIntensity, intensity);
+        gl!.uniform1f(displayProgram.uniforms.uFade, fadeFactor);
         blit(null);
       };
 
@@ -839,8 +867,10 @@ export const SmokeCursorCanvas: React.FC<SmokeCursorCanvasProps> = ({ intensity 
         if (document.visibilityState === 'hidden') {
           isRunning = false;
           window.cancelAnimationFrame(rafId);
-        } else {
-          wakeLoop();
+          clearSimulationBuffers();
+          gl!.bindFramebuffer(gl!.FRAMEBUFFER, null);
+          gl!.clearColor(0, 0, 0, 0);
+          gl!.clear(gl!.COLOR_BUFFER_BIT);
         }
       };
 
@@ -863,22 +893,37 @@ export const SmokeCursorCanvas: React.FC<SmokeCursorCanvasProps> = ({ intensity 
             const ix = p.prevTexcoordX + (p.texcoordX - p.prevTexcoordX) * frac;
             const iy = p.prevTexcoordY + (p.texcoordY - p.prevTexcoordY) * frac;
             const color = sampleRainbowColor(p.colorPhase + frac * 0.08);
+            const vividColor: [number, number, number] = [
+              color[0] * 1.15,
+              color[1] * 1.15,
+              color[2] * 1.15
+            ];
             const force = SPLAT_FORCE / steps;
-            splat(ix, iy, p.deltaX * force, p.deltaY * force, color);
+            splat(ix, iy, p.deltaX * force, p.deltaY * force, vividColor);
           }
         });
 
-        step(dt);
-        render();
-
-        // Pause RAF automatically once smoke has faded out completely after idle period
-        if (now - lastActivityTime > 4800) {
+        const idleMs = now - lastActivityTime;
+        if (idleMs >= SMOKE_LIFETIME_MS) {
           isRunning = false;
+          clearSimulationBuffers();
           gl!.bindFramebuffer(gl!.FRAMEBUFFER, null);
           gl!.clearColor(0, 0, 0, 0);
           gl!.clear(gl!.COLOR_BUFFER_BIT);
           return;
         }
+
+        // Smooth natural envelope reaching 0 right at 1500ms after pointer stops
+        const fadeStartMs = 600;
+        let fadeFactor = 1;
+        if (idleMs > fadeStartMs) {
+          const t = Math.min(1, (idleMs - fadeStartMs) / (SMOKE_LIFETIME_MS - fadeStartMs));
+          const smooth = t * t * (3 - 2 * t);
+          fadeFactor = 1 - smooth;
+        }
+
+        step(dt);
+        render(fadeFactor);
 
         rafId = window.requestAnimationFrame(update);
       };
@@ -924,14 +969,16 @@ export const SmokeCursorCanvas: React.FC<SmokeCursorCanvasProps> = ({ intensity 
       const ctx = canvas.getContext('2d');
       if (!ctx) return () => undefined;
 
+      const MAX_LIFETIME_MS = 1500;
+      const MAX_PUFFS = 75;
+
       interface Puff {
         x: number;
         y: number;
         vx: number;
         vy: number;
         radius: number;
-        maxLife: number;
-        life: number;
+        createdAt: number;
         color: [number, number, number];
         wobble: number;
       }
@@ -940,6 +987,7 @@ export const SmokeCursorCanvas: React.FC<SmokeCursorCanvasProps> = ({ intensity 
       let colorPhase = Math.random() * RAINBOW_PALETTE.length;
       let lastX: number | null = null;
       let lastY: number | null = null;
+      let lastFrameTime = performance.now();
       let rafId = 0;
       let isRunning = false;
 
@@ -953,6 +1001,7 @@ export const SmokeCursorCanvas: React.FC<SmokeCursorCanvasProps> = ({ intensity 
       resize();
 
       const spawnPuffs = (x: number, y: number) => {
+        const now = performance.now();
         const dx = lastX !== null ? x - lastX : 0;
         const dy = lastY !== null ? y - lastY : 0;
         lastX = x;
@@ -963,15 +1012,14 @@ export const SmokeCursorCanvas: React.FC<SmokeCursorCanvasProps> = ({ intensity 
         const count = speed > 6 ? 2 : 1;
 
         for (let i = 0; i < count; i++) {
-          if (puffs.length >= 90) puffs.shift();
+          if (puffs.length >= MAX_PUFFS) puffs.shift();
           puffs.push({
             x: x + (Math.random() - 0.5) * 10,
             y: y + (Math.random() - 0.5) * 10,
-            vx: dx * 0.14 + (Math.random() - 0.5) * 0.9,
-            vy: dy * 0.14 - 0.35 + (Math.random() - 0.5) * 0.9,
-            radius: 26 + Math.min(24, speed * 1.1) + Math.random() * 14,
-            maxLife: 1.0,
-            life: 1.0,
+            vx: dx * 8 + (Math.random() - 0.5) * 45,
+            vy: dy * 8 - 18 + (Math.random() - 0.5) * 45,
+            radius: 24 + Math.min(22, speed * 1.1) + Math.random() * 12,
+            createdAt: now,
             color,
             wobble: Math.random() * Math.PI * 2
           });
@@ -979,29 +1027,35 @@ export const SmokeCursorCanvas: React.FC<SmokeCursorCanvasProps> = ({ intensity 
 
         if (!isRunning && document.visibilityState !== 'hidden') {
           isRunning = true;
+          lastFrameTime = now;
           rafId = window.requestAnimationFrame(draw);
         }
       };
 
-      const draw = () => {
+      const draw = (now: number) => {
         if (!isRunning) return;
+        const dt = Math.min((now - lastFrameTime) / 1000, 0.033);
+        lastFrameTime = now;
         ctx.clearRect(0, 0, window.innerWidth, window.innerHeight);
 
         for (let i = puffs.length - 1; i >= 0; i--) {
           const p = puffs[i];
-          p.life -= 0.018;
-          if (p.life <= 0) {
+          const age = now - p.createdAt;
+          if (age >= MAX_LIFETIME_MS) {
             puffs.splice(i, 1);
             continue;
           }
-          p.wobble += 0.08;
-          p.x += p.vx + Math.cos(p.wobble) * 0.45;
-          p.y += p.vy + Math.sin(p.wobble) * 0.45;
-          p.vx *= 0.96;
-          p.vy *= 0.96;
-          p.radius += 0.55;
+          const progress = age / MAX_LIFETIME_MS;
+          const lifeRemaining = 1 - progress;
+          p.wobble += 4.5 * dt;
+          p.x += (p.vx + Math.cos(p.wobble) * 24) * dt;
+          p.y += (p.vy + Math.sin(p.wobble) * 24) * dt;
+          const damping = Math.pow(0.08, dt);
+          p.vx *= damping;
+          p.vy *= damping;
+          p.radius += 26 * dt;
 
-          const alpha = Math.pow(p.life, 1.4) * 0.24 * intensity;
+          const alpha = Math.pow(lifeRemaining, 1.75) * 0.28 * intensity;
           const r = Math.round(p.color[0] * 255);
           const g = Math.round(p.color[1] * 255);
           const b = Math.round(p.color[2] * 255);
@@ -1017,6 +1071,8 @@ export const SmokeCursorCanvas: React.FC<SmokeCursorCanvasProps> = ({ intensity 
 
         if (puffs.length === 0) {
           isRunning = false;
+          lastX = null;
+          lastY = null;
           ctx.clearRect(0, 0, window.innerWidth, window.innerHeight);
           return;
         }
@@ -1027,17 +1083,28 @@ export const SmokeCursorCanvas: React.FC<SmokeCursorCanvasProps> = ({ intensity 
       const onTouchMove = (e: TouchEvent) => {
         if (e.touches[0]) spawnPuffs(e.touches[0].clientX, e.touches[0].clientY);
       };
+      const onVisibilityChange = () => {
+        if (document.visibilityState === 'hidden') {
+          isRunning = false;
+          puffs.length = 0;
+          window.cancelAnimationFrame(rafId);
+          ctx.clearRect(0, 0, window.innerWidth, window.innerHeight);
+        }
+      };
 
       window.addEventListener('mousemove', onMouseMove, { passive: true });
       window.addEventListener('touchmove', onTouchMove, { passive: true });
       window.addEventListener('resize', resize, { passive: true });
+      document.addEventListener('visibilitychange', onVisibilityChange);
 
       return () => {
         isRunning = false;
+        puffs.length = 0;
         window.cancelAnimationFrame(rafId);
         window.removeEventListener('mousemove', onMouseMove);
         window.removeEventListener('touchmove', onTouchMove);
         window.removeEventListener('resize', resize);
+        document.removeEventListener('visibilitychange', onVisibilityChange);
       };
     };
 
