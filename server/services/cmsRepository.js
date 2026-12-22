@@ -216,6 +216,25 @@ export function createCmsRepository({ filePath, mediaFilePath, uploadDir, fallba
         const pub = await readStageFromMongo('published');
         if (pub) await writeStageToMongo('draft', pub.data, { publishedAt: pub.publishedAt });
       }
+      // Heal missing skills or services in previously seeded MongoDB databases
+      const [skillCount, serviceCount] = await Promise.all([
+        Skill.countDocuments(),
+        Service.countDocuments(),
+      ]);
+      if (skillCount === 0 && Array.isArray(fallbackDefaults.cmsSkills) && fallbackDefaults.cmsSkills.length > 0) {
+        for (const st of ['published', 'draft']) {
+          await Skill.insertMany(
+            fallbackDefaults.cmsSkills.map((item, idx) => ({ ...stripMongoFields(item), stage: st, order: idx }))
+          );
+        }
+      }
+      if (serviceCount === 0 && Array.isArray(fallbackDefaults.services) && fallbackDefaults.services.length > 0) {
+        for (const st of ['published', 'draft']) {
+          await Service.insertMany(
+            fallbackDefaults.services.map((item, idx) => ({ ...stripMongoFields(item), stage: st, order: idx }))
+          );
+        }
+      }
     }
 
     // Seed Media collection from media.json if empty

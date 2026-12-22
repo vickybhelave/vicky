@@ -227,11 +227,11 @@ export function applyPortfolioSnapshot(snapshot: Record<string, any>) {
     Object.assign(ABOUT_DATA, snapshot.about);
   }
 
-  if (Array.isArray(snapshot.cmsSkills)) {
+  if (Array.isArray(snapshot.cmsSkills) && snapshot.cmsSkills.length > 0) {
     CMS_SKILLS.splice(0, CMS_SKILLS.length, ...snapshot.cmsSkills);
   }
 
-  if (Array.isArray(snapshot.services)) {
+  if (Array.isArray(snapshot.services) && snapshot.services.length > 0) {
     SERVICES_DATA.splice(0, SERVICES_DATA.length, ...snapshot.services);
   }
 
