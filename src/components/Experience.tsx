@@ -145,17 +145,30 @@ export const Experience: React.FC = () => {
               </div>
 
               <div className="space-y-2">
-                {(isExpanded ? exp.responsibilities : exp.responsibilities.slice(0, 3)).map((resp, idx) => (
-                  <ScrollReveal
-                    key={idx}
-                    direction={idx % 2 === 0 ? 'left' : 'right'}
-                    delay={Math.min(idx * 0.08, 0.36)}
-                    className="px-3.5 py-2.5 bg-zinc-50 border border-zinc-200/90 rounded-xl hover:border-[#FF6A00]/50 transition-colors flex items-start gap-2.5 text-xs sm:text-sm font-sans-modern text-zinc-700 leading-snug"
-                  >
-                    <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0 mt-0.5" />
-                    <span>{formatBullet(resp)}</span>
-                  </ScrollReveal>
-                ))}
+                {(isExpanded ? exp.responsibilities : exp.responsibilities.slice(0, 3)).map((resp, idx) =>
+                  idx < 3 ? (
+                    <ScrollReveal
+                      key={idx}
+                      direction={idx % 2 === 0 ? 'left' : 'right'}
+                      delay={idx * 0.08}
+                      className="px-3.5 py-2.5 bg-zinc-50 border border-zinc-200/90 rounded-xl hover:border-[#FF6A00]/50 transition-colors flex items-start gap-2.5 text-xs sm:text-sm font-sans-modern text-zinc-700 leading-snug"
+                    >
+                      <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0 mt-0.5" />
+                      <span>{formatBullet(resp)}</span>
+                    </ScrollReveal>
+                  ) : (
+                    <motion.div
+                      key={idx}
+                      initial={{ opacity: 0, x: idx % 2 === 0 ? -48 : 48 }}
+                      animate={{ opacity: 1, x: 0 }}
+                      transition={{ duration: 0.48, ease: EASE_SMOOTH, delay: (idx - 3) * 0.06 }}
+                      className="px-3.5 py-2.5 bg-zinc-50 border border-zinc-200/90 rounded-xl hover:border-[#FF6A00]/50 transition-colors flex items-start gap-2.5 text-xs sm:text-sm font-sans-modern text-zinc-700 leading-snug"
+                    >
+                      <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0 mt-0.5" />
+                      <span>{formatBullet(resp)}</span>
+                    </motion.div>
+                  )
+                )}
               </div>
             </div>
 
