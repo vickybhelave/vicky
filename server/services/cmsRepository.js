@@ -9,8 +9,9 @@ import { Experience } from '../models/Experience.js';
 import { Education } from '../models/Education.js';
 import { Service } from '../models/Service.js';
 import { Navigation } from '../models/Navigation.js';
-import { WebsiteSettings } from '../models/WebsiteSettings.js';
-import { MediaAssetModel } from '../models/MediaAsset.js';
+import { ContactSettings } from '../models/ContactSettings.js';
+import { SiteSettings } from '../models/SiteSettings.js';
+import { Media } from '../models/Media.js';
 
 export const COLLECTION_MODELS = {
   projects: { model: Project, defaultPrefix: 'proj', sortField: 'order' },
@@ -81,25 +82,35 @@ export function createCmsRepository({ filePath, mediaFilePath, uploadDir, fallba
         personalInfo: clean.personalInfo,
         heroMetrics: clean.heroMetrics,
         about: clean.about,
-        contact: clean.contact,
-        footer: clean.footer,
         brand: clean.brand,
       },
       { upsert: true, returnDocument: 'after' }
     );
 
-    const existingSettings = await WebsiteSettings.findOne({ key }).lean();
+    await ContactSettings.findOneAndUpdate(
+      { key },
+      {
+        key,
+        stage,
+        ...(clean.contact || {}),
+        footer: clean.footer || {},
+      },
+      { upsert: true, returnDocument: 'after' }
+    );
+
+    const existingSettings = await SiteSettings.findOne({ key }).lean();
     const nextVersion =
       stage === 'published'
         ? (meta.incrementVersion ? Number(existingSettings?.publishedVersion || 0) + 1 : Number(existingSettings?.publishedVersion || 1))
         : Number(existingSettings?.publishedVersion || 1);
 
-    await WebsiteSettings.findOneAndUpdate(
+    await SiteSettings.findOneAndUpdate(
       { key },
       {
         key,
         stage,
         uiSettings: clean.uiSettings,
+        brand: clean.brand,
         publishedVersion: nextVersion,
         publishedAt: meta.publishedAt ? new Date(meta.publishedAt) : existingSettings?.publishedAt || new Date(),
       },
@@ -135,6 +146,7 @@ export function createCmsRepository({ filePath, mediaFilePath, uploadDir, fallba
     const key = stage === 'draft' ? 'draft' : 'primary';
     const [
       profileDoc,
+      contactDoc,
       settingsDoc,
       projects,
       certificates,
@@ -145,7 +157,8 @@ export function createCmsRepository({ filePath, mediaFilePath, uploadDir, fallba
       navigation,
     ] = await Promise.all([
       Profile.findOne({ key }).lean(),
-      WebsiteSettings.findOne({ key }).lean(),
+      ContactSettings.findOne({ key }).lean(),
+      SiteSettings.findOne({ key }).lean(),
       Project.find({ stage }).sort({ order: 1, createdAt: 1 }).lean(),
       Certificate.find({ stage }).sort({ order: 1, createdAt: 1 }).lean(),
       Skill.find({ stage }).sort({ order: 1, createdAt: 1 }).lean(),
@@ -157,13 +170,17 @@ export function createCmsRepository({ filePath, mediaFilePath, uploadDir, fallba
 
     if (!profileDoc) return null;
 
+    const cleanContact = contactDoc ? stripMongoFields(contactDoc) : null;
+    const footerFromContact = cleanContact?.footer;
+    if (cleanContact) delete cleanContact.footer;
+
     const assembled = normalizePortfolio({
       personalInfo: profileDoc.personalInfo,
       heroMetrics: profileDoc.heroMetrics,
       about: profileDoc.about,
-      contact: profileDoc.contact,
-      footer: profileDoc.footer,
-      brand: profileDoc.brand,
+      contact: cleanContact || profileDoc.contact,
+      footer: footerFromContact || profileDoc.footer,
+      brand: settingsDoc?.brand || profileDoc.brand,
       uiSettings: settingsDoc?.uiSettings,
       projects: projects.map(stripMongoFields),
       certificates: certificates.map(stripMongoFields),
@@ -201,13 +218,13 @@ export function createCmsRepository({ filePath, mediaFilePath, uploadDir, fallba
       }
     }
 
-    // Seed MediaAsset collection from media.json if empty
-    const mediaCount = await MediaAssetModel.countDocuments();
+    // Seed Media collection from media.json if empty
+    const mediaCount = await Media.countDocuments();
     if (mediaCount === 0 && existsSync(mediaFilePath)) {
       try {
         const legacyMedia = JSON.parse(readFileSync(mediaFilePath, 'utf8'));
         if (Array.isArray(legacyMedia) && legacyMedia.length > 0) {
-          await MediaAssetModel.insertMany(
+          await Media.insertMany(
             legacyMedia.map((m) => ({
               ...m,
               storageProvider: m.storageProvider || 'local',
@@ -348,7 +365,7 @@ export function createCmsRepository({ filePath, mediaFilePath, uploadDir, fallba
 
   async function listMedia() {
     if (isMongoConnected()) {
-      const items = await MediaAssetModel.find({}).sort({ createdAt: -1 }).lean();
+      const items = await Media.find({}).sort({ createdAt: -1 }).lean();
       return items.map(stripMongoFields);
     }
 
@@ -392,7 +409,7 @@ export function createCmsRepository({ filePath, mediaFilePath, uploadDir, fallba
 
   async function createMediaRecord(asset) {
     if (isMongoConnected()) {
-      const created = await MediaAssetModel.create(asset);
+      const created = await Media.create(asset);
       return stripMongoFields(created.toObject());
     }
     const list = await listMedia();
@@ -403,7 +420,7 @@ export function createCmsRepository({ filePath, mediaFilePath, uploadDir, fallba
 
   async function findAndDeleteMediaRecord(id) {
     if (isMongoConnected()) {
-      const deleted = await MediaAssetModel.findOneAndDelete({ id }).lean();
+      const deleted = await Media.findOneAndDelete({ id }).lean();
       return deleted ? stripMongoFields(deleted) : null;
     }
     const list = await listMedia();

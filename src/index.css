@@ -328,6 +328,26 @@ html[data-cms-custom="true"] .cms-portfolio-shell {
   font-size: calc(1rem * var(--cms-font-scale));
 }
 
+html[data-cms-custom="true"] .cms-portfolio-shell .bg-\[\#FF6A00\],
+html[data-cms-custom="true"] .cms-portfolio-shell .hover\:bg-\[\#FF6A00\]:hover {
+  background-color: var(--cms-primary) !important;
+}
+
+html[data-cms-custom="true"] .cms-portfolio-shell .text-\[\#FF6A00\],
+html[data-cms-custom="true"] .cms-portfolio-shell .hover\:text-\[\#FF6A00\]:hover,
+html[data-cms-custom="true"] .cms-portfolio-shell .group:hover .group-hover\:text-\[\#FF6A00\] {
+  color: var(--cms-primary) !important;
+}
+
+html[data-cms-custom="true"] .cms-portfolio-shell .border-\[\#FF6A00\],
+html[data-cms-custom="true"] .cms-portfolio-shell .hover\:border-\[\#FF6A00\]:hover {
+  border-color: var(--cms-primary) !important;
+}
+
+html[data-cms-custom="true"] .cms-portfolio-shell .text-\[\#4f46e5\] {
+  color: var(--cms-secondary) !important;
+}
+
 html[data-cms-custom="true"] .cms-portfolio-shell .max-w-\[1600px\] {
   max-width: var(--cms-container-max) !important;
 }

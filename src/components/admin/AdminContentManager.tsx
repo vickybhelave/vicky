@@ -289,6 +289,13 @@ export const AdminContentManager: React.FC<AdminContentManagerProps> = ({
                   onChange={(e) => updateInfo({ heroCtaPrimaryText: e.target.value })}
                   className={inputCls}
                 />
+                <label className={`${labelCls} mt-2`}>Primary CTA Link</label>
+                <input
+                  value={info.heroCtaPrimaryLink || '#projects'}
+                  onChange={(e) => updateInfo({ heroCtaPrimaryLink: e.target.value })}
+                  placeholder="#projects or https://..."
+                  className={inputCls}
+                />
               </div>
               <div>
                 <label className={labelCls}>Secondary CTA Text</label>
@@ -297,12 +304,26 @@ export const AdminContentManager: React.FC<AdminContentManagerProps> = ({
                   onChange={(e) => updateInfo({ heroCtaSecondaryText: e.target.value })}
                   className={inputCls}
                 />
+                <label className={`${labelCls} mt-2`}>Secondary CTA Link</label>
+                <input
+                  value={info.heroCtaSecondaryLink || info.resumeUrl || '/resume.pdf'}
+                  onChange={(e) => updateInfo({ heroCtaSecondaryLink: e.target.value })}
+                  placeholder="/resume.pdf or https://..."
+                  className={inputCls}
+                />
               </div>
               <div>
                 <label className={labelCls}>Tertiary Button Text</label>
                 <input
                   value={info.heroCtaTertiaryText || 'CONTACT ME'}
                   onChange={(e) => updateInfo({ heroCtaTertiaryText: e.target.value })}
+                  className={inputCls}
+                />
+                <label className={`${labelCls} mt-2`}>Tertiary Button Link</label>
+                <input
+                  value={info.heroCtaTertiaryLink || '#contact'}
+                  onChange={(e) => updateInfo({ heroCtaTertiaryLink: e.target.value })}
+                  placeholder="#contact or https://..."
                   className={inputCls}
                 />
               </div>
@@ -723,6 +744,29 @@ export const AdminContentManager: React.FC<AdminContentManagerProps> = ({
                   className={inputCls}
                 />
               </div>
+            </div>
+            <div>
+              <label className={labelCls}>Brand Logo Image URL</label>
+              <input
+                value={brand.logoUrl || ''}
+                onChange={(e) =>
+                  onChange((prev) => ({ ...prev, brand: { ...prev.brand, logoUrl: e.target.value } }))
+                }
+                placeholder="/favicon.png?v=2 or Cloudinary URL"
+                className={`${inputCls} mb-2`}
+              />
+              <InlineMediaPicker
+                mediaLibrary={snapshot.mediaLibrary || []}
+                accept="image"
+                currentUrl={brand.logoUrl}
+                onSelect={(url) =>
+                  onChange((prev) => ({ ...prev, brand: { ...prev.brand, logoUrl: url } }))
+                }
+                onUpload={async (file) => {
+                  const asset = await onUploadFile(file, 'profile');
+                  onChange((prev) => ({ ...prev, brand: { ...prev.brand, logoUrl: asset.url } }));
+                }}
+              />
             </div>
             <div className="space-y-2 pt-1">
               {snapshot.navigation.map((nav, idx) => (

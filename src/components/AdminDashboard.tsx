@@ -169,6 +169,12 @@ export function AdminDashboard({ onExitAdmin, onPortfolioUpdated }: AdminDashboa
   const [previewMode, setPreviewMode] = useState<'home' | 'services'>('home');
   const [device, setDevice] = useState<PreviewDevice>('desktop');
   const [dirty, setDirty] = useState(false);
+  const [confirmDialog, setConfirmDialog] = useState<{
+    title: string;
+    message: string;
+    confirmLabel: string;
+    onConfirm: () => void;
+  } | null>(null);
   const importInputRef = useRef<HTMLInputElement | null>(null);
 
   const previewWidthClass = useMemo(() => {
@@ -429,16 +435,17 @@ export function AdminDashboard({ onExitAdmin, onPortfolioUpdated }: AdminDashboa
         throw new Error(errData?.error || 'Upload rejected');
       }
 
-      const data = await parseJsonResponse<{ asset?: MediaAsset; url?: string }>(response);
-      if (data?.asset) {
-        const nextMedia = [data.asset, ...(snapshot.mediaLibrary || [])];
+      const data = await parseJsonResponse<{ asset?: MediaAsset; media?: MediaAsset; url?: string }>(response);
+      const uploadedAsset = data?.asset ?? data?.media;
+      if (uploadedAsset) {
+        const nextMedia = [uploadedAsset, ...(snapshot.mediaLibrary || [])];
         saveLocalMediaLibrary(nextMedia);
         updateSnapshot((prev) => ({
           ...prev,
-          mediaLibrary: [data.asset!, ...(prev.mediaLibrary || [])],
+          mediaLibrary: [uploadedAsset, ...(prev.mediaLibrary || [])],
         }));
-        setStatus(`Uploaded ${data.asset.name}`);
-        return data.asset;
+        setNotice(`Uploaded ${uploadedAsset.name}`, 'success');
+        return uploadedAsset;
       }
       throw new Error('Malformed upload response');
     } catch {
@@ -455,69 +462,93 @@ export function AdminDashboard({ onExitAdmin, onPortfolioUpdated }: AdminDashboa
   };
 
   const handleDeleteAsset = async (assetId: string) => {
-    try {
-      await fetch(`/api/admin/media/${encodeURIComponent(assetId)}`, {
-        method: 'DELETE',
-        credentials: 'include',
-      });
-    } catch {
-      // Ignore offline error; proceed with state removal.
-    }
-    const nextMedia = (snapshot.mediaLibrary || []).filter((a) => a.id !== assetId);
-    saveLocalMediaLibrary(nextMedia);
-    updateSnapshot((prev) => ({
-      ...prev,
-      mediaLibrary: (prev.mediaLibrary || []).filter((a) => a.id !== assetId),
-    }));
-    setStatus('Media asset removed.');
+    setConfirmDialog({
+      title: 'Delete Media Asset?',
+      message: 'This will remove the file from your Media Library and Cloudinary/disk storage.',
+      confirmLabel: 'Delete Asset',
+      onConfirm: async () => {
+        setConfirmDialog(null);
+        try {
+          await fetch(`/api/admin/media/${encodeURIComponent(assetId)}`, {
+            method: 'DELETE',
+            credentials: 'include',
+          });
+        } catch {
+          // Ignore offline error; proceed with state removal.
+        }
+        const nextMedia = (snapshot.mediaLibrary || []).filter((a) => a.id !== assetId);
+        saveLocalMediaLibrary(nextMedia);
+        updateSnapshot((prev) => ({
+          ...prev,
+          mediaLibrary: (prev.mediaLibrary || []).filter((a) => a.id !== assetId),
+        }));
+        setNotice('Media asset removed.', 'info');
+      },
+    });
   };
 
   const handleResetSection = (section: 'hero' | 'about' | 'contact-nav') => {
-    const seed = cloneSeed();
-    updateSnapshot((prev) => {
-      if (section === 'hero') {
-        return {
-          ...prev,
-          personalInfo: seed.personalInfo,
-          heroMetrics: seed.heroMetrics,
-        };
-      }
-      if (section === 'about') {
-        return { ...prev, about: seed.about };
-      }
-      return {
-        ...prev,
-        contact: seed.contact,
-        navigation: seed.navigation,
-        footer: seed.footer,
-        brand: seed.brand,
-      };
+    setConfirmDialog({
+      title: `Reset ${section} defaults?`,
+      message: 'Unsaved changes in this section will be reverted to factory defaults in your draft.',
+      confirmLabel: 'Reset Section',
+      onConfirm: () => {
+        setConfirmDialog(null);
+        const seed = cloneSeed();
+        updateSnapshot((prev) => {
+          if (section === 'hero') {
+            return {
+              ...prev,
+              personalInfo: seed.personalInfo,
+              heroMetrics: seed.heroMetrics,
+            };
+          }
+          if (section === 'about') {
+            return { ...prev, about: seed.about };
+          }
+          return {
+            ...prev,
+            contact: seed.contact,
+            navigation: seed.navigation,
+            footer: seed.footer,
+            brand: seed.brand,
+          };
+        });
+        setNotice(`Reset ${section} defaults. Click Publish Live to apply publicly.`, 'info');
+      },
     });
-    setStatus(`Reset ${section} defaults. Click Publish Live to apply publicly.`);
   };
 
-  const handleResetAll = async () => {
-    if (typeof window !== 'undefined' && !window.confirm('Reset ALL portfolio content and UI settings to defaults?')) {
-      return;
-    }
-    const seed = cloneSeed();
-    setSnapshot(seed);
-    saveLocalDraftPortfolio(seed as Record<string, any>);
-    saveLocalPublishedPortfolio(seed as Record<string, any>);
-    applyPortfolioSnapshot(seed as Record<string, any>);
-    onPortfolioUpdated?.();
-    try {
-      await fetch('/api/admin/reset', {
-        method: 'POST',
-        credentials: 'include',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(seed),
-      });
-    } catch {
-      // Keep local reset.
-    }
-    setDirty(false);
-    setStatus('Entire CMS reset to default seed.');
+  const handleResetAll = () => {
+    setConfirmDialog({
+      title: 'Reset ALL CMS Content & Theme?',
+      message: 'This reverts all sections, styling, and layout back to defaults in your database draft.',
+      confirmLabel: 'Reset Everything',
+      onConfirm: async () => {
+        setConfirmDialog(null);
+        setIsBusy(true);
+        const seed = cloneSeed();
+        setSnapshot(seed);
+        saveLocalDraftPortfolio(seed as Record<string, any>);
+        saveLocalPublishedPortfolio(seed as Record<string, any>);
+        applyPortfolioSnapshot(seed as Record<string, any>);
+        onPortfolioUpdated?.();
+        try {
+          await fetch('/api/admin/reset', {
+            method: 'POST',
+            credentials: 'include',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(seed),
+          });
+        } catch {
+          // Keep local reset.
+        } finally {
+          setIsBusy(false);
+        }
+        setDirty(false);
+        setNotice('Entire CMS reset to default seed.', 'info');
+      },
+    });
   };
 
   const handleExportJson = () => {
@@ -1020,12 +1051,13 @@ export function AdminDashboard({ onExitAdmin, onPortfolioUpdated }: AdminDashboa
                   className={`mx-auto transition-all duration-300 rounded-2xl overflow-hidden shadow-lg border border-zinc-300 bg-[#ebedf2] cms-portfolio-shell ${previewWidthClass}`}
                 >
                   <Navbar
+                    embedded
                     activeSection={previewMode === 'services' ? 'services' : 'hero'}
                     onNavigate={(target) => {
                       setPreviewMode(target === 'services' ? 'services' : 'home');
                     }}
                   />
-                  <div className="pt-16">
+                  <div>
                     {previewMode === 'services' ? (
                       <ServicesPage
                         onNavigateToContact={() => setPreviewMode('home')}
@@ -1043,6 +1075,33 @@ export function AdminDashboard({ onExitAdmin, onPortfolioUpdated }: AdminDashboa
           )}
         </main>
       </div>
+
+      {confirmDialog && (
+        <div className="fixed inset-0 z-50 bg-black/50 backdrop-blur-xs flex items-center justify-center p-4" role="dialog" aria-modal="true">
+          <div className="w-full max-w-sm bg-white rounded-2xl border border-zinc-200 shadow-xl p-5 space-y-4">
+            <div>
+              <h3 className="text-base font-black text-zinc-900 font-sans-modern">{confirmDialog.title}</h3>
+              <p className="text-xs text-zinc-600 mt-1">{confirmDialog.message}</p>
+            </div>
+            <div className="flex items-center justify-end gap-2">
+              <button
+                type="button"
+                onClick={() => setConfirmDialog(null)}
+                className="px-3.5 py-2 rounded-xl border border-zinc-200 text-xs font-mono font-bold text-zinc-700 hover:bg-zinc-100 cursor-pointer"
+              >
+                Cancel
+              </button>
+              <button
+                type="button"
+                onClick={confirmDialog.onConfirm}
+                className="px-3.5 py-2 rounded-xl bg-red-600 hover:bg-red-700 text-white text-xs font-mono font-bold cursor-pointer"
+              >
+                {confirmDialog.confirmLabel}
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
     </div>
   );
 }

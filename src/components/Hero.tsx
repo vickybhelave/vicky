@@ -93,8 +93,39 @@ export const Hero: React.FC<HeroProps> = ({
     "I’m Vicky Ashok Bhelave, a passionate Full-Stack Developer with hands-on experience working on 3 live web projects. I build responsive, user-friendly applications using React.js, JavaScript, Node.js, Express.js, MongoDB, and Firebase. I enjoy solving problems, integrating APIs, and using AI tools to build efficient digital solutions";
   const resumeUrl = portraitOverride?.resumeUrl ?? PERSONAL_INFO.resumeUrl ?? '/resume.pdf';
   const primaryCtaText = PERSONAL_INFO.heroCtaPrimaryText || 'EXPLORE MY WORK';
+  const primaryCtaLink = (PERSONAL_INFO as Record<string, any>).heroCtaPrimaryLink || '#projects';
   const secondaryCtaText = PERSONAL_INFO.heroCtaSecondaryText || 'VIEW RESUME';
+  const secondaryCtaLink = (PERSONAL_INFO as Record<string, any>).heroCtaSecondaryLink || resumeUrl;
   const tertiaryCtaText = PERSONAL_INFO.heroCtaTertiaryText || 'CONTACT ME';
+  const tertiaryCtaLink = (PERSONAL_INFO as Record<string, any>).heroCtaTertiaryLink || '#contact';
+
+  const handleCtaNavigation = (link: string, fallbackHandler: () => void) => {
+    if (!link || link.startsWith('#')) {
+      const targetId = link.replace(/^#/, '');
+      if (!targetId || targetId === 'projects') {
+        if (link === '#projects') {
+          onExploreWork();
+          return;
+        }
+        if (link === '#contact') {
+          onContactMe();
+          return;
+        }
+      }
+      const el = targetId ? document.getElementById(targetId) : null;
+      if (el) {
+        el.scrollIntoView({ behavior: 'smooth' });
+        return;
+      }
+      fallbackHandler();
+      return;
+    }
+    if (link.startsWith('http://') || link.startsWith('https://')) {
+      window.open(link, '_blank', 'noopener,noreferrer');
+      return;
+    }
+    window.location.href = link;
+  };
   const heroBgImage = PERSONAL_INFO.heroBackgroundImage || '';
   const heroLayout = PERSONAL_INFO.heroLayout === 'centered' ? 'centered' : 'split';
   const metrics = HERO_METRICS.length > 0 ? HERO_METRICS : [];
@@ -153,7 +184,7 @@ export const Hero: React.FC<HeroProps> = ({
           {/* Modern Technical CTA Buttons */}
           <ScrollReveal direction="up" delay={0.16} className="flex flex-wrap items-stretch sm:items-center gap-3 pt-2 sm:pt-3">
             <button
-              onClick={() => onExploreWork()}
+              onClick={() => handleCtaNavigation(primaryCtaLink, onExploreWork)}
               className="group relative px-6 py-3.5 rounded-xl bg-[#FF6A00] hover:bg-[#FFA726] text-black font-sans-modern font-bold text-xs tracking-wider uppercase transition-all shadow-[0_4px_16px_rgba(255,106,0,0.3)] hover:shadow-[0_6px_20px_rgba(255,106,0,0.45)] cursor-pointer flex items-center justify-center gap-2 hover:-translate-y-0.5"
             >
               <span>{primaryCtaText}</span>
@@ -161,9 +192,9 @@ export const Hero: React.FC<HeroProps> = ({
             </button>
 
             <a
-              href={resumeUrl}
-              target="_blank"
-              rel="noopener noreferrer"
+              href={secondaryCtaLink || resumeUrl}
+              target={secondaryCtaLink?.startsWith('#') ? undefined : '_blank'}
+              rel={secondaryCtaLink?.startsWith('#') ? undefined : 'noopener noreferrer'}
               className="group relative px-5 py-3.5 rounded-xl bg-white border border-zinc-300 hover:border-[#FF6A00] text-zinc-900 hover:text-[#FF6A00] font-sans-modern font-semibold text-xs tracking-wider uppercase transition-all hover:bg-orange-50/20 cursor-pointer flex items-center justify-center gap-2 shadow-2xs hover:-translate-y-0.5"
             >
               <FileText className="w-3.5 h-3.5 text-[#FF6A00]" />
@@ -171,7 +202,7 @@ export const Hero: React.FC<HeroProps> = ({
             </a>
 
             <button
-              onClick={() => onContactMe()}
+              onClick={() => handleCtaNavigation(tertiaryCtaLink, onContactMe)}
               className="group relative px-5 py-3.5 rounded-xl bg-zinc-100 border border-zinc-200 hover:border-[#FF6A00] text-zinc-800 hover:text-[#FF6A00] font-sans-modern font-semibold text-xs tracking-wider uppercase transition-all hover:bg-zinc-200 cursor-pointer flex items-center justify-center gap-2"
             >
               <span className="text-[#FF6A00] font-bold">//</span>

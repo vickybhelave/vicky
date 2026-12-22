@@ -1,8 +1,9 @@
 import express from 'express';
 import { randomUUID } from 'node:crypto';
 import { isMongoConnected } from '../config/db.js';
+import { ContactSettings } from '../models/ContactSettings.js';
 import { Profile } from '../models/Profile.js';
-import { WebsiteSettings } from '../models/WebsiteSettings.js';
+import { SiteSettings } from '../models/SiteSettings.js';
 import { COLLECTION_MODELS } from '../services/cmsRepository.js';
 
 const COLLECTION_TO_SNAPSHOT_KEY = {
@@ -262,12 +263,23 @@ export function createCmsCrudRouter({ repo, protectAdmin }) {
             personalInfo: body.personalInfo ?? current?.personalInfo ?? {},
             heroMetrics: body.heroMetrics ?? current?.heroMetrics ?? [],
             about: body.about ?? current?.about ?? {},
-            contact: body.contact ?? current?.contact ?? {},
-            footer: body.footer ?? current?.footer ?? {},
             brand: body.brand ?? current?.brand ?? {},
           },
           { upsert: true, returnDocument: 'after' }
         ).lean();
+        if (body.contact || body.footer) {
+          const currentContact = await ContactSettings.findOne({ key: 'draft' }).lean();
+          await ContactSettings.findOneAndUpdate(
+            { key: 'draft' },
+            {
+              key: 'draft',
+              stage: 'draft',
+              ...(body.contact ?? {}),
+              footer: body.footer ?? currentContact?.footer ?? {},
+            },
+            { upsert: true, returnDocument: 'after' }
+          );
+        }
         return res.json({ ok: true, profile: stripInternal(updated) });
       }
 
@@ -279,13 +291,79 @@ export function createCmsCrudRouter({ repo, protectAdmin }) {
     }
   });
 
-  // Protected Admin WebsiteSettings endpoint
+  // Public & Protected Admin ContactSettings endpoints
+  router.get('/contact', async (req, res, next) => {
+    try {
+      setNoCacheHeaders(res);
+      const data = await repo.getPublicPortfolio();
+      res.setHeader('X-CMS-Version', String(data.publishedVersion || 1));
+      res.json({
+        ok: true,
+        contact: data.contact,
+        footer: data.footer,
+        publishedVersion: data.publishedVersion || 1,
+      });
+    } catch (err) {
+      next(err);
+    }
+  });
+
+  router.get('/admin/contact', protectAdmin, async (req, res, next) => {
+    try {
+      const state = await repo.getAdminState();
+      res.json({
+        ok: true,
+        contact: state.draft.contact,
+        footer: state.draft.footer,
+      });
+    } catch (err) {
+      next(err);
+    }
+  });
+
+  router.put('/admin/contact', protectAdmin, async (req, res, next) => {
+    try {
+      const body = req.body;
+      if (!body || typeof body !== 'object' || Array.isArray(body)) {
+        return res.status(400).json({ error: 'Invalid contact settings payload.' });
+      }
+      if (isMongoConnected()) {
+        await repo.ensureSeeded();
+        const current = await ContactSettings.findOne({ key: 'draft' }).lean();
+        const contactPayload = body.contact || body;
+        const updated = await ContactSettings.findOneAndUpdate(
+          { key: 'draft' },
+          {
+            key: 'draft',
+            stage: 'draft',
+            ...stripInternal(contactPayload),
+            footer: body.footer ?? current?.footer ?? {},
+          },
+          { upsert: true, returnDocument: 'after' }
+        ).lean();
+        return res.json({ ok: true, contact: stripInternal(updated) });
+      }
+
+      const state = await repo.getAdminState();
+      const saved = await repo.saveDraft({
+        ...state.draft,
+        contact: { ...state.draft.contact, ...(body.contact || body) },
+        footer: body.footer ? { ...state.draft.footer, ...body.footer } : state.draft.footer,
+      });
+      return res.json({ ok: true, contact: saved.data.contact, footer: saved.data.footer });
+    } catch (err) {
+      next(err);
+    }
+  });
+
+  // Protected Admin SiteSettings endpoint
   router.get('/admin/settings', protectAdmin, async (req, res, next) => {
     try {
       const state = await repo.getAdminState();
       res.json({
         ok: true,
         uiSettings: state.draft.uiSettings,
+        brand: state.draft.brand,
         publishedVersion: state.publishedVersion,
         publishedAt: state.publishedAt,
       });
@@ -302,16 +380,26 @@ export function createCmsCrudRouter({ repo, protectAdmin }) {
       }
       if (isMongoConnected()) {
         await repo.ensureSeeded();
-        const updated = await WebsiteSettings.findOneAndUpdate(
+        const current = await SiteSettings.findOne({ key: 'draft' }).lean();
+        const mergedUi = { ...(current?.uiSettings || {}), ...body };
+        const updated = await SiteSettings.findOneAndUpdate(
           { key: 'draft' },
-          { key: 'draft', stage: 'draft', uiSettings: body },
+          {
+            key: 'draft',
+            stage: 'draft',
+            uiSettings: mergedUi,
+            brand: req.body?.brand ?? current?.brand ?? {},
+          },
           { upsert: true, returnDocument: 'after' }
         ).lean();
-        return res.json({ ok: true, uiSettings: updated.uiSettings });
+        return res.json({ ok: true, uiSettings: updated.uiSettings, brand: updated.brand });
       }
 
       const state = await repo.getAdminState();
-      const saved = await repo.saveDraft({ ...state.draft, uiSettings: body });
+      const saved = await repo.saveDraft({
+        ...state.draft,
+        uiSettings: { ...state.draft.uiSettings, ...body },
+      });
       return res.json({ ok: true, uiSettings: saved.data.uiSettings });
     } catch (err) {
       next(err);

@@ -55,7 +55,7 @@ function listenApp(app: express.Application): Promise<{ server: http.Server; bas
   });
 }
 
-test('Portfolio CMS MongoDB CRUD, auth protection, draft/publish & restart persistence', async (t) => {
+test('Portfolio CMS MongoDB CRUD, auth protection, uploads, draft/publish & restart persistence', async (t) => {
   const tmpDir = path.join(os.tmpdir(), `cms-test-${Date.now()}`);
   const mongoDbPath = path.join(tmpDir, 'db');
   const dataDir = path.join(tmpDir, 'data');
@@ -82,8 +82,9 @@ test('Portfolio CMS MongoDB CRUD, auth protection, draft/publish & restart persi
 
     try {
       // 1. Admin routes require authentication
-      const unauthRes = await fetch(`${url1}/api/admin/projects`);
-      assert.equal(unauthRes.status, 401);
+      assert.equal((await fetch(`${url1}/api/admin/projects`)).status, 401);
+      assert.equal((await fetch(`${url1}/api/admin/contact`)).status, 401);
+      assert.equal((await fetch(`${url1}/api/admin/upload`, { method: 'POST' })).status, 401);
 
       // 2. Public endpoint works & sets no-store cache headers
       const pubRes1 = await fetch(`${url1}/api/portfolio`);
@@ -102,7 +103,7 @@ test('Portfolio CMS MongoDB CRUD, auth protection, draft/publish & restart persi
       const cookie = (loginRes.headers.get('set-cookie') || '').split(';')[0];
       assert.ok(cookie.length > 0, 'Expected session cookie');
 
-      // 4. Create & update project via granular CRUD API (writes draft stage only)
+      // 4. Create & update project + reorder via granular CRUD API
       const createProjRes = await fetch(`${url1}/api/admin/projects`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json', Cookie: cookie },
@@ -123,18 +124,72 @@ test('Portfolio CMS MongoDB CRUD, auth protection, draft/publish & restart persi
       });
       assert.equal(updateProjRes.status, 200);
 
-      // Also test create + delete flow on certificates CRUD
-      const createCertRes = await fetch(`${url1}/api/admin/certificates`, {
+      // 5. CRUD checks on Certificates, Skills, Services, Experience, Education, Navigation
+      const certCreate = await fetch(`${url1}/api/admin/certificates`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json', Cookie: cookie },
         body: JSON.stringify({ id: 'temp-cert', title: 'Temp Cert' }),
       });
-      assert.equal(createCertRes.status, 201);
-      const delCertRes = await fetch(`${url1}/api/admin/certificates/temp-cert`, {
-        method: 'DELETE',
+      assert.equal(certCreate.status, 201);
+      assert.equal(
+        (await fetch(`${url1}/api/admin/certificates/temp-cert`, { method: 'DELETE', headers: { Cookie: cookie } })).status,
+        200
+      );
+
+      for (const [route, payload] of [
+        ['skills', { id: 'skill-mongo-test', name: 'GraphQL Test', category: 'FULL_STACK' }],
+        ['services', { id: 'srv-mongo-test', number: '99', title: 'API Audit' }],
+        ['experience', { id: 'exp-mongo-test', company: 'Acme Corp', position: 'Full-Stack Dev' }],
+        ['education', { id: 'edu-mongo-test', degree: 'B.Tech', institution: 'Test Institute' }],
+        ['navigation', { id: 'nav-mongo-test', number: '10', label: 'Blog' }],
+      ] as const) {
+        const created = await fetch(`${url1}/api/admin/${route}`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', Cookie: cookie },
+          body: JSON.stringify(payload),
+        });
+        assert.equal(created.status, 201, `Expected 201 creating ${route}`);
+        const deleted = await fetch(`${url1}/api/admin/${route}/${payload.id}`, {
+          method: 'DELETE',
+          headers: { Cookie: cookie },
+        });
+        assert.equal(deleted.status, 200, `Expected 200 deleting ${route}`);
+      }
+
+      // 6. Upload PNG image & PDF document and verify Media DB & deletion
+      const pngForm = new FormData();
+      pngForm.append('file', new Blob([Buffer.from('89504e470d0a1a0a', 'hex')], { type: 'image/png' }), 'test-avatar.png');
+      pngForm.append('category', 'profile');
+      const pngRes = await fetch(`${url1}/api/admin/upload`, {
+        method: 'POST',
         headers: { Cookie: cookie },
+        body: pngForm,
       });
-      assert.equal(delCertRes.status, 200);
+      assert.equal(pngRes.status, 200);
+      const pngJson = (await pngRes.json()) as { asset: { id: string; type: string; url: string } };
+      assert.equal(pngJson.asset.type, 'image');
+
+      const pdfForm = new FormData();
+      pdfForm.append('file', new Blob([Buffer.from('%PDF-1.4\n%test', 'utf8')], { type: 'application/pdf' }), 'cert.pdf');
+      pdfForm.append('category', 'certificates');
+      const pdfRes = await fetch(`${url1}/api/admin/upload`, {
+        method: 'POST',
+        headers: { Cookie: cookie },
+        body: pdfForm,
+      });
+      assert.equal(pdfRes.status, 200);
+      const pdfJson = (await pdfRes.json()) as { asset: { id: string; type: string; resourceType: string } };
+      assert.equal(pdfJson.asset.type, 'pdf');
+      assert.equal(pdfJson.asset.resourceType, 'raw');
+
+      assert.equal(
+        (await fetch(`${url1}/api/admin/media/${pngJson.asset.id}`, { method: 'DELETE', headers: { Cookie: cookie } })).status,
+        200
+      );
+      assert.equal(
+        (await fetch(`${url1}/api/admin/media/${pdfJson.asset.id}`, { method: 'DELETE', headers: { Cookie: cookie } })).status,
+        200
+      );
 
       // Verify draft change does NOT leak into public /api/projects before publish
       const pubProjectsBefore = (await (await fetch(`${url1}/api/projects`)).json()) as {
@@ -146,24 +201,41 @@ test('Portfolio CMS MongoDB CRUD, auth protection, draft/publish & restart persi
         'Unpublished draft should not appear publicly before publish'
       );
 
-      // 5. Update theme settings & profile via CRUD APIs
-      const settingsRes = await fetch(`${url1}/api/admin/settings`, {
-        method: 'PUT',
-        headers: { 'Content-Type': 'application/json', Cookie: cookie },
-        body: JSON.stringify({ colorMode: 'dark', primaryColor: '#22c55e' }),
-      });
-      assert.equal(settingsRes.status, 200);
+      // 7. Update SiteSettings, Profile, and ContactSettings via dedicated CRUD APIs
+      assert.equal(
+        (
+          await fetch(`${url1}/api/admin/settings`, {
+            method: 'PUT',
+            headers: { 'Content-Type': 'application/json', Cookie: cookie },
+            body: JSON.stringify({ colorMode: 'dark', primaryColor: '#22c55e' }),
+          })
+        ).status,
+        200
+      );
 
-      const profileRes = await fetch(`${url1}/api/admin/profile`, {
-        method: 'PUT',
-        headers: { 'Content-Type': 'application/json', Cookie: cookie },
-        body: JSON.stringify({
-          personalInfo: { heroName: 'Vicky CMS Verified' },
-        }),
-      });
-      assert.equal(profileRes.status, 200);
+      assert.equal(
+        (
+          await fetch(`${url1}/api/admin/profile`, {
+            method: 'PUT',
+            headers: { 'Content-Type': 'application/json', Cookie: cookie },
+            body: JSON.stringify({ personalInfo: { heroName: 'Vicky CMS Verified' } }),
+          })
+        ).status,
+        200
+      );
 
-      // 6. Publish changes
+      assert.equal(
+        (
+          await fetch(`${url1}/api/admin/contact`, {
+            method: 'PUT',
+            headers: { 'Content-Type': 'application/json', Cookie: cookie },
+            body: JSON.stringify({ personalEmail: 'cms-verified@example.com' }),
+          })
+        ).status,
+        200
+      );
+
+      // 8. Publish changes
       const publishRes = await fetch(`${url1}/api/admin/publish`, {
         method: 'POST',
         headers: { Cookie: cookie },
@@ -178,11 +250,13 @@ test('Portfolio CMS MongoDB CRUD, auth protection, draft/publish & restart persi
         publishedVersion: number;
         uiSettings: { primaryColor: string };
         personalInfo: { heroName: string };
+        contact: { personalEmail: string };
         projects: Array<{ id: string; title: string }>;
       };
       assert.equal(pubData2.publishedVersion, v1 + 1);
       assert.equal(pubData2.uiSettings.primaryColor, '#22c55e');
       assert.equal(pubData2.personalInfo.heroName, 'Vicky CMS Verified');
+      assert.equal(pubData2.contact.personalEmail, 'cms-verified@example.com');
       assert.equal(
         pubData2.projects.find((p) => p.id === 'cms-test-project')?.title,
         'CMS Integration Project Updated'
@@ -191,7 +265,7 @@ test('Portfolio CMS MongoDB CRUD, auth protection, draft/publish & restart persi
       await new Promise((r) => srv1.close(() => r(undefined)));
     }
 
-    // 7. Simulate full backend restart: disconnect, wipe memory, reconnect to MongoDB & verify persistence
+    // 9. Simulate full backend restart: disconnect, reconnect to MongoDB & verify persistence
     await disconnectDatabase();
     await connectDatabase(startedMongo.uri);
 
@@ -203,10 +277,12 @@ test('Portfolio CMS MongoDB CRUD, auth protection, draft/publish & restart persi
       const pubAfterRestart = (await (await fetch(`${url2}/api/portfolio`)).json()) as {
         uiSettings: { primaryColor: string };
         personalInfo: { heroName: string };
+        contact: { personalEmail: string };
         projects: Array<{ id: string }>;
       };
       assert.equal(pubAfterRestart.uiSettings.primaryColor, '#22c55e');
       assert.equal(pubAfterRestart.personalInfo.heroName, 'Vicky CMS Verified');
+      assert.equal(pubAfterRestart.contact.personalEmail, 'cms-verified@example.com');
       assert.equal(
         pubAfterRestart.projects.some((p) => p.id === 'cms-test-project'),
         true,
