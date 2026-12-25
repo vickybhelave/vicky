@@ -417,6 +417,64 @@ export const AdminContentManager: React.FC<AdminContentManagerProps> = ({
               />
             </div>
 
+            <div className="p-3.5 rounded-xl border border-zinc-200 bg-zinc-50/70 space-y-2">
+              <div className="flex items-center justify-between gap-2">
+                <label className={`${labelCls} mb-0`}>Resume / CV PDF File</label>
+                {(info.resumeUrl || '/resume.pdf') && (
+                  <a
+                    href={info.resumeUrl || '/resume.pdf'}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="text-[11px] font-mono font-bold text-[#FF6A00] hover:underline"
+                  >
+                    Open Current Resume ↗
+                  </a>
+                )}
+              </div>
+              <input
+                value={info.resumeUrl || '/resume.pdf'}
+                onChange={(e) => {
+                  const val = e.target.value;
+                  const syncSecondary =
+                    !info.heroCtaSecondaryLink ||
+                    info.heroCtaSecondaryLink === '/resume.pdf' ||
+                    info.heroCtaSecondaryLink === info.resumeUrl;
+                  updateInfo({
+                    resumeUrl: val,
+                    ...(syncSecondary ? { heroCtaSecondaryLink: val } : {}),
+                  });
+                }}
+                placeholder="/resume.pdf or uploaded PDF URL"
+                className={inputCls}
+              />
+              <InlineMediaPicker
+                mediaLibrary={snapshot.mediaLibrary || []}
+                accept="pdf"
+                currentUrl={info.resumeUrl}
+                onSelect={(url) => {
+                  const syncSecondary =
+                    !info.heroCtaSecondaryLink ||
+                    info.heroCtaSecondaryLink === '/resume.pdf' ||
+                    info.heroCtaSecondaryLink === info.resumeUrl;
+                  updateInfo({
+                    resumeUrl: url,
+                    ...(syncSecondary ? { heroCtaSecondaryLink: url } : {}),
+                  });
+                }}
+                onUpload={async (file) => {
+                  const asset = await onUploadFile(file, 'general');
+                  const syncSecondary =
+                    !info.heroCtaSecondaryLink ||
+                    info.heroCtaSecondaryLink === '/resume.pdf' ||
+                    info.heroCtaSecondaryLink === info.resumeUrl;
+                  updateInfo({
+                    resumeUrl: asset.url,
+                    ...(syncSecondary ? { heroCtaSecondaryLink: asset.url } : {}),
+                  });
+                }}
+              />
+            </div>
+
             <div className="pt-2 border-t border-zinc-100 space-y-2.5">
               <div className="flex items-center justify-between">
                 <label className={`${labelCls} mb-0`}>Hero Highlight Metrics</label>
@@ -516,13 +574,61 @@ export const AdminContentManager: React.FC<AdminContentManagerProps> = ({
               <label className={labelCls}>Section Heading</label>
               <input value={about.heading} onChange={(e) => updateAbout({ heading: e.target.value })} className={inputCls} />
             </div>
-            <div>
-              <label className={labelCls}>Resume / CV PDF URL</label>
+            <div className="space-y-2">
+              <div className="flex items-center justify-between gap-2">
+                <label className={`${labelCls} mb-0`}>Resume / CV PDF URL</label>
+                {(info.resumeUrl || '/resume.pdf') && (
+                  <a
+                    href={info.resumeUrl || '/resume.pdf'}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="text-[11px] font-mono font-bold text-[#FF6A00] hover:underline"
+                  >
+                    Preview PDF ↗
+                  </a>
+                )}
+              </div>
               <input
                 value={info.resumeUrl || ''}
-                onChange={(e) => updateInfo({ resumeUrl: e.target.value })}
+                onChange={(e) => {
+                  const val = e.target.value;
+                  const syncSecondary =
+                    !info.heroCtaSecondaryLink ||
+                    info.heroCtaSecondaryLink === '/resume.pdf' ||
+                    info.heroCtaSecondaryLink === info.resumeUrl;
+                  updateInfo({
+                    resumeUrl: val,
+                    ...(syncSecondary ? { heroCtaSecondaryLink: val } : {}),
+                  });
+                }}
                 placeholder="/resume.pdf or uploaded PDF"
                 className={inputCls}
+              />
+              <InlineMediaPicker
+                mediaLibrary={snapshot.mediaLibrary || []}
+                accept="pdf"
+                currentUrl={info.resumeUrl}
+                onSelect={(url) => {
+                  const syncSecondary =
+                    !info.heroCtaSecondaryLink ||
+                    info.heroCtaSecondaryLink === '/resume.pdf' ||
+                    info.heroCtaSecondaryLink === info.resumeUrl;
+                  updateInfo({
+                    resumeUrl: url,
+                    ...(syncSecondary ? { heroCtaSecondaryLink: url } : {}),
+                  });
+                }}
+                onUpload={async (file) => {
+                  const asset = await onUploadFile(file, 'general');
+                  const syncSecondary =
+                    !info.heroCtaSecondaryLink ||
+                    info.heroCtaSecondaryLink === '/resume.pdf' ||
+                    info.heroCtaSecondaryLink === info.resumeUrl;
+                  updateInfo({
+                    resumeUrl: asset.url,
+                    ...(syncSecondary ? { heroCtaSecondaryLink: asset.url } : {}),
+                  });
+                }}
               />
             </div>
           </div>

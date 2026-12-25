@@ -99,7 +99,9 @@ export const Hero: React.FC<HeroProps> = ({
   const primaryCtaText = PERSONAL_INFO.heroCtaPrimaryText || 'EXPLORE MY WORK';
   const primaryCtaLink = (PERSONAL_INFO as Record<string, any>).heroCtaPrimaryLink || '#projects';
   const secondaryCtaText = PERSONAL_INFO.heroCtaSecondaryText || 'VIEW RESUME';
-  const secondaryCtaLink = (PERSONAL_INFO as Record<string, any>).heroCtaSecondaryLink || resumeUrl;
+  const customSecondaryLink = (PERSONAL_INFO as Record<string, any>).heroCtaSecondaryLink;
+  const secondaryCtaLink =
+    customSecondaryLink && customSecondaryLink !== '/resume.pdf' ? customSecondaryLink : resumeUrl;
   const tertiaryCtaText = PERSONAL_INFO.heroCtaTertiaryText || 'CONTACT ME';
   const tertiaryCtaLink = (PERSONAL_INFO as Record<string, any>).heroCtaTertiaryLink || '#contact';
 
