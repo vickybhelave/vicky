@@ -270,15 +270,15 @@ export const Hero: React.FC<HeroProps> = ({
                   <img
                     src={portraitSrc}
                     alt="Developer Portrait"
-                    className={`w-full h-full ${portraitFit === 'contain' ? 'object-contain' : 'object-cover'} group-hover:scale-105 transition-transform duration-700 ease-out`}
+                    className={`w-full h-full ${portraitFit === 'contain' ? 'object-contain' : 'object-cover'} grayscale brightness-[0.82] contrast-110 group-hover:grayscale-0 group-hover:brightness-100 group-hover:contrast-100 group-active:grayscale-0 group-active:brightness-100 group-hover:scale-105 transition-all duration-500 ease-out`}
                     style={{ objectPosition: `${portraitPosX}% ${portraitPosY}%` }}
                     referrerPolicy="no-referrer"
                     loading="eager"
                   />
                 </div>
 
-                {/* Gentle bottom shadow blend */}
-                <div className="absolute inset-0 bg-gradient-to-t from-black/20 via-transparent to-transparent pointer-events-none" />
+                {/* Moody monochrome dark overlay that fades on hover to show crisp color */}
+                <div className="absolute inset-0 bg-gradient-to-t from-black/45 via-black/15 to-black/10 group-hover:opacity-0 group-active:opacity-0 transition-opacity duration-500 pointer-events-none" />
               </div>
             </div>
           </div>
