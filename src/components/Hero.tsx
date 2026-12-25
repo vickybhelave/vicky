@@ -234,7 +234,7 @@ export const Hero: React.FC<HeroProps> = ({
             <div
               className={`relative w-full ${
                 isCircle
-                  ? 'p-1.5 rounded-full border-2 border-[#FF6A00]/65 bg-white shadow-[0_0_32px_rgba(255,106,0,0.2)] group-hover:border-[#FF6A00] transition-colors'
+                  ? 'rounded-full border-2 border-[#FF6A00]/75 overflow-hidden shadow-[0_0_32px_rgba(255,106,0,0.22)] group-hover:border-[#FF6A00] transition-colors'
                   : ''
               }`}
               style={
@@ -255,10 +255,10 @@ export const Hero: React.FC<HeroProps> = ({
 
               {/* Portrait Image Container */}
               <div
-                className={`relative w-full h-full overflow-hidden bg-zinc-100 ${
+                className={`relative w-full h-full overflow-hidden ${
                   isCircle
-                    ? 'border border-zinc-200'
-                    : 'border border-zinc-200 group-hover:border-[#FF6A00] transition-colors shadow-sm'
+                    ? 'bg-transparent'
+                    : 'bg-zinc-100 border border-zinc-200 group-hover:border-[#FF6A00] transition-colors shadow-sm'
                 }`}
                 style={{ borderRadius: effectiveRadius }}
               >
