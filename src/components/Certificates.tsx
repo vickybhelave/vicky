@@ -161,7 +161,9 @@ export const Certificates: React.FC = () => {
               className="flex transition-transform duration-500 ease-out"
               style={{ transform: `translateX(-${safeIndex * 100}%)` }}
             >
-              {visibleCertificates.map((cert, idx) => (
+              {visibleCertificates.map((cert, idx) => {
+                const isReversed = idx % 2 === 1;
+                return (
                 <div key={cert.id} className="w-full shrink-0">
                   <motion.div
                     initial={{ opacity: 0, y: 36 }}
@@ -192,7 +194,7 @@ export const Certificates: React.FC = () => {
                     <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-center p-6 sm:p-8">
                       
                       {/* Visual Certificate Preview */}
-                      <div className="lg:col-span-5 xl:col-span-5 relative">
+                      <div className={`lg:col-span-5 xl:col-span-5 relative ${isReversed ? 'lg:order-2' : 'lg:order-1'}`}>
                         <ImageReveal delay={0.1}>
                         <div 
                           onClick={() => handleOpenLightbox(cert)}
@@ -220,7 +222,7 @@ export const Certificates: React.FC = () => {
                       </div>
 
                       {/* Certificate Information & Details */}
-                      <div className="lg:col-span-7 xl:col-span-7 space-y-4">
+                      <div className={`lg:col-span-7 xl:col-span-7 space-y-4 ${isReversed ? 'lg:order-1' : 'lg:order-2'}`}>
                         {/* Title with Index & Issuer */}
                         <div className="space-y-1.5">
                           <div className="flex items-center gap-2.5 flex-wrap">
@@ -307,7 +309,8 @@ export const Certificates: React.FC = () => {
                     </div>
                   </motion.div>
                 </div>
-              ))}
+                );
+              })}
             </div>
           </div>
 

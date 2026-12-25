@@ -184,7 +184,9 @@ export const Projects: React.FC = () => {
                 className="flex transition-transform duration-500 ease-out"
                 style={{ transform: `translateX(-${safeIndex * 100}%)` }}
               >
-                {visibleProjects.map((project, idx) => (
+                {visibleProjects.map((project, idx) => {
+                  const isReversed = idx % 2 === 1;
+                  return (
                   <div key={project.id} className="w-full shrink-0">
                     <motion.div
                       initial={{ opacity: 0, y: 36 }}
@@ -217,7 +219,7 @@ export const Projects: React.FC = () => {
                       <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 lg:gap-6 items-center p-4 sm:p-6">
 
                         {/* Visual Project Preview Container (6 Cols) */}
-                        <div className="lg:col-span-6 xl:col-span-6 relative">
+                        <div className={`lg:col-span-6 xl:col-span-6 relative ${isReversed ? 'lg:order-2' : 'lg:order-1'}`}>
                           {/* Title with Number directly in front & Tagline above Image */}
                           <div className="space-y-0.5 mb-2.5">
                             <div className="flex items-center gap-2 sm:gap-2.5 flex-wrap">
@@ -263,7 +265,7 @@ export const Projects: React.FC = () => {
                         </div>
 
                         {/* Project Details & Tech Arsenal (6 Cols) */}
-                        <div className="lg:col-span-6 xl:col-span-6 space-y-3 lg:pt-10">
+                        <div className={`lg:col-span-6 xl:col-span-6 space-y-3 lg:pt-10 ${isReversed ? 'lg:order-1' : 'lg:order-2'}`}>
                           {/* Short Description */}
                           {project.description && (
                             <p className="text-xs sm:text-sm font-sans-modern text-zinc-600 leading-snug">
@@ -302,7 +304,8 @@ export const Projects: React.FC = () => {
                       </div>
                     </motion.div>
                   </div>
-                ))}
+                  );
+                })}
               </div>
             </div>
           </div>
