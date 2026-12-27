@@ -188,31 +188,31 @@ export const Hero: React.FC<HeroProps> = ({
           </div>
 
           {/* Modern Technical CTA Buttons */}
-          <ScrollReveal direction="up" delay={0.16} className="flex flex-nowrap sm:flex-wrap items-center justify-center lg:justify-start gap-1.5 sm:gap-3 pt-2 sm:pt-3 w-full">
+          <ScrollReveal direction="up" delay={0.16} className="grid grid-cols-2 sm:flex sm:flex-wrap items-center justify-center lg:justify-start gap-2.5 sm:gap-3 pt-2 sm:pt-3 w-full">
             <button
               onClick={() => handleCtaNavigation(primaryCtaLink, onExploreWork)}
-              className="group relative flex-1 sm:flex-initial min-w-0 px-2 sm:px-6 py-2.5 sm:py-3.5 rounded-xl bg-[#FF6A00] hover:bg-[#FFA726] text-black font-sans-modern font-bold text-[9.5px] min-[390px]:text-[10.5px] sm:text-xs tracking-wide sm:tracking-wider uppercase transition-all shadow-[0_4px_16px_rgba(255,106,0,0.3)] hover:shadow-[0_6px_20px_rgba(255,106,0,0.45)] cursor-pointer flex items-center justify-center gap-1 sm:gap-2 whitespace-nowrap hover:-translate-y-0.5"
+              className="group relative col-span-2 sm:col-span-1 w-full sm:w-auto px-5 sm:px-6 py-3 sm:py-3.5 rounded-xl bg-[#FF6A00] hover:bg-[#FFA726] text-black font-sans-modern font-bold text-xs tracking-wider uppercase transition-all shadow-[0_4px_16px_rgba(255,106,0,0.3)] hover:shadow-[0_6px_20px_rgba(255,106,0,0.45)] cursor-pointer flex items-center justify-center gap-2 whitespace-nowrap hover:-translate-y-0.5"
             >
-              <span className="truncate">{primaryCtaText}</span>
-              <ChevronRight className="w-3.5 h-3.5 sm:w-4 sm:h-4 shrink-0 group-hover:translate-x-1 transition-transform" />
+              <span>{primaryCtaText}</span>
+              <ChevronRight className="w-4 h-4 shrink-0 group-hover:translate-x-1 transition-transform" />
             </button>
 
             <a
               href={secondaryCtaLink || resumeUrl}
               target={secondaryCtaLink?.startsWith('#') ? undefined : '_blank'}
               rel={secondaryCtaLink?.startsWith('#') ? undefined : 'noopener noreferrer'}
-              className="group relative flex-1 sm:flex-initial min-w-0 px-2 sm:px-5 py-2.5 sm:py-3.5 rounded-xl bg-white border border-zinc-300 hover:border-[#FF6A00] text-zinc-900 hover:text-[#FF6A00] font-sans-modern font-semibold text-[9.5px] min-[390px]:text-[10.5px] sm:text-xs tracking-wide sm:tracking-wider uppercase transition-all hover:bg-orange-50/20 cursor-pointer flex items-center justify-center gap-1 sm:gap-2 whitespace-nowrap shadow-2xs hover:-translate-y-0.5"
+              className="group relative w-full sm:w-auto px-3 sm:px-5 py-3 sm:py-3.5 rounded-xl bg-white border border-zinc-300 hover:border-[#FF6A00] text-zinc-900 hover:text-[#FF6A00] font-sans-modern font-semibold text-[11px] sm:text-xs tracking-wider uppercase transition-all hover:bg-orange-50/20 cursor-pointer flex items-center justify-center gap-1.5 sm:gap-2 whitespace-nowrap shadow-2xs hover:-translate-y-0.5"
             >
-              <FileText className="w-3 h-3 sm:w-3.5 sm:h-3.5 text-[#FF6A00] shrink-0" />
-              <span className="truncate">{secondaryCtaText}</span>
+              <FileText className="w-3.5 h-3.5 text-[#FF6A00] shrink-0" />
+              <span>{secondaryCtaText}</span>
             </a>
 
             <button
               onClick={() => handleCtaNavigation(tertiaryCtaLink, onContactMe)}
-              className="group relative flex-1 sm:flex-initial min-w-0 px-2 sm:px-5 py-2.5 sm:py-3.5 rounded-xl bg-zinc-100 border border-zinc-200 hover:border-[#FF6A00] text-zinc-800 hover:text-[#FF6A00] font-sans-modern font-semibold text-[9.5px] min-[390px]:text-[10.5px] sm:text-xs tracking-wide sm:tracking-wider uppercase transition-all hover:bg-zinc-200 cursor-pointer flex items-center justify-center gap-1 sm:gap-2 whitespace-nowrap"
+              className="group relative w-full sm:w-auto px-3 sm:px-5 py-3 sm:py-3.5 rounded-xl bg-zinc-100 border border-zinc-200 hover:border-[#FF6A00] text-zinc-800 hover:text-[#FF6A00] font-sans-modern font-semibold text-[11px] sm:text-xs tracking-wider uppercase transition-all hover:bg-zinc-200 cursor-pointer flex items-center justify-center gap-1.5 sm:gap-2 whitespace-nowrap"
             >
               <span className="text-[#FF6A00] font-bold shrink-0">//</span>
-              <span className="truncate">{tertiaryCtaText}</span>
+              <span>{tertiaryCtaText}</span>
             </button>
           </ScrollReveal>
 
