@@ -43,26 +43,16 @@ export const About: React.FC<AboutProps> = ({ onNavigateToProjects, onNavigateTo
                 ))}
               </div>
 
-              {/* Action Buttons */}
-              {(onNavigateToProjects || onNavigateToContact) && (
-                <StaggerItem direction="fade-up-soft" className="pt-2 flex flex-wrap items-center gap-3">
-                  {onNavigateToProjects && (
-                    <button
-                      onClick={onNavigateToProjects}
-                      className="px-5 py-2.5 rounded-xl bg-zinc-900 hover:bg-[#FF6A00] text-white text-xs sm:text-sm font-mono font-bold tracking-wider uppercase transition-all duration-200 shadow-sm hover:shadow-[0_4px_16px_rgba(255,106,0,0.3)] flex items-center gap-2 cursor-pointer"
-                    >
-                      <span>{ABOUT_DATA.primaryCtaText || 'Explore 4 Live Projects'}</span>
-                      <ArrowRight className="w-4 h-4" />
-                    </button>
-                  )}
-                  {onNavigateToContact && (
-                    <button
-                      onClick={onNavigateToContact}
-                      className="px-5 py-2.5 rounded-xl bg-white hover:bg-zinc-100 text-zinc-800 border border-zinc-300 text-xs sm:text-sm font-mono font-semibold tracking-wider uppercase transition-all duration-200 cursor-pointer"
-                    >
-                      <span>{ABOUT_DATA.secondaryCtaText || 'Get In Touch'}</span>
-                    </button>
-                  )}
+              {/* Action Button */}
+              {onNavigateToProjects && (
+                <StaggerItem direction="fade-up-soft" className="pt-2">
+                  <button
+                    onClick={onNavigateToProjects}
+                    className="w-full px-5 py-3 rounded-xl bg-zinc-900 hover:bg-[#FF6A00] text-white text-xs sm:text-sm font-mono font-bold tracking-wider uppercase transition-all duration-200 shadow-sm hover:shadow-[0_4px_16px_rgba(255,106,0,0.3)] flex items-center justify-center gap-2 cursor-pointer"
+                  >
+                    <span>{ABOUT_DATA.primaryCtaText || 'Explore 4 Live Projects'}</span>
+                    <ArrowRight className="w-4 h-4" />
+                  </button>
                 </StaggerItem>
               )}
             </StaggerContainer>
