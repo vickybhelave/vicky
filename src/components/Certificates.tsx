@@ -174,7 +174,7 @@ export const Certificates: React.FC = () => {
                     className="group relative bg-white border border-zinc-200/90 hover:border-[#FF6A00] transition-colors duration-300 rounded-2xl overflow-hidden shadow-xs"
                   >
                     {/* Top Full-Width Strip */}
-                    <div className="w-full bg-zinc-50 border-b border-zinc-200 px-4 sm:px-6 py-2.5 flex items-center justify-between gap-3 overflow-hidden">
+                    <div className="w-full bg-zinc-50 border-b border-zinc-200 px-4 sm:px-6 py-2.5 flex flex-wrap items-center justify-between gap-2 overflow-hidden">
                       <div className="flex items-center gap-2">
                         <Award className="w-4 h-4 text-[#FF6A00]" />
                         <span className="text-[11px] font-mono text-zinc-900 font-bold tracking-wider">
@@ -191,10 +191,10 @@ export const Certificates: React.FC = () => {
                     </div>
 
                     {/* 2-Column Split: Image Preview (5 Cols) + Details (7 Cols) */}
-                    <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-center p-6 sm:p-8">
+                    <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 lg:gap-8 items-center p-4 sm:p-8">
                       
                       {/* Visual Certificate Preview */}
-                      <div className={`lg:col-span-5 xl:col-span-5 relative ${isReversed ? 'lg:order-2' : 'lg:order-1'}`}>
+                      <div className={`lg:col-span-5 xl:col-span-5 relative min-w-0 ${isReversed ? 'lg:order-2' : 'lg:order-1'}`}>
                         <ImageReveal delay={0.1}>
                         <div 
                           onClick={() => handleOpenLightbox(cert)}
@@ -215,14 +215,14 @@ export const Certificates: React.FC = () => {
                         </div>
                         </ImageReveal>
 
-                        <div className="flex items-center justify-between text-[10px] font-mono text-zinc-500 mt-2 px-1">
+                        <div className="flex flex-wrap items-center justify-between gap-2 text-[10px] font-mono text-zinc-500 mt-2 px-1">
                           <span>𝑪𝑹𝑬𝑫𝑬𝑵𝑻𝑰𝑨𝑳_𝑰𝑫: <span className="text-[#FF6A00] font-bold">{cert.credentialId || 'VERIFIED'}</span></span>
                           <span className="text-zinc-600 font-medium">𝑪𝑳𝑰𝑪𝑲 𝑰𝑴𝑨𝑮𝑬 𝑻𝑶 𝑬𝑵𝑳𝑨𝑹𝑮𝑬</span>
                         </div>
                       </div>
 
                       {/* Certificate Information & Details */}
-                      <div className={`lg:col-span-7 xl:col-span-7 space-y-4 ${isReversed ? 'lg:order-1' : 'lg:order-2'}`}>
+                      <div className={`lg:col-span-7 xl:col-span-7 space-y-4 min-w-0 ${isReversed ? 'lg:order-1' : 'lg:order-2'}`}>
                         {/* Title with Index & Issuer */}
                         <div className="space-y-1.5">
                           <div className="flex items-center gap-2.5 flex-wrap">

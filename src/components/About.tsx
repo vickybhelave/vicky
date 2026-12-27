@@ -16,26 +16,26 @@ export const About: React.FC<AboutProps> = ({ onNavigateToProjects, onNavigateTo
 
   return (
     <section id="about" className="w-full my-6 sm:my-8 px-2 sm:px-4 lg:px-6">
-      <div className="w-full max-w-[1600px] mx-auto rounded-[28px] sm:rounded-[36px] lg:rounded-[42px] bg-white text-zinc-900 border border-zinc-300/80 shadow-[0_12px_40px_rgba(0,0,0,0.06)] overflow-hidden py-14 sm:py-18 px-4 sm:px-8 xl:px-14">
+      <div className="w-full max-w-[1600px] mx-auto rounded-[28px] sm:rounded-[36px] lg:rounded-[42px] bg-white text-zinc-900 border border-zinc-300/80 shadow-[0_12px_40px_rgba(0,0,0,0.06)] overflow-hidden py-8 sm:py-14 lg:py-18 px-4 sm:px-8 xl:px-14">
         
         {/* Section Header */}
-        <ScrollReveal direction="fade-up-soft" className="mb-10">
+        <ScrollReveal direction="fade-up-soft" className="mb-6 sm:mb-10">
           <div className="relative inline-block">
-            <h2 className="text-3xl sm:text-5xl font-black font-sans-modern text-zinc-900 tracking-tight">
+            <h2 className="text-2xl sm:text-4xl lg:text-5xl font-black font-sans-modern text-zinc-900 tracking-tight">
               {ABOUT_DATA.heading || 'ABOUT ME'}
             </h2>
-            <div className="mt-2.5 h-[3px] w-24 bg-gradient-to-r from-[#FF6A00] to-[#FFA726] rounded-full shadow-[0_0_8px_#FF6A00]" />
+            <div className="mt-2 h-[3px] w-20 sm:w-24 bg-gradient-to-r from-[#FF6A00] to-[#FFA726] rounded-full shadow-[0_0_8px_#FF6A00]" />
           </div>
         </ScrollReveal>
 
         {/* Profile Content Shell */}
-        <ScrollReveal direction="up" className="border border-zinc-200 bg-white rounded-2xl p-6 sm:p-10 lg:p-12 shadow-xs">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 xl:gap-12 items-start">
+        <ScrollReveal direction="up" className="border border-zinc-200 bg-white rounded-2xl p-4 sm:p-8 lg:p-12 shadow-xs">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-8 xl:gap-12 items-start">
 
             {/* Left Column: About Me Bio and Details */}
-            <StaggerContainer staggerDelay={0.09} delayChildren={0.12} className="lg:col-span-7 xl:col-span-7 space-y-6">
+            <StaggerContainer staggerDelay={0.09} delayChildren={0.12} className="lg:col-span-7 xl:col-span-7 space-y-5 min-w-0">
 
-              <div className="space-y-4 text-base sm:text-lg font-sans-modern text-zinc-700 leading-relaxed">
+              <div className="space-y-4 text-sm sm:text-base lg:text-lg font-sans-modern text-zinc-700 leading-relaxed">
                 {paragraphs.map((text, idx) => (
                   <StaggerItem key={idx} direction="fade-up-soft">
                     <p>{text}</p>
@@ -68,16 +68,16 @@ export const About: React.FC<AboutProps> = ({ onNavigateToProjects, onNavigateTo
             </StaggerContainer>
 
             {/* Right Column: Stats & Resume Buttons */}
-            <div className="lg:col-span-5 xl:col-span-5 flex flex-col items-center justify-center text-center self-center space-y-7 pt-4 lg:pt-0 lg:pl-4 xl:pl-8">
+            <div className="lg:col-span-5 xl:col-span-5 min-w-0 flex flex-col items-center justify-center text-center self-center space-y-6 sm:space-y-7 pt-2 lg:pt-0 lg:pl-4 xl:pl-8">
               
               {/* Metric Counters */}
-              <StaggerContainer staggerDelay={0.1} delayChildren={0.15} className="grid grid-cols-3 gap-4 sm:gap-8 items-start justify-center text-center w-full max-w-md mx-auto">
+              <StaggerContainer staggerDelay={0.1} delayChildren={0.15} className="grid grid-cols-3 gap-2 sm:gap-6 items-start justify-center text-center w-full max-w-md mx-auto">
                 {metrics.map((metric, mIdx) => (
-                  <StaggerItem key={mIdx} direction="fade-up-soft" className="flex flex-col items-center text-center">
-                    <div className="text-3xl sm:text-4xl lg:text-5xl font-black text-zinc-900 tracking-tight font-sans-modern leading-none">
+                  <StaggerItem key={mIdx} direction="fade-up-soft" className="flex flex-col items-center text-center min-w-0">
+                    <div className="text-2xl sm:text-4xl lg:text-5xl font-black text-zinc-900 tracking-tight font-sans-modern leading-none">
                       {metric.value}
                     </div>
-                    <div className="text-xs sm:text-sm font-medium text-zinc-500 mt-2.5 leading-snug">
+                    <div className="text-[11px] sm:text-sm font-medium text-zinc-500 mt-2 leading-snug">
                       {metric.labelLine1}<br />{metric.labelLine2}
                     </div>
                   </StaggerItem>
@@ -85,7 +85,7 @@ export const About: React.FC<AboutProps> = ({ onNavigateToProjects, onNavigateTo
               </StaggerContainer>
 
               {/* Resume Action Buttons */}
-              <ScrollReveal direction="fade-up-soft" delay={0.2} className="pt-2 flex flex-row items-center justify-center gap-2.5 sm:gap-3 w-full">
+              <ScrollReveal direction="fade-up-soft" delay={0.2} className="pt-1 flex flex-wrap items-center justify-center gap-2.5 sm:gap-3 w-full">
                 <a
                   href={PERSONAL_INFO.resumeUrl || '/resume.pdf'}
                   download="Vicky_Bhelave_Resume.pdf"

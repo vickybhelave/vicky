@@ -214,7 +214,7 @@ export const Skills: React.FC = () => {
           <ScrollReveal direction="up" delay={0.08} className="mt-6 flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-4 bg-white/80 backdrop-blur-xs p-3 rounded-2xl border border-zinc-200/80 shadow-2xs">
             
             {/* Category Filter Tabs: All, Full Stack, Tools & Deployment */}
-            <div className="flex flex-wrap items-center gap-2">
+            <div className="flex flex-wrap items-center gap-1.5 sm:gap-2">
               {categoriesList.map((cat) => {
                 const IconComponent = cat.icon;
                 const isActive = activeTab === cat.id && !searchQuery;
@@ -226,7 +226,7 @@ export const Skills: React.FC = () => {
                       setSearchQuery('');
                       setShowAll(false);
                     }}
-                    className={`px-4 py-2.5 rounded-xl text-xs sm:text-sm font-mono uppercase tracking-wider transition-all duration-200 cursor-pointer flex items-center gap-2 whitespace-nowrap ${
+                    className={`px-3 py-2 sm:px-4 sm:py-2.5 rounded-xl text-[11px] sm:text-sm font-mono uppercase tracking-wider transition-all duration-200 cursor-pointer flex items-center gap-1.5 sm:gap-2 whitespace-nowrap ${
                       isActive
                         ? 'bg-zinc-900 text-white font-bold shadow-xs'
                         : 'bg-zinc-100 text-zinc-700 hover:text-black hover:bg-zinc-200 border border-transparent'
@@ -271,7 +271,7 @@ export const Skills: React.FC = () => {
             SKILLS GRID: 4-COLUMN CARDS WITH BRAND ICONS & LABELS
             ========================================================================= */}
         <div className="w-full">
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6">
+          <div className="grid grid-cols-1 min-[380px]:grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-6">
             {visibleSkills.map((item, index) => {
               const isExpandedExtra = showAll && index >= INITIAL_VISIBLE_COUNT;
               return (
@@ -299,26 +299,26 @@ export const Skills: React.FC = () => {
                         whileInView: 'visible',
                         viewport: { once: true, amount: 0.1, margin: '0px 0px -40px 0px' }
                       })}
-                  className="group relative bg-white rounded-2xl px-5 sm:px-6 py-5 min-h-[84px] sm:min-h-[92px] shadow-[0_10px_25px_-4px_rgba(0,0,0,0.06),0_4px_10px_-2px_rgba(0,0,0,0.04)] hover:shadow-[0_18px_36px_-6px_rgba(0,0,0,0.12),0_6px_14px_rgba(0,0,0,0.06)] border border-zinc-100/80 hover:border-zinc-200/90 transition-all duration-300 hover:-translate-y-1.5 flex items-center cursor-pointer select-none"
+                  className="group relative bg-white rounded-2xl px-3.5 sm:px-6 py-4 sm:py-5 min-h-[72px] sm:min-h-[92px] shadow-[0_10px_25px_-4px_rgba(0,0,0,0.06),0_4px_10px_-2px_rgba(0,0,0,0.04)] hover:shadow-[0_18px_36px_-6px_rgba(0,0,0,0.12),0_6px_14px_rgba(0,0,0,0.06)] border border-zinc-100/80 hover:border-zinc-200/90 transition-all duration-300 hover:-translate-y-1.5 flex items-center gap-2 sm:gap-0 cursor-pointer select-none min-w-0"
                 >
                 {/* Left Side: Brand Icon */}
-                <div className="w-11 sm:w-12 flex items-center justify-start group-hover:scale-105 transition-transform duration-300 shrink-0">
+                <div className="w-9 sm:w-12 flex items-center justify-start group-hover:scale-105 transition-transform duration-300 shrink-0">
                   {item.renderIcon()}
                 </div>
 
                 {/* Center: Skill Title in exact optical center */}
-                <div className="flex-1 text-center px-1">
+                <div className="flex-1 min-w-0 text-left sm:text-center px-1">
                   {item.renderTitle ? (
                     item.renderTitle
                   ) : (
-                    <span className="font-sans-modern font-semibold sm:font-bold text-zinc-800 group-hover:text-black text-sm sm:text-base tracking-tight transition-colors">
+                    <span className="font-sans-modern font-semibold sm:font-bold text-zinc-800 group-hover:text-black text-xs sm:text-base tracking-tight transition-colors truncate block sm:inline">
                       {item.name}
                     </span>
                   )}
                 </div>
 
                 {/* Right Side: Symmetry balance spacer */}
-                <div className="w-11 sm:w-12 shrink-0 pointer-events-none" aria-hidden="true" />
+                <div className="hidden sm:block sm:w-12 shrink-0 pointer-events-none" aria-hidden="true" />
               </motion.div>
               );
             })}

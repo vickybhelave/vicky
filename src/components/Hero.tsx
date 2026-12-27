@@ -137,9 +137,9 @@ export const Hero: React.FC<HeroProps> = ({
   const metrics = HERO_METRICS.length > 0 ? HERO_METRICS : [];
 
   const frameStyle: React.CSSProperties = {
-    maxWidth: `${Math.min(680, Math.max(200, portraitWidth))}px`,
+    maxWidth: `min(84vw, ${Math.min(680, Math.max(200, portraitWidth))}px)`,
     ...(effectiveAspect === 'custom'
-      ? { height: `${Math.min(680, Math.max(180, portraitCustomHeight))}px` }
+      ? { height: `min(84vw, ${Math.min(680, Math.max(180, portraitCustomHeight))}px)` }
       : { aspectRatio: getAspectRatioValue(effectiveAspect) })
   };
   return (
@@ -154,44 +154,44 @@ export const Hero: React.FC<HeroProps> = ({
           aria-hidden="true"
         />
       )}
-      <div className="w-full max-w-[1600px] mx-auto min-h-[calc(100vh-4.25rem)] flex flex-col justify-between pt-2 sm:pt-3 pb-4 sm:pb-6 px-4 sm:px-8 xl:px-14 cyber-grid relative">
+      <div className="w-full max-w-[1600px] mx-auto lg:min-h-[calc(100vh-4.25rem)] flex flex-col justify-between pt-4 sm:pt-5 lg:pt-3 pb-5 sm:pb-6 px-4 sm:px-8 xl:px-14 cyber-grid relative">
 
       {/* Main Asymmetrical Split Hero Body */}
-      <div className={heroLayout === 'centered' ? 'flex flex-col items-center text-center gap-8 flex-1 z-10 pt-2' : 'grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-6 items-center flex-1 z-10 pt-0'}>
+      <div className={heroLayout === 'centered' ? 'flex flex-col items-center text-center gap-6 sm:gap-8 flex-1 z-10 pt-2' : 'grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-6 items-center flex-1 z-10 pt-0'}>
         
         {/* CENTER / LEFT CONTENT (7 Columns on large screens) */}
-        <div className={heroLayout === 'centered' ? 'max-w-3xl space-y-4 sm:space-y-5' : 'lg:col-span-7 xl:col-span-7 space-y-4 sm:space-y-5 lg:pr-6'}>
+        <div className={heroLayout === 'centered' ? 'max-w-3xl w-full space-y-4 sm:space-y-5 min-w-0' : 'lg:col-span-7 xl:col-span-7 space-y-3.5 sm:space-y-5 lg:pr-6 min-w-0 text-center lg:text-left'}>
 
           {/* Main Hero Heading */}
           <div className="space-y-1.5 sm:space-y-2.5">
             <ScrollReveal direction="left">
-              <div className="text-2xl sm:text-3xl md:text-3xl xl:text-4xl font-bold font-sans-modern text-[#3b82f6] tracking-tight">
+              <div className="text-xl sm:text-3xl md:text-3xl xl:text-4xl font-bold font-sans-modern text-[#3b82f6] tracking-tight">
                 {heroGreeting}
               </div>
             </ScrollReveal>
             <ScrollReveal direction="center" delay={0.05}>
-              <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-5xl xl:text-[3.5rem] 2xl:text-6xl font-black font-sans-modern tracking-tight leading-tight whitespace-nowrap">
-                <span className="text-zinc-900 mr-2 sm:mr-3">𝑰'𝑴</span>
-                <span className="bg-gradient-to-r from-[#2563eb] via-[#4f46e5] to-[#7c3aed] bg-clip-text text-transparent whitespace-nowrap">
+              <h1 className="text-[1.85rem] sm:text-4xl md:text-5xl lg:text-5xl xl:text-[3.5rem] 2xl:text-6xl font-black font-sans-modern tracking-tight leading-tight flex flex-wrap items-baseline justify-center lg:justify-start gap-x-2 sm:gap-x-3 sm:whitespace-nowrap">
+                <span className="text-zinc-900">𝑰'𝑴</span>
+                <span className="bg-gradient-to-r from-[#2563eb] via-[#4f46e5] to-[#7c3aed] bg-clip-text text-transparent">
                   {heroName}
                 </span>
               </h1>
             </ScrollReveal>
             <ScrollReveal direction="left" delay={0.1}>
-              <p className="text-xl sm:text-2xl md:text-3xl lg:text-3xl xl:text-4xl font-bold font-sans-modern text-zinc-700 tracking-tight pt-0.5">
+              <p className="text-lg sm:text-2xl md:text-3xl lg:text-3xl xl:text-4xl font-bold font-sans-modern text-zinc-700 tracking-tight pt-0.5">
                 {heroRole}
               </p>
-              <p className="text-sm sm:text-base md:text-[17px] text-zinc-600 font-sans-modern leading-relaxed max-w-2xl pt-1.5">
+              <p className="text-sm sm:text-base md:text-[17px] text-zinc-600 font-sans-modern leading-relaxed max-w-2xl mx-auto lg:mx-0 pt-1.5">
                 {heroBio}
               </p>
             </ScrollReveal>
           </div>
 
           {/* Modern Technical CTA Buttons */}
-          <ScrollReveal direction="up" delay={0.16} className="flex flex-wrap items-stretch sm:items-center gap-3 pt-2 sm:pt-3">
+          <ScrollReveal direction="up" delay={0.16} className="flex flex-col sm:flex-row flex-wrap items-stretch sm:items-center justify-center lg:justify-start gap-2.5 sm:gap-3 pt-2 sm:pt-3">
             <button
               onClick={() => handleCtaNavigation(primaryCtaLink, onExploreWork)}
-              className="group relative px-6 py-3.5 rounded-xl bg-[#FF6A00] hover:bg-[#FFA726] text-black font-sans-modern font-bold text-xs tracking-wider uppercase transition-all shadow-[0_4px_16px_rgba(255,106,0,0.3)] hover:shadow-[0_6px_20px_rgba(255,106,0,0.45)] cursor-pointer flex items-center justify-center gap-2 hover:-translate-y-0.5"
+              className="group relative w-full sm:w-auto px-5 sm:px-6 py-3 sm:py-3.5 rounded-xl bg-[#FF6A00] hover:bg-[#FFA726] text-black font-sans-modern font-bold text-xs tracking-wider uppercase transition-all shadow-[0_4px_16px_rgba(255,106,0,0.3)] hover:shadow-[0_6px_20px_rgba(255,106,0,0.45)] cursor-pointer flex items-center justify-center gap-2 hover:-translate-y-0.5"
             >
               <span>{primaryCtaText}</span>
               <ChevronRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
@@ -201,7 +201,7 @@ export const Hero: React.FC<HeroProps> = ({
               href={secondaryCtaLink || resumeUrl}
               target={secondaryCtaLink?.startsWith('#') ? undefined : '_blank'}
               rel={secondaryCtaLink?.startsWith('#') ? undefined : 'noopener noreferrer'}
-              className="group relative px-5 py-3.5 rounded-xl bg-white border border-zinc-300 hover:border-[#FF6A00] text-zinc-900 hover:text-[#FF6A00] font-sans-modern font-semibold text-xs tracking-wider uppercase transition-all hover:bg-orange-50/20 cursor-pointer flex items-center justify-center gap-2 shadow-2xs hover:-translate-y-0.5"
+              className="group relative w-full sm:w-auto px-5 py-3 sm:py-3.5 rounded-xl bg-white border border-zinc-300 hover:border-[#FF6A00] text-zinc-900 hover:text-[#FF6A00] font-sans-modern font-semibold text-xs tracking-wider uppercase transition-all hover:bg-orange-50/20 cursor-pointer flex items-center justify-center gap-2 shadow-2xs hover:-translate-y-0.5"
             >
               <FileText className="w-3.5 h-3.5 text-[#FF6A00]" />
               <span>{secondaryCtaText}</span>
@@ -209,7 +209,7 @@ export const Hero: React.FC<HeroProps> = ({
 
             <button
               onClick={() => handleCtaNavigation(tertiaryCtaLink, onContactMe)}
-              className="group relative px-5 py-3.5 rounded-xl bg-zinc-100 border border-zinc-200 hover:border-[#FF6A00] text-zinc-800 hover:text-[#FF6A00] font-sans-modern font-semibold text-xs tracking-wider uppercase transition-all hover:bg-zinc-200 cursor-pointer flex items-center justify-center gap-2"
+              className="group relative w-full sm:w-auto px-5 py-3 sm:py-3.5 rounded-xl bg-zinc-100 border border-zinc-200 hover:border-[#FF6A00] text-zinc-800 hover:text-[#FF6A00] font-sans-modern font-semibold text-xs tracking-wider uppercase transition-all hover:bg-zinc-200 cursor-pointer flex items-center justify-center gap-2"
             >
               <span className="text-[#FF6A00] font-bold">//</span>
               <span>{tertiaryCtaText}</span>
@@ -221,7 +221,7 @@ export const Hero: React.FC<HeroProps> = ({
         </div>
 
         {/* RIGHT SIDE: Portrait */}
-        <ScrollReveal direction="right" delay={0.08} className="lg:col-span-5 xl:col-span-5 relative flex items-center justify-center">
+        <ScrollReveal direction="right" delay={0.08} className="lg:col-span-5 xl:col-span-5 w-full relative flex items-center justify-center">
           
           {/* Subtle Ambient soft highlight behind Portrait */}
           <div 
@@ -289,20 +289,20 @@ export const Hero: React.FC<HeroProps> = ({
       </div>
 
       {/* Bottom Metric Highlight Cards (Below Image and Buttons) */}
-      <StaggerContainer staggerDelay={0.08} className="w-full grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4 lg:gap-5 pt-4 pb-1 z-10">
+      <StaggerContainer staggerDelay={0.08} className="w-full grid grid-cols-2 lg:grid-cols-4 gap-2.5 sm:gap-4 lg:gap-5 pt-6 sm:pt-4 pb-1 z-10">
         {metrics.map((metric) => {
           const IconComponent = METRIC_ICONS[metric.iconName || 'GraduationCap'] || GraduationCap;
           return (
-            <StaggerItem key={metric.id} direction="up">
-              <div className="h-full p-3.5 sm:p-4 bg-white border border-zinc-200/90 hover:border-[#4f46e5]/60 rounded-2xl shadow-xs hover:shadow-[0_12px_28px_-6px_rgba(79,70,229,0.18),0_4px_12px_rgba(0,0,0,0.04)] hover:-translate-y-1 transition-all duration-300 group flex items-center gap-3 sm:gap-3.5">
-                <div className="w-11 h-11 sm:w-12 sm:h-12 rounded-full bg-[#eef2ff] border border-indigo-100 flex items-center justify-center shrink-0 group-hover:scale-110 group-hover:bg-indigo-100 transition-all duration-300">
-                  <IconComponent className="w-5 h-5 sm:w-6 sm:h-6 text-[#4f46e5]" />
+            <StaggerItem key={metric.id} direction="up" className="min-w-0">
+              <div className="h-full p-3 sm:p-4 bg-white border border-zinc-200/90 hover:border-[#4f46e5]/60 rounded-2xl shadow-xs hover:shadow-[0_12px_28px_-6px_rgba(79,70,229,0.18),0_4px_12px_rgba(0,0,0,0.04)] hover:-translate-y-1 transition-all duration-300 group flex items-center gap-2.5 sm:gap-3.5">
+                <div className="w-9 h-9 sm:w-12 sm:h-12 rounded-full bg-[#eef2ff] border border-indigo-100 flex items-center justify-center shrink-0 group-hover:scale-110 group-hover:bg-indigo-100 transition-all duration-300">
+                  <IconComponent className="w-4 h-4 sm:w-6 sm:h-6 text-[#4f46e5]" />
                 </div>
-                <div>
-                  <div className="text-2xl sm:text-3xl font-black font-sans-modern text-zinc-900 group-hover:text-[#4f46e5] transition-colors leading-none">
+                <div className="min-w-0">
+                  <div className="text-xl sm:text-3xl font-black font-sans-modern text-zinc-900 group-hover:text-[#4f46e5] transition-colors leading-none">
                     {metric.value}
                   </div>
-                  <div className="text-xs sm:text-sm font-medium font-sans-modern text-zinc-500 mt-1 sm:whitespace-nowrap">
+                  <div className="text-[11px] sm:text-sm font-medium font-sans-modern text-zinc-500 mt-1 sm:whitespace-nowrap leading-tight">
                     {metric.label}
                   </div>
                 </div>

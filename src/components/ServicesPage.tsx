@@ -295,7 +295,7 @@ export const ServicesPage: React.FC<ServicesPageProps> = ({
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-8 items-center flex-1 z-10">
             
             {/* Hero Left Content */}
-            <ScrollReveal direction="left" className="lg:col-span-7 xl:col-span-8 space-y-6">
+            <ScrollReveal direction="left" className="lg:col-span-7 xl:col-span-8 space-y-5 sm:space-y-6 min-w-0">
               
               {/* Small Label */}
               <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-orange-50 border border-[#FF6A00]/30 text-[#FF6A00] text-xs font-mono font-semibold tracking-wider uppercase">
@@ -354,8 +354,8 @@ export const ServicesPage: React.FC<ServicesPageProps> = ({
             </ScrollReveal>
 
             {/* Hero Right Visual: Developer Architecture Blueprint Card */}
-            <ScrollReveal direction="right" delay={0.1} className="lg:col-span-5 xl:col-span-4">
-              <div className="relative rounded-2xl bg-zinc-950 text-white p-6 sm:p-7 border border-zinc-800 shadow-[0_20px_50px_rgba(0,0,0,0.25)] overflow-hidden">
+            <ScrollReveal direction="right" delay={0.1} className="lg:col-span-5 xl:col-span-4 min-w-0">
+              <div className="relative rounded-2xl bg-zinc-950 text-white p-4 sm:p-7 border border-zinc-800 shadow-[0_20px_50px_rgba(0,0,0,0.25)] overflow-hidden">
                 {/* Subtle cyber background grid */}
                 <div className="absolute inset-0 bg-radial from-zinc-800/20 to-transparent pointer-events-none" />
 
@@ -370,7 +370,7 @@ export const ServicesPage: React.FC<ServicesPageProps> = ({
                 </div>
 
                 {/* Card Code Blueprint */}
-                <div className="space-y-3 font-mono text-xs text-zinc-300">
+                <div className="space-y-3 font-mono text-xs text-zinc-300 overflow-x-auto">
                   <div className="text-zinc-500">// 𝑬𝒏𝒈𝒊𝒏𝒆𝒆𝒓𝒊𝒏𝒈 𝑷𝒓𝒐𝒇𝒊𝒍𝒆 & 𝑺𝒆𝒓𝒗𝒊𝒄𝒆𝒔</div>
                   <div>
                     <span className="text-[#FF6A00]">𝒄𝒐𝒏𝒔𝒕</span> <span className="text-blue-400">𝒅𝒆𝒗𝒆𝒍𝒐𝒑𝒆𝒓</span> = &#123;

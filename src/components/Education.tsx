@@ -219,7 +219,7 @@ export const Education: React.FC = () => {
                           </div>
                         </div>
 
-                        <div className="flex flex-col items-end text-xs font-mono">
+                        <div className="flex flex-col items-start md:items-end text-xs font-mono">
                           <span className="px-3 py-1 bg-emerald-50/80 border border-emerald-500/30 text-emerald-950 font-semibold flex items-center gap-1.5 rounded-lg shadow-2xs">
                             <BookOpen className="w-3.5 h-3.5 text-emerald-600" />
                             <span>{edu.field}</span>

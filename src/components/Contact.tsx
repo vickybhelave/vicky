@@ -188,7 +188,7 @@ export const Contact: React.FC = () => {
           {/* =========================================================
               LEFT COLUMN: LIGHT MINIMALIST CARD WITH "Contact Me."
               ========================================================= */}
-          <div className="lg:col-span-5 bg-[#EAEAEA] p-4 sm:p-6 lg:p-7 flex flex-col justify-between relative">
+          <div className="lg:col-span-5 bg-[#EAEAEA] p-4 sm:p-6 lg:p-7 flex flex-col justify-between relative min-w-0">
             
             {/* The Main Elevated Light Card */}
             <ScrollReveal direction="up" delay={0.04} className="relative bg-[#D6D6D6] p-4 sm:p-5 lg:p-6 rounded-2xl sm:rounded-3xl border-b-[5px] border-[#FF4500] shadow-2xs">
@@ -202,7 +202,7 @@ export const Contact: React.FC = () => {
               {/* Floating Left Phone Badge */}
               <a
                 href={`tel:${CONTACT_DATA.phones[0]?.raw || '+919272150600'}`}
-                className="absolute -left-3.5 sm:-left-5 top-[18%] -translate-y-1/2 w-9 h-9 sm:w-10 sm:h-10 bg-white rounded-xl shadow-md border border-zinc-300 flex items-center justify-center hover:scale-110 hover:border-[#FF4500] transition-all cursor-pointer group"
+                className="absolute -left-2 sm:-left-4 lg:-left-5 top-[18%] -translate-y-1/2 w-8 h-8 sm:w-10 sm:h-10 bg-white rounded-xl shadow-md border border-zinc-300 flex items-center justify-center hover:scale-110 hover:border-[#FF4500] transition-all cursor-pointer group"
                 title={`Call ${PERSONAL_INFO.name} (${CONTACT_DATA.phones[0]?.number || '+91 9272150600'})`}
               >
                 <Phone className="w-4 h-4 text-[#FF4500] stroke-[2.5] group-hover:rotate-12 transition-transform" />
@@ -623,12 +623,12 @@ export const Contact: React.FC = () => {
             </ScrollReveal>
 
             {/* Quick Status Bar */}
-            <ScrollReveal direction="fade-up-soft" delay={0.2} className="mt-5 pt-3 border-t border-zinc-800/80 flex items-center justify-between text-[11px] font-mono text-zinc-500">
+            <ScrollReveal direction="fade-up-soft" delay={0.2} className="mt-5 pt-3 border-t border-zinc-800/80 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-1.5 text-[11px] font-mono text-zinc-500">
               <div className="flex items-center gap-2">
-                <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" />
+                <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse shrink-0" />
                 <span>{CONTACT_DATA.responseTimeText || 'Inbox Active • Replies in < 24h'}</span>
               </div>
-              <span className="text-zinc-400">{CONTACT_DATA.personalEmail || 'bhelavevicky66@gmail.com'}</span>
+              <span className="text-zinc-400 break-all">{CONTACT_DATA.personalEmail || 'bhelavevicky66@gmail.com'}</span>
             </ScrollReveal>
 
           </div>

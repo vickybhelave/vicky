@@ -36,10 +36,10 @@ export const Footer: React.FC<FooterProps> = ({ onScrollToTop, onOpenAdmin }) =>
               <img src={BRAND_DATA.logoUrl || '/favicon.png?v=2'} alt="VB Logo" className="w-full h-full object-contain" />
             </div>
             <div>
-              <div className="font-sans-modern font-bold text-base tracking-wide text-white">
+              <div className="font-sans-modern font-bold text-base tracking-wide text-white text-center md:text-left">
                 {(PERSONAL_INFO.heroName || PERSONAL_INFO.name).toUpperCase()}
               </div>
-              <div className="text-[10px] sm:text-[11px] font-mono text-zinc-400 whitespace-nowrap">
+              <div className="text-[10px] sm:text-[11px] font-mono text-zinc-400 text-center md:text-left break-words">
                 {FOOTER_DATA.roleSubtitle}
               </div>
             </div>
@@ -159,7 +159,7 @@ export const Footer: React.FC<FooterProps> = ({ onScrollToTop, onOpenAdmin }) =>
 
         </div>
 
-        <ScrollReveal direction="up" delay={0.14} className="w-full mt-8 pt-6 border-t border-zinc-800/80 flex flex-col sm:flex-row items-center justify-between text-[11px] font-mono text-zinc-400 gap-2">
+        <ScrollReveal direction="up" delay={0.14} className="w-full mt-8 pt-6 border-t border-zinc-800/80 flex flex-col sm:flex-row items-center justify-between text-center sm:text-left text-[11px] font-mono text-zinc-400 gap-2">
           <div>
             {FOOTER_DATA.architectureText}
           </div>
