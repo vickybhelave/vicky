@@ -142,11 +142,13 @@ export const Contact: React.FC = () => {
 
     setIsSubmitting(true);
 
-    // Guaranteed minimum loading animation duration (2000ms) so user clearly sees the loading phase
-    const minDelayPromise = new Promise((resolve) => setTimeout(resolve, 2000));
+    const targetEmail = CONTACT_DATA.personalEmail || 'bhelavevicky66@gmail.com';
+    const minDelayPromise = new Promise((resolve) => setTimeout(resolve, 1200));
+    const maxTimeoutPromise = new Promise((resolve) => setTimeout(resolve, 4800));
 
-    const fetchPromise = fetch('https://formsubmit.co/ajax/bhelavevicky66@gmail.com', {
+    const fetchPromise = fetch(`https://formsubmit.co/ajax/${encodeURIComponent(targetEmail)}`, {
       method: 'POST',
+      keepalive: true,
       headers: {
         'Content-Type': 'application/json',
         'Accept': 'application/json'
@@ -161,10 +163,13 @@ export const Contact: React.FC = () => {
         _template: 'table',
         _captcha: 'false'
       })
-    });
+    }).catch(() => null);
 
     try {
-      await Promise.allSettled([fetchPromise, minDelayPromise]);
+      await Promise.race([
+        Promise.allSettled([fetchPromise, minDelayPromise]),
+        maxTimeoutPromise
+      ]);
       sound.playChirp();
       setIsSubmitting(false);
       setShowSuccessModal(true);
