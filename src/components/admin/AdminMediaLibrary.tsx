@@ -88,8 +88,8 @@ export const AdminMediaLibrary: React.FC<AdminMediaLibraryProps> = ({
             </select>
           </div>
           <div className="sm:col-span-2">
-            <label className="w-full px-4 py-3 rounded-xl border-2 border-dashed border-zinc-300 hover:border-[#FF6A00] bg-zinc-50 hover:bg-orange-50/40 flex items-center justify-center gap-2 text-xs font-mono font-bold text-zinc-700 cursor-pointer transition-all">
-              <Upload className="w-4 h-4 text-[#FF6A00]" />
+            <label className="w-full px-4 py-3 rounded-xl border-2 border-dashed border-zinc-300 hover:border-[#FF6A00] bg-zinc-50 hover:bg-orange-50/40 flex items-center justify-center gap-2 text-xs font-mono font-bold text-zinc-700 text-center cursor-pointer transition-all">
+              <Upload className="w-4 h-4 text-[#FF6A00] shrink-0" />
               <span>{isUploading ? 'Uploading assets...' : 'Click to Upload Images (PNG/JPG/WEBP) or PDF Files'}</span>
               <input
                 type="file"

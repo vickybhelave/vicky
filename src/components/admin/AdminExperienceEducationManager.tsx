@@ -77,12 +77,12 @@ export const AdminExperienceEducationManager: React.FC<AdminExperienceEducationM
         title="Experience & Education Manager"
         subtitle="Manage internships, work history, company logos, responsibilities, projects, and academic qualifications."
         action={
-          <div className="flex items-center gap-2">
+          <div className="flex flex-wrap items-center gap-2 w-full sm:w-auto">
             <div className="inline-flex rounded-xl border border-zinc-200 bg-zinc-100 p-1">
               <button
                 type="button"
                 onClick={() => setSubTab('experience')}
-                className={`px-3 py-1 rounded-lg text-xs font-mono font-bold cursor-pointer ${
+                className={`px-2.5 sm:px-3 py-1 rounded-lg text-[11px] sm:text-xs font-mono font-bold cursor-pointer whitespace-nowrap ${
                   subTab === 'experience' ? 'bg-white text-zinc-900 shadow-2xs' : 'text-zinc-500'
                 }`}
               >
@@ -91,7 +91,7 @@ export const AdminExperienceEducationManager: React.FC<AdminExperienceEducationM
               <button
                 type="button"
                 onClick={() => setSubTab('education')}
-                className={`px-3 py-1 rounded-lg text-xs font-mono font-bold cursor-pointer ${
+                className={`px-2.5 sm:px-3 py-1 rounded-lg text-[11px] sm:text-xs font-mono font-bold cursor-pointer whitespace-nowrap ${
                   subTab === 'education' ? 'bg-white text-zinc-900 shadow-2xs' : 'text-zinc-500'
                 }`}
               >
@@ -101,7 +101,7 @@ export const AdminExperienceEducationManager: React.FC<AdminExperienceEducationM
             <button
               type="button"
               onClick={subTab === 'experience' ? addExperience : addEducation}
-              className="px-3.5 py-2 rounded-xl bg-zinc-900 hover:bg-[#FF6A00] text-white text-xs font-mono font-bold uppercase tracking-wider flex items-center gap-1.5 cursor-pointer transition-colors"
+              className="px-3.5 py-2 rounded-xl bg-zinc-900 hover:bg-[#FF6A00] text-white text-xs font-mono font-bold uppercase tracking-wider flex items-center gap-1.5 cursor-pointer transition-colors whitespace-nowrap"
             >
               <Plus className="w-3.5 h-3.5" />
               Add {subTab === 'experience' ? 'Role' : 'Education'}
@@ -115,9 +115,9 @@ export const AdminExperienceEducationManager: React.FC<AdminExperienceEducationM
           {snapshot.experience.map((exp, idx) => (
             <div key={`${exp.company}-${idx}`} className={`${cardCls} space-y-3.5`}>
               <div className="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-zinc-100">
-                <div className="flex items-center gap-2">
-                  <Briefcase className="w-4 h-4 text-[#FF6A00]" />
-                  <span className="text-sm font-bold text-zinc-900">{exp.position} — {exp.company}</span>
+                <div className="flex items-center gap-2 min-w-0">
+                  <Briefcase className="w-4 h-4 text-[#FF6A00] shrink-0" />
+                  <span className="text-sm font-bold text-zinc-900 break-words">{exp.position} — {exp.company}</span>
                 </div>
                 <div className="flex items-center gap-1.5">
                   <button
@@ -279,9 +279,9 @@ export const AdminExperienceEducationManager: React.FC<AdminExperienceEducationM
           {snapshot.education.map((edu, idx) => (
             <div key={`${edu.institution}-${idx}`} className={`${cardCls} space-y-3.5`}>
               <div className="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-zinc-100">
-                <div className="flex items-center gap-2">
-                  <GraduationCap className="w-4 h-4 text-[#FF6A00]" />
-                  <span className="text-sm font-bold text-zinc-900">{edu.degree} — {edu.institution}</span>
+                <div className="flex items-center gap-2 min-w-0">
+                  <GraduationCap className="w-4 h-4 text-[#FF6A00] shrink-0" />
+                  <span className="text-sm font-bold text-zinc-900 break-words">{edu.degree} — {edu.institution}</span>
                 </div>
                 <div className="flex items-center gap-1.5">
                   <button

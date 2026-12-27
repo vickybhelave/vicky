@@ -718,63 +718,76 @@ export function AdminDashboard({ onExitAdmin, onPortfolioUpdated }: AdminDashboa
   };
 
   return (
-    <div className="min-h-screen bg-[#f4f5f8] text-zinc-900 flex flex-col">
+    <div className="min-h-screen bg-[#f4f5f8] text-zinc-900 flex flex-col overflow-x-hidden">
       {/* Sticky Top Control Bar */}
-      <header className="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-zinc-200 px-3 sm:px-5 py-2.5 flex flex-wrap items-center justify-between gap-2.5">
-        <div className="flex items-center gap-2.5">
-          <button
-            type="button"
-            onClick={() => setMobileNavOpen((v) => !v)}
-            className="lg:hidden p-2 rounded-xl border border-zinc-200 text-zinc-700 hover:border-[#FF6A00] cursor-pointer"
-            aria-label="Toggle CMS Menu"
-          >
-            {mobileNavOpen ? <X className="w-4 h-4" /> : <Menu className="w-4 h-4" />}
-          </button>
+      <header className="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-zinc-200 px-3 sm:px-5 py-2.5 flex flex-col gap-2 lg:flex-row lg:items-center lg:justify-between">
+        <div className="flex items-center justify-between gap-2 w-full lg:w-auto">
+          <div className="flex items-center gap-2 min-w-0">
+            <button
+              type="button"
+              onClick={() => setMobileNavOpen((v) => !v)}
+              className="lg:hidden p-2 rounded-xl border border-zinc-200 text-zinc-700 hover:border-[#FF6A00] cursor-pointer shrink-0"
+              aria-label="Toggle CMS Menu"
+            >
+              {mobileNavOpen ? <X className="w-4 h-4" /> : <Menu className="w-4 h-4" />}
+            </button>
 
-          <button
-            type="button"
-            onClick={handleBackToPortfolio}
-            className="px-3 py-1.5 rounded-xl border border-zinc-200 hover:border-[#FF6A00] text-zinc-800 text-xs font-mono font-bold inline-flex items-center gap-1.5 cursor-pointer"
-          >
-            <ArrowLeft className="w-3.5 h-3.5" />
-            Portfolio
-          </button>
+            <button
+              type="button"
+              onClick={handleBackToPortfolio}
+              className="px-2.5 sm:px-3 py-1.5 rounded-xl border border-zinc-200 hover:border-[#FF6A00] text-zinc-800 text-xs font-mono font-bold inline-flex items-center gap-1.5 cursor-pointer shrink-0"
+            >
+              <ArrowLeft className="w-3.5 h-3.5" />
+              <span>Portfolio</span>
+            </button>
 
-          <div className="hidden sm:flex items-center gap-2 pl-1">
-            <span className="text-sm font-black tracking-tight text-zinc-900 font-sans-modern">
-              CMS Studio
-            </span>
-            <span className="text-[10px] font-mono px-2 py-0.5 rounded-full bg-zinc-100 border border-zinc-200 text-zinc-600 uppercase">
-              {storageMode === 'server'
-                ? dbMode === 'mongodb'
-                  ? 'MongoDB'
-                  : 'Server File'
-                : 'Offline Cache'}
-            </span>
-            {storageMode === 'server' && (
-              <span
-                className={`text-[10px] font-mono px-2 py-0.5 rounded-full border uppercase ${
-                  cloudinaryReady
-                    ? 'bg-sky-50 border-sky-200 text-sky-700'
-                    : 'bg-zinc-100 border-zinc-200 text-zinc-500'
-                }`}
-              >
-                {cloudinaryReady ? 'Cloudinary' : 'Local Media'}
+            <div className="flex items-center gap-1.5 sm:gap-2 pl-0.5 min-w-0">
+              <span className="text-xs sm:text-sm font-black tracking-tight text-zinc-900 font-sans-modern truncate">
+                CMS Studio
               </span>
-            )}
-            {dirty ? (
-              <span className="text-[10px] font-mono px-2 py-0.5 rounded-full bg-amber-50 border border-amber-200 text-amber-700 font-bold">
-                Unsaved Draft
+              <span className="hidden md:inline-block text-[10px] font-mono px-2 py-0.5 rounded-full bg-zinc-100 border border-zinc-200 text-zinc-600 uppercase shrink-0">
+                {storageMode === 'server'
+                  ? dbMode === 'mongodb'
+                    ? 'MongoDB'
+                    : 'Server File'
+                  : 'Offline Cache'}
               </span>
-            ) : (
-              <span className="text-[10px] font-mono px-2 py-0.5 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-700 font-bold inline-flex items-center gap-1">
-                <CheckCircle2 className="w-3 h-3" /> Synced
-              </span>
-            )}
+              {storageMode === 'server' && (
+                <span
+                  className={`hidden xl:inline-block text-[10px] font-mono px-2 py-0.5 rounded-full border uppercase shrink-0 ${
+                    cloudinaryReady
+                      ? 'bg-sky-50 border-sky-200 text-sky-700'
+                      : 'bg-zinc-100 border-zinc-200 text-zinc-500'
+                  }`}
+                >
+                  {cloudinaryReady ? 'Cloudinary' : 'Local Media'}
+                </span>
+              )}
+              {dirty ? (
+                <span className="text-[10px] font-mono px-2 py-0.5 rounded-full bg-amber-50 border border-amber-200 text-amber-700 font-bold shrink-0">
+                  Draft
+                </span>
+              ) : (
+                <span className="text-[10px] font-mono px-2 py-0.5 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-700 font-bold inline-flex items-center gap-1 shrink-0">
+                  <CheckCircle2 className="w-3 h-3" />
+                  <span className="hidden sm:inline">Synced</span>
+                </span>
+              )}
+            </div>
           </div>
+
+          <button
+            type="button"
+            onClick={logout}
+            className="lg:hidden p-2 rounded-xl border border-zinc-200 text-zinc-600 hover:text-red-600 hover:border-red-200 cursor-pointer shrink-0"
+            title="Sign Out"
+            aria-label="Sign Out"
+          >
+            <LogOut className="w-4 h-4" />
+          </button>
         </div>
 
-        <div className="flex flex-wrap items-center gap-1.5 sm:gap-2">
+        <div className="flex flex-wrap items-center gap-1.5 sm:gap-2 w-full lg:w-auto lg:justify-end">
           <input
             ref={importInputRef}
             type="file"
@@ -822,43 +835,72 @@ export function AdminDashboard({ onExitAdmin, onPortfolioUpdated }: AdminDashboa
             }`}
           >
             {showPreview ? <Eye className="w-3.5 h-3.5" /> : <EyeOff className="w-3.5 h-3.5" />}
-            Preview
+            <span>Preview</span>
           </button>
 
           <button
             type="button"
             onClick={saveDraft}
             disabled={isBusy}
-            className="px-3 py-1.5 rounded-xl border border-zinc-300 bg-white hover:border-zinc-900 text-zinc-900 text-[11px] font-mono font-bold inline-flex items-center gap-1 cursor-pointer disabled:opacity-50"
+            className="flex-1 sm:flex-initial justify-center px-2.5 sm:px-3 py-1.5 rounded-xl border border-zinc-300 bg-white hover:border-zinc-900 text-zinc-900 text-[11px] font-mono font-bold inline-flex items-center gap-1 cursor-pointer disabled:opacity-50 whitespace-nowrap"
           >
             <Save className="w-3.5 h-3.5" />
-            Save Draft
+            <span>Save Draft</span>
           </button>
 
           <button
             type="button"
             onClick={publishLive}
             disabled={isBusy}
-            className="px-3.5 py-1.5 rounded-xl bg-[#FF6A00] hover:bg-orange-600 text-white text-[11px] font-mono font-bold inline-flex items-center gap-1.5 shadow-xs cursor-pointer disabled:opacity-50"
+            className="flex-1 sm:flex-initial justify-center px-3 sm:px-3.5 py-1.5 rounded-xl bg-[#FF6A00] hover:bg-orange-600 text-white text-[11px] font-mono font-bold inline-flex items-center gap-1.5 shadow-xs cursor-pointer disabled:opacity-50 whitespace-nowrap"
           >
             <UploadCloud className="w-3.5 h-3.5" />
-            {isBusy ? 'Working...' : 'Publish Live'}
+            <span>{isBusy ? 'Working...' : 'Publish Live'}</span>
           </button>
 
           <button
             type="button"
             onClick={logout}
-            className="p-1.5 rounded-xl border border-zinc-200 text-zinc-600 hover:text-red-600 hover:border-red-200 cursor-pointer"
+            className="hidden lg:inline-flex p-1.5 rounded-xl border border-zinc-200 text-zinc-600 hover:text-red-600 hover:border-red-200 cursor-pointer"
             title="Sign Out"
           >
             <LogOut className="w-4 h-4" />
           </button>
         </div>
+
+        {/* Mobile / Tablet Quick Section Tabs */}
+        <nav
+          aria-label="CMS Quick Tabs"
+          className="flex lg:hidden items-center gap-1.5 overflow-x-auto pb-0.5 pt-0.5 no-scrollbar"
+        >
+          {SIDEBAR_TABS.map((tab) => {
+            const Icon = tab.icon;
+            const isActive = activeTab === tab.id;
+            return (
+              <button
+                key={tab.id}
+                type="button"
+                onClick={() => {
+                  setActiveTab(tab.id);
+                  setMobileNavOpen(false);
+                }}
+                className={`px-2.5 py-1.5 rounded-xl text-[11px] font-semibold inline-flex items-center gap-1.5 shrink-0 transition-colors cursor-pointer ${
+                  isActive
+                    ? 'bg-zinc-900 text-white shadow-2xs'
+                    : 'bg-zinc-100 text-zinc-700 hover:bg-zinc-200'
+                }`}
+              >
+                <Icon className={`w-3.5 h-3.5 ${isActive ? 'text-[#FF6A00]' : 'text-zinc-500'}`} />
+                <span className="whitespace-nowrap">{tab.label}</span>
+              </button>
+            );
+          })}
+        </nav>
       </header>
 
       {/* Main Split Body */}
       <div className="flex-1 flex flex-col lg:flex-row relative">
-        {/* Sidebar Navigation */}
+        {/* Sidebar Navigation (Full List on Desktop + Hamburger Drawer on Mobile/Tablet) */}
         <aside
           className={`${
             mobileNavOpen ? 'block' : 'hidden'
@@ -889,7 +931,7 @@ export function AdminDashboard({ onExitAdmin, onPortfolioUpdated }: AdminDashboa
 
           {status && (
             <div
-              className={`mt-4 p-3 rounded-xl border text-[11px] font-mono break-words ${
+              className={`hidden lg:block mt-4 p-3 rounded-xl border text-[11px] font-mono break-words ${
                 statusType === 'error'
                   ? 'bg-red-50 border-red-200 text-red-700'
                   : statusType === 'success'
@@ -903,7 +945,28 @@ export function AdminDashboard({ onExitAdmin, onPortfolioUpdated }: AdminDashboa
         </aside>
 
         {/* Active Editor Workspace */}
-        <main className="flex-1 min-w-0 p-4 sm:p-6 space-y-6">
+        <main className="flex-1 min-w-0 p-3 sm:p-5 lg:p-6 space-y-5 sm:space-y-6">
+          {status && (
+            <div
+              className={`lg:hidden px-3.5 py-2.5 rounded-xl border text-[11px] font-mono flex items-center justify-between gap-2 break-words ${
+                statusType === 'error'
+                  ? 'bg-red-50 border-red-200 text-red-700'
+                  : statusType === 'success'
+                    ? 'bg-emerald-50 border-emerald-200 text-emerald-700'
+                    : 'bg-white border-zinc-200 text-zinc-700'
+              }`}
+            >
+              <span>{status}</span>
+              <button
+                type="button"
+                onClick={() => setStatus('')}
+                className="p-0.5 rounded hover:bg-black/5 cursor-pointer shrink-0"
+                aria-label="Dismiss status"
+              >
+                <X className="w-3.5 h-3.5" />
+              </button>
+            </div>
+          )}
           {activeTab === 'overview' && (
             <AdminOverview
               snapshot={snapshot}
@@ -997,16 +1060,16 @@ export function AdminDashboard({ onExitAdmin, onPortfolioUpdated }: AdminDashboa
 
           {/* Live Portfolio Preview Frame */}
           {showPreview && (
-            <section className="bg-white rounded-3xl border border-zinc-200 shadow-sm overflow-hidden">
-              <div className="px-4 py-3 border-b border-zinc-200 bg-zinc-50 flex flex-wrap items-center justify-between gap-2">
+            <section className="bg-white rounded-2xl sm:rounded-3xl border border-zinc-200 shadow-sm overflow-hidden">
+              <div className="px-3 sm:px-4 py-3 border-b border-zinc-200 bg-zinc-50 flex flex-wrap items-center justify-between gap-2">
                 <div className="flex items-center gap-2">
-                  <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
-                  <span className="text-xs font-mono font-bold uppercase tracking-wider text-zinc-700">
+                  <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse shrink-0" />
+                  <span className="text-[11px] sm:text-xs font-mono font-bold uppercase tracking-wider text-zinc-700">
                     Live Interactive Preview
                   </span>
                 </div>
 
-                <div className="flex items-center gap-2">
+                <div className="flex flex-wrap items-center gap-2">
                   <div className="inline-flex rounded-xl border border-zinc-200 bg-white p-0.5">
                     {(['home', 'services'] as const).map((view) => (
                       <button
@@ -1046,9 +1109,9 @@ export function AdminDashboard({ onExitAdmin, onPortfolioUpdated }: AdminDashboa
                 </div>
               </div>
 
-              <div className="p-3 sm:p-4 bg-zinc-200/70 overflow-x-auto">
+              <div className="p-2 sm:p-4 bg-zinc-200/70 overflow-x-auto">
                 <div
-                  className={`mx-auto transition-all duration-300 rounded-2xl overflow-hidden shadow-lg border border-zinc-300 bg-[#ebedf2] cms-portfolio-shell ${previewWidthClass}`}
+                  className={`mx-auto transition-all duration-300 rounded-xl sm:rounded-2xl overflow-hidden overflow-x-hidden shadow-lg border border-zinc-300 bg-[#ebedf2] cms-portfolio-shell ${previewWidthClass}`}
                 >
                   <Navbar
                     embedded

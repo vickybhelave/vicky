@@ -55,7 +55,7 @@ export const AdminThemeCustomizer: React.FC<CmsEditorProps> = ({ snapshot, onCha
 
       {/* Theme Mode & Color Palette */}
       <div className={`${cardCls} space-y-4`}>
-        <div className="flex items-center justify-between">
+        <div className="flex flex-wrap items-center justify-between gap-2">
           <div className="flex items-center gap-2">
             <Palette className="w-4 h-4 text-[#FF6A00]" />
             <h3 className="text-sm font-bold text-zinc-900">Color Mode & Palette</h3>
@@ -267,15 +267,15 @@ export const AdminThemeCustomizer: React.FC<CmsEditorProps> = ({ snapshot, onCha
               return (
                 <div
                   key={key}
-                  className="flex items-center justify-between px-3 py-2.5 rounded-xl border border-zinc-200 bg-zinc-50/70"
+                  className="flex flex-wrap sm:flex-nowrap items-center justify-between gap-2 px-3 py-2.5 rounded-xl border border-zinc-200 bg-zinc-50/70"
                 >
-                  <div className="flex items-center gap-2.5">
-                    <span className="font-mono text-xs font-bold text-[#FF6A00]">0{idx + 1}</span>
-                    <span className="text-xs sm:text-sm font-bold text-zinc-900">
+                  <div className="flex items-center gap-2.5 min-w-0">
+                    <span className="font-mono text-xs font-bold text-[#FF6A00] shrink-0">0{idx + 1}</span>
+                    <span className="text-xs sm:text-sm font-bold text-zinc-900 truncate">
                       {SECTION_LABELS[key] || key}
                     </span>
                   </div>
-                  <div className="flex items-center gap-1.5">
+                  <div className="flex items-center gap-1.5 shrink-0">
                     <button
                       type="button"
                       onClick={() =>

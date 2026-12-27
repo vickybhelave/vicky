@@ -98,9 +98,10 @@ export const AdminCertificatesManager: React.FC<AdminCertificatesManagerProps> =
         </div>
       ) : (
         <div className="grid grid-cols-1 xl:grid-cols-12 gap-4">
-          <div className={`${cardCls} xl:col-span-4 space-y-2 h-fit`}>
-            <div className="text-[11px] font-mono font-bold uppercase tracking-wider text-zinc-500 mb-2">
-              All Certificates ({certs.length})
+          <div className={`${cardCls} xl:col-span-4 space-y-2 h-fit max-h-72 xl:max-h-none overflow-y-auto`}>
+            <div className="flex items-center justify-between text-[11px] font-mono font-bold uppercase tracking-wider text-zinc-500 mb-2">
+              <span>All Certificates ({certs.length})</span>
+              <span className="xl:hidden text-[10px] text-[#FF6A00]">Tap to edit ↓</span>
             </div>
             {certs.map((cert, idx) => (
               <div
@@ -163,8 +164,8 @@ export const AdminCertificatesManager: React.FC<AdminCertificatesManagerProps> =
 
           {current && (
             <div className={`${cardCls} xl:col-span-8 space-y-4`}>
-              <div className="flex items-center justify-between pb-3 border-b border-zinc-100">
-                <div className="text-sm font-bold text-zinc-900">
+              <div className="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-zinc-100">
+                <div className="text-sm font-bold text-zinc-900 min-w-0 break-words">
                   Editing: <span className="text-[#FF6A00]">{current.title}</span>
                 </div>
                 <button

@@ -92,7 +92,7 @@ export const AdminContentManager: React.FC<AdminContentManagerProps> = ({
   };
 
   if (section === 'hero') {
-    const previewWidth = Math.min(280, Math.max(180, width));
+    const previewWidth = Math.min(260, Math.max(180, width));
 
     return (
       <div className="space-y-5">
@@ -114,19 +114,19 @@ export const AdminContentManager: React.FC<AdminContentManagerProps> = ({
         <div className="grid grid-cols-1 xl:grid-cols-12 gap-4">
           {/* Interactive Portrait Editor */}
           <div className={`${cardCls} xl:col-span-5 space-y-3.5`}>
-            <div className="flex items-center justify-between">
+            <div className="flex flex-wrap items-center justify-between gap-1.5">
               <h3 className="text-sm font-bold text-zinc-900">Portrait Preview & Drag</h3>
               <span className="text-[10px] font-mono text-zinc-500">
                 X:{posX}% Y:{posY}% • {zoom.toFixed(2)}x
               </span>
             </div>
 
-            <div className="flex justify-center p-4 rounded-2xl bg-zinc-100 border border-zinc-200 overflow-hidden">
+            <div className="flex justify-center p-3 sm:p-4 rounded-2xl bg-zinc-100 border border-zinc-200 overflow-hidden">
               <div
                 onPointerDown={handleHeroDragStart}
                 onPointerMove={handleHeroDragMove}
                 onPointerUp={handleHeroDragEnd}
-                className="relative overflow-hidden cursor-grab active:cursor-grabbing border-2 border-[#FF6A00]/40 shadow-lg select-none bg-white"
+                className="relative overflow-hidden cursor-grab active:cursor-grabbing border-2 border-[#FF6A00]/40 shadow-lg select-none touch-none bg-white max-w-full"
                 style={{
                   width: previewWidth,
                   aspectRatio: isCircle ? '1 / 1' : aspect === 'custom' ? undefined : getAspectRatioValue(aspect),
@@ -161,7 +161,7 @@ export const AdminContentManager: React.FC<AdminContentManagerProps> = ({
 
             <div>
               <label className={labelCls}>Frame Shape</label>
-              <div className="grid grid-cols-3 gap-2">
+              <div className="grid grid-cols-3 gap-1.5 sm:gap-2">
                 <button
                   type="button"
                   onClick={() =>
@@ -171,7 +171,7 @@ export const AdminContentManager: React.FC<AdminContentManagerProps> = ({
                       portraitRadius: 9999,
                     })
                   }
-                  className={`px-2.5 py-2 rounded-xl border text-[11px] font-mono font-bold cursor-pointer transition-all ${
+                  className={`px-2 sm:px-2.5 py-2 rounded-xl border text-[10px] sm:text-[11px] font-mono font-bold cursor-pointer transition-all ${
                     isCircle
                       ? 'bg-[#FF6A00] border-[#FF6A00] text-white shadow-xs'
                       : 'bg-white border-zinc-200 text-zinc-700 hover:border-[#FF6A00]'
@@ -188,7 +188,7 @@ export const AdminContentManager: React.FC<AdminContentManagerProps> = ({
                       portraitRadius: radius >= 999 ? 20 : radius,
                     })
                   }
-                  className={`px-2.5 py-2 rounded-xl border text-[11px] font-mono font-bold cursor-pointer transition-all ${
+                  className={`px-2 sm:px-2.5 py-2 rounded-xl border text-[10px] sm:text-[11px] font-mono font-bold cursor-pointer transition-all ${
                     !isCircle && shape === 'rounded'
                       ? 'bg-zinc-900 border-zinc-900 text-white shadow-xs'
                       : 'bg-white border-zinc-200 text-zinc-700 hover:border-[#FF6A00]'
@@ -204,7 +204,7 @@ export const AdminContentManager: React.FC<AdminContentManagerProps> = ({
                       portraitRadius: 0,
                     })
                   }
-                  className={`px-2.5 py-2 rounded-xl border text-[11px] font-mono font-bold cursor-pointer transition-all ${
+                  className={`px-2 sm:px-2.5 py-2 rounded-xl border text-[10px] sm:text-[11px] font-mono font-bold cursor-pointer transition-all ${
                     !isCircle && shape === 'square'
                       ? 'bg-zinc-900 border-zinc-900 text-white shadow-xs'
                       : 'bg-white border-zinc-200 text-zinc-700 hover:border-[#FF6A00]'
@@ -215,7 +215,7 @@ export const AdminContentManager: React.FC<AdminContentManagerProps> = ({
               </div>
             </div>
 
-            <div className="grid grid-cols-2 gap-2.5 pt-1">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1">
               <div>
                 <label className={labelCls}>Aspect Ratio</label>
                 <select
@@ -496,7 +496,7 @@ export const AdminContentManager: React.FC<AdminContentManagerProps> = ({
               </div>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
                 {heroMetrics.map((m, idx) => (
-                  <div key={`${m.id}-${idx}`} className="p-2.5 rounded-xl border border-zinc-200 bg-zinc-50 flex items-center gap-2">
+                  <div key={`${m.id}-${idx}`} className="p-2.5 rounded-xl border border-zinc-200 bg-zinc-50 flex flex-wrap sm:flex-nowrap items-center gap-2">
                     <input
                       value={m.value}
                       onChange={(e) =>
@@ -507,7 +507,7 @@ export const AdminContentManager: React.FC<AdminContentManagerProps> = ({
                           ),
                         }))
                       }
-                      className={`${inputCls} w-20 font-bold`}
+                      className={`${inputCls} w-20 shrink-0 font-bold`}
                       placeholder="Value"
                     />
                     <input
@@ -520,7 +520,7 @@ export const AdminContentManager: React.FC<AdminContentManagerProps> = ({
                           ),
                         }))
                       }
-                      className={inputCls}
+                      className={`${inputCls} flex-1 min-w-0`}
                       placeholder="Label"
                     />
                     <button
@@ -531,7 +531,7 @@ export const AdminContentManager: React.FC<AdminContentManagerProps> = ({
                           heroMetrics: (prev.heroMetrics || []).filter((_, i) => i !== idx),
                         }))
                       }
-                      className="p-1.5 text-red-500 hover:bg-red-50 rounded-lg cursor-pointer"
+                      className="p-1.5 text-red-500 hover:bg-red-50 rounded-lg cursor-pointer shrink-0"
                     >
                       <Trash2 className="w-3.5 h-3.5" />
                     </button>
@@ -645,7 +645,7 @@ export const AdminContentManager: React.FC<AdminContentManagerProps> = ({
               </button>
             </div>
             {about.paragraphs.map((para, idx) => (
-              <div key={idx} className="flex gap-2">
+              <div key={idx} className="flex gap-2 items-start">
                 <textarea
                   rows={3}
                   value={para}
@@ -654,14 +654,14 @@ export const AdminContentManager: React.FC<AdminContentManagerProps> = ({
                       paragraphs: about.paragraphs.map((p, i) => (i === idx ? e.target.value : p)),
                     })
                   }
-                  className={inputCls}
+                  className={`${inputCls} flex-1 min-w-0`}
                 />
                 <button
                   type="button"
                   onClick={() =>
                     updateAbout({ paragraphs: about.paragraphs.filter((_, i) => i !== idx) })
                   }
-                  className="p-2 h-fit rounded-xl border border-red-200 text-red-500 hover:bg-red-50 cursor-pointer"
+                  className="p-2 h-fit rounded-xl border border-red-200 text-red-500 hover:bg-red-50 cursor-pointer shrink-0"
                 >
                   <Trash2 className="w-4 h-4" />
                 </button>
@@ -897,7 +897,7 @@ export const AdminContentManager: React.FC<AdminContentManagerProps> = ({
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
           <div className={`${cardCls} space-y-3`}>
             <h3 className="text-sm font-bold text-zinc-900">Brand & Navbar Items</h3>
-            <div className="grid grid-cols-2 gap-2.5">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
               <div>
                 <label className={labelCls}>Brand Primary Word</label>
                 <input
@@ -944,7 +944,7 @@ export const AdminContentManager: React.FC<AdminContentManagerProps> = ({
             </div>
             <div className="space-y-2 pt-1">
               {snapshot.navigation.map((nav, idx) => (
-                <div key={`${nav.id}-${idx}`} className="flex items-center gap-2 p-2 rounded-xl bg-zinc-50 border border-zinc-200">
+                <div key={`${nav.id}-${idx}`} className="flex flex-wrap sm:flex-nowrap items-center gap-2 p-2 rounded-xl bg-zinc-50 border border-zinc-200">
                   <input
                     value={nav.label}
                     onChange={(e) =>
@@ -953,52 +953,54 @@ export const AdminContentManager: React.FC<AdminContentManagerProps> = ({
                         navigation: prev.navigation.map((n, i) => (i === idx ? { ...n, label: e.target.value } : n)),
                       }))
                     }
-                    className={inputCls}
+                    className={`${inputCls} flex-1 min-w-[140px]`}
                   />
-                  <button
-                    type="button"
-                    onClick={() =>
-                      onChange((prev) => ({
-                        ...prev,
-                        navigation: prev.navigation.map((n, i) =>
-                          i === idx ? { ...n, visible: n.visible === false } : n
-                        ),
-                      }))
-                    }
-                    className={`p-2 rounded-lg border cursor-pointer ${
-                      nav.visible !== false
-                        ? 'bg-emerald-50 border-emerald-200 text-emerald-700'
-                        : 'bg-zinc-200 text-zinc-600 border-zinc-300'
-                    }`}
-                  >
-                    {nav.visible !== false ? <Eye className="w-3.5 h-3.5" /> : <EyeOff className="w-3.5 h-3.5" />}
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() =>
-                      onChange((prev) => ({
-                        ...prev,
-                        navigation: moveArrayItem(prev.navigation, idx, idx - 1),
-                      }))
-                    }
-                    disabled={idx === 0}
-                    className="p-2 rounded-lg border border-zinc-200 bg-white disabled:opacity-30 cursor-pointer"
-                  >
-                    <ArrowUp className="w-3 h-3" />
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() =>
-                      onChange((prev) => ({
-                        ...prev,
-                        navigation: moveArrayItem(prev.navigation, idx, idx + 1),
-                      }))
-                    }
-                    disabled={idx === snapshot.navigation.length - 1}
-                    className="p-2 rounded-lg border border-zinc-200 bg-white disabled:opacity-30 cursor-pointer"
-                  >
-                    <ArrowDown className="w-3 h-3" />
-                  </button>
+                  <div className="flex items-center gap-1.5 shrink-0">
+                    <button
+                      type="button"
+                      onClick={() =>
+                        onChange((prev) => ({
+                          ...prev,
+                          navigation: prev.navigation.map((n, i) =>
+                            i === idx ? { ...n, visible: n.visible === false } : n
+                          ),
+                        }))
+                      }
+                      className={`p-2 rounded-lg border cursor-pointer ${
+                        nav.visible !== false
+                          ? 'bg-emerald-50 border-emerald-200 text-emerald-700'
+                          : 'bg-zinc-200 text-zinc-600 border-zinc-300'
+                      }`}
+                    >
+                      {nav.visible !== false ? <Eye className="w-3.5 h-3.5" /> : <EyeOff className="w-3.5 h-3.5" />}
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() =>
+                        onChange((prev) => ({
+                          ...prev,
+                          navigation: moveArrayItem(prev.navigation, idx, idx - 1),
+                        }))
+                      }
+                      disabled={idx === 0}
+                      className="p-2 rounded-lg border border-zinc-200 bg-white disabled:opacity-30 cursor-pointer"
+                    >
+                      <ArrowUp className="w-3 h-3" />
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() =>
+                        onChange((prev) => ({
+                          ...prev,
+                          navigation: moveArrayItem(prev.navigation, idx, idx + 1),
+                        }))
+                      }
+                      disabled={idx === snapshot.navigation.length - 1}
+                      className="p-2 rounded-lg border border-zinc-200 bg-white disabled:opacity-30 cursor-pointer"
+                    >
+                      <ArrowDown className="w-3 h-3" />
+                    </button>
+                  </div>
                 </div>
               ))}
             </div>
@@ -1010,7 +1012,7 @@ export const AdminContentManager: React.FC<AdminContentManagerProps> = ({
               <label className={labelCls}>Role Subtitle</label>
               <input value={footer.roleSubtitle} onChange={(e) => updateFooter({ roleSubtitle: e.target.value })} className={inputCls} />
             </div>
-            <div className="grid grid-cols-2 gap-2.5">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
               <div>
                 <label className={labelCls}>Status Text</label>
                 <input value={footer.statusText} onChange={(e) => updateFooter({ statusText: e.target.value })} className={inputCls} />
@@ -1024,7 +1026,7 @@ export const AdminContentManager: React.FC<AdminContentManagerProps> = ({
               <label className={labelCls}>Availability Notice</label>
               <input value={footer.availabilityText} onChange={(e) => updateFooter({ availabilityText: e.target.value })} className={inputCls} />
             </div>
-            <div className="grid grid-cols-2 gap-2.5">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
               <div>
                 <label className={labelCls}>Copyright Owner</label>
                 <input value={footer.copyrightName} onChange={(e) => updateFooter({ copyrightName: e.target.value })} className={inputCls} />

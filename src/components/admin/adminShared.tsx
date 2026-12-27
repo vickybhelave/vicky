@@ -15,13 +15,13 @@ export type AdminTabId =
   | 'security';
 
 export const inputCls =
-  'w-full px-3 py-2 text-xs sm:text-sm rounded-xl border border-zinc-200 bg-zinc-50/70 text-zinc-900 placeholder-zinc-400 focus:outline-none focus:bg-white focus:border-[#FF6A00] focus:ring-2 focus:ring-[#FF6A00]/15 transition-all';
+  'w-full min-w-0 px-3 py-2 text-sm rounded-xl border border-zinc-200 bg-zinc-50/70 text-zinc-900 placeholder-zinc-400 focus:outline-none focus:bg-white focus:border-[#FF6A00] focus:ring-2 focus:ring-[#FF6A00]/15 transition-all';
 
 export const labelCls =
   'block text-[11px] font-mono font-bold uppercase tracking-wider text-zinc-600 mb-1.5';
 
 export const cardCls =
-  'bg-white rounded-2xl border border-zinc-200/90 shadow-2xs p-4 sm:p-5';
+  'bg-white rounded-2xl border border-zinc-200/90 shadow-2xs p-3.5 sm:p-5';
 
 export const moveArrayItem = <T,>(arr: T[], from: number, to: number): T[] => {
   if (to < 0 || to >= arr.length || from === to) return arr;
@@ -43,13 +43,17 @@ export const AdminSectionHeader: React.FC<AdminSectionHeaderProps> = ({
   action,
 }) => (
   <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 border-b border-zinc-200">
-    <div>
-      <h2 className="text-lg sm:text-xl font-black text-zinc-900 tracking-tight font-sans-modern">
+    <div className="min-w-0">
+      <h2 className="text-lg sm:text-xl font-black text-zinc-900 tracking-tight font-sans-modern break-words">
         {title}
       </h2>
-      <p className="text-xs text-zinc-500 mt-0.5">{subtitle}</p>
+      <p className="text-xs text-zinc-500 mt-0.5 break-words">{subtitle}</p>
     </div>
-    {action && <div className="flex items-center gap-2 shrink-0">{action}</div>}
+    {action && (
+      <div className="flex flex-wrap items-center gap-2 w-full sm:w-auto sm:justify-end shrink-0">
+        {action}
+      </div>
+    )}
   </div>
 );
 

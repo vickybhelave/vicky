@@ -119,9 +119,10 @@ export const AdminProjectsManager: React.FC<AdminProjectsManagerProps> = ({
       ) : (
         <div className="grid grid-cols-1 xl:grid-cols-12 gap-4">
           {/* Project List */}
-          <div className={`${cardCls} xl:col-span-4 space-y-2 h-fit`}>
-            <div className="text-[11px] font-mono font-bold uppercase tracking-wider text-zinc-500 mb-2">
-              All Projects ({projects.length})
+          <div className={`${cardCls} xl:col-span-4 space-y-2 h-fit max-h-72 xl:max-h-none overflow-y-auto`}>
+            <div className="flex items-center justify-between text-[11px] font-mono font-bold uppercase tracking-wider text-zinc-500 mb-2">
+              <span>All Projects ({projects.length})</span>
+              <span className="xl:hidden text-[10px] text-[#FF6A00]">Tap to edit ↓</span>
             </div>
             {projects.map((proj, idx) => {
               const isSelected = idx === safeIndex;
@@ -199,10 +200,10 @@ export const AdminProjectsManager: React.FC<AdminProjectsManagerProps> = ({
           {current && (
             <div className={`${cardCls} xl:col-span-8 space-y-4`}>
               <div className="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-zinc-100">
-                <div className="text-sm font-bold text-zinc-900">
+                <div className="text-sm font-bold text-zinc-900 min-w-0 break-words">
                   Editing: <span className="text-[#FF6A00]">{current.title}</span>
                 </div>
-                <div className="flex items-center gap-2">
+                <div className="flex flex-wrap items-center gap-2">
                   <button
                     type="button"
                     onClick={() => updateProject(safeIndex, { featured: !current.featured })}
