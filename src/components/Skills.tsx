@@ -163,13 +163,6 @@ export const Skills: React.FC = () => {
   const skillCards: SkillCardItem[] = CMS_SKILLS.filter((s) => s.visible !== false).map((skill) => ({
     id: skill.id,
     name: skill.name,
-    renderTitle:
-      skill.name === 'Tailwind CSS' ? (
-        <div className="text-center leading-tight">
-          <div className="font-sans-modern font-semibold sm:font-bold text-zinc-800 text-sm sm:text-base tracking-tight">𝑻𝒂𝒊𝒍𝒘𝒊𝒏𝒅</div>
-          <div className="font-sans-modern font-semibold sm:font-bold text-zinc-800 text-sm sm:text-base tracking-tight">𝑪𝑺𝑺</div>
-        </div>
-      ) : undefined,
     category: skill.category === 'TOOLS_DEPLOYMENT' ? 'tools' : 'fullstack',
     categoryLabel: skill.category === 'TOOLS_DEPLOYMENT' ? 'Tools & Deployment' : 'Full Stack',
     renderIcon: () => renderDynamicSkillIcon(skill.iconName, skill.color)
@@ -311,26 +304,23 @@ export const Skills: React.FC = () => {
                         whileInView: 'visible',
                         viewport: { once: true, amount: 0.1, margin: '0px 0px -40px 0px' }
                       })}
-                  className="group relative bg-white rounded-2xl px-3.5 sm:px-6 py-4 sm:py-5 min-h-[72px] sm:min-h-[92px] shadow-[0_10px_25px_-4px_rgba(0,0,0,0.06),0_4px_10px_-2px_rgba(0,0,0,0.04)] hover:shadow-[0_18px_36px_-6px_rgba(0,0,0,0.12),0_6px_14px_rgba(0,0,0,0.06)] border border-zinc-100/80 hover:border-zinc-200/90 transition-all duration-300 hover:-translate-y-1.5 flex items-center gap-2 sm:gap-0 cursor-pointer select-none min-w-0"
+                  className="group relative bg-white rounded-2xl px-4 sm:px-6 py-4 sm:py-5 min-h-[72px] sm:min-h-[92px] shadow-[0_10px_25px_-4px_rgba(0,0,0,0.06),0_4px_10px_-2px_rgba(0,0,0,0.04)] hover:shadow-[0_18px_36px_-6px_rgba(0,0,0,0.12),0_6px_14px_rgba(0,0,0,0.06)] border border-zinc-100/80 hover:border-zinc-200/90 transition-all duration-300 hover:-translate-y-1.5 flex items-center justify-center gap-3 sm:gap-3.5 text-center cursor-pointer select-none min-w-0"
                 >
-                {/* Left Side: Brand Icon */}
-                <div className="w-9 sm:w-12 flex items-center justify-start group-hover:scale-105 transition-transform duration-300 shrink-0">
+                {/* Centered Brand Icon */}
+                <div className="flex items-center justify-center group-hover:scale-105 transition-transform duration-300 shrink-0">
                   {item.renderIcon()}
                 </div>
 
-                {/* Center: Skill Title in exact optical center */}
-                <div className="flex-1 min-w-0 text-left sm:text-center px-1">
+                {/* Centered Skill Title */}
+                <div className="min-w-0 text-center">
                   {item.renderTitle ? (
                     item.renderTitle
                   ) : (
-                    <span className="font-sans-modern font-semibold sm:font-bold text-zinc-800 group-hover:text-black text-xs sm:text-base tracking-tight transition-colors truncate block sm:inline">
+                    <span className="font-sans-modern font-semibold sm:font-bold text-zinc-800 group-hover:text-black text-sm sm:text-base tracking-tight transition-colors truncate block">
                       {item.name}
                     </span>
                   )}
                 </div>
-
-                {/* Right Side: Symmetry balance spacer */}
-                <div className="hidden sm:block sm:w-12 shrink-0 pointer-events-none" aria-hidden="true" />
               </motion.div>
               );
             })}
