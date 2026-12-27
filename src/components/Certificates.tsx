@@ -195,6 +195,23 @@ export const Certificates: React.FC = () => {
                       
                       {/* Visual Certificate Preview */}
                       <div className={`lg:col-span-5 xl:col-span-5 relative min-w-0 ${isReversed ? 'lg:order-2' : 'lg:order-1'}`}>
+                        {/* Title with Index & Issuer (Shown above image on mobile/tablet) */}
+                        <div className="lg:hidden space-y-1.5 mb-3.5">
+                          <div className="flex items-center gap-2.5 flex-wrap">
+                            <span className="text-2xl font-black font-sans-modern text-[#FF6A00]">
+                              0{idx + 1}
+                            </span>
+                            <h3 className="text-xl font-sans-modern font-bold text-zinc-900 group-hover:text-[#FF6A00] transition-colors">
+                              {cert.title}
+                            </h3>
+                          </div>
+
+                          <div className="text-xs font-sans-modern font-semibold text-zinc-700 flex items-center gap-1.5 flex-wrap">
+                            <span className="text-zinc-500 font-mono text-xs uppercase">𝑰𝑺𝑺𝑼𝑬𝑫 𝑩𝒀:</span>
+                            <span className="text-zinc-900 font-bold">{cert.issuer}</span>
+                          </div>
+                        </div>
+
                         <ImageReveal delay={0.1}>
                         <div 
                           onClick={() => handleOpenLightbox(cert)}
@@ -223,8 +240,8 @@ export const Certificates: React.FC = () => {
 
                       {/* Certificate Information & Details */}
                       <div className={`lg:col-span-7 xl:col-span-7 space-y-4 min-w-0 ${isReversed ? 'lg:order-1' : 'lg:order-2'}`}>
-                        {/* Title with Index & Issuer */}
-                        <div className="space-y-1.5">
+                        {/* Title with Index & Issuer (Desktop 2-column view) */}
+                        <div className="hidden lg:block space-y-1.5">
                           <div className="flex items-center gap-2.5 flex-wrap">
                             <span className="text-2xl sm:text-3xl font-black font-sans-modern text-[#FF6A00]">
                               0{idx + 1}
