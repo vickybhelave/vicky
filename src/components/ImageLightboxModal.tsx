@@ -1,10 +1,9 @@
 import React, { useEffect } from 'react';
+import { createPortal } from 'react-dom';
 import { 
   X, 
   ChevronLeft, 
-  ChevronRight, 
-  ExternalLink, 
-  Maximize2 
+  ChevronRight 
 } from 'lucide-react';
 
 interface ImageLightboxModalProps {
@@ -59,22 +58,26 @@ export const ImageLightboxModal: React.FC<ImageLightboxModalProps> = ({
     onSelectIndex((currentIndex + 1) % images.length);
   };
 
-  return (
+  const modalContent = (
     <div 
-      className="fixed inset-0 z-[100] flex flex-col items-center justify-between bg-black/95 backdrop-blur-xl p-3 sm:p-5 transition-all duration-300 animate-fadeIn cursor-zoom-out select-none"
+      className="fixed inset-0 z-[9999] flex flex-col items-center justify-between bg-black/95 backdrop-blur-xl p-3 sm:p-5 transition-all duration-300 animate-fadeIn cursor-zoom-out select-none"
       onClick={onClose}
+      role="dialog"
+      aria-modal="true"
+      aria-label={`${title} image preview`}
     >
       {/* Prominent Floating CUT / Close ('X') Button in Top-Right Corner */}
       <button
+        type="button"
         onClick={(e) => {
           e.stopPropagation();
           onClose();
         }}
-        className="fixed top-3 right-3 sm:top-5 sm:right-6 z-[120] flex items-center gap-2 px-3.5 py-2 bg-zinc-900/95 hover:bg-[#FF4500] text-white hover:text-black border-2 border-zinc-600 hover:border-[#FF4500] rounded-full shadow-[0_4px_25px_rgba(0,0,0,0.8)] transition-all duration-200 cursor-pointer group hover:scale-105 active:scale-95"
+        className="fixed top-3 right-3 sm:top-5 sm:right-6 z-[10020] flex items-center gap-2 px-3 sm:px-3.5 py-2 bg-zinc-900/95 hover:bg-[#FF4500] text-white hover:text-black border-2 border-zinc-600 hover:border-[#FF4500] rounded-full shadow-[0_4px_25px_rgba(0,0,0,0.8)] transition-all duration-200 cursor-pointer group hover:scale-105 active:scale-95"
         title="Close Preview (ESC or click outside)"
         aria-label="Close Preview"
       >
-        <span className="text-xs font-mono font-bold tracking-wider uppercase hidden xs:inline">
+        <span className="text-xs font-mono font-bold tracking-wider uppercase hidden sm:inline">
           Close
         </span>
         <X className="w-5 h-5 stroke-[2.8] group-hover:rotate-90 transition-transform duration-200 text-[#FF4500] group-hover:text-black" />
@@ -82,7 +85,7 @@ export const ImageLightboxModal: React.FC<ImageLightboxModalProps> = ({
 
       {/* Top Header Bar */}
       <div 
-        className="w-full max-w-6xl flex items-center justify-between border-b border-zinc-800 pb-2.5 pt-1 z-10 pr-24 sm:pr-32 cursor-default"
+        className="w-full max-w-6xl flex items-center justify-between border-b border-zinc-800 pb-2.5 pt-1 z-10 pr-16 sm:pr-32 cursor-default"
         onClick={(e) => e.stopPropagation()}
       >
         <div className="flex items-center gap-2.5 sm:gap-3 truncate">
@@ -108,6 +111,7 @@ export const ImageLightboxModal: React.FC<ImageLightboxModalProps> = ({
         {/* Previous Button */}
         {images.length > 1 && (
           <button
+            type="button"
             onClick={handlePrev}
             className="absolute left-2 sm:left-4 z-20 p-2.5 sm:p-3 bg-zinc-900/90 hover:bg-[#FF4500] text-white hover:text-black border border-zinc-700 hover:border-[#FF4500] rounded-xl transition-all cursor-pointer shadow-lg backdrop-blur-md hover:scale-105 active:scale-95"
             aria-label="Previous image"
@@ -117,15 +121,28 @@ export const ImageLightboxModal: React.FC<ImageLightboxModalProps> = ({
           </button>
         )}
 
-        {/* Display Image with Clean Frame - Clicks on image itself do not close */}
+        {/* Display Image with Clean Frame + Top-Right Cross ('X') Button */}
         <div 
-          className="relative max-h-[70vh] sm:max-h-[74vh] w-auto max-w-full overflow-hidden border border-zinc-700 rounded-xl shadow-[0_20px_50px_rgba(0,0,0,0.8)] bg-black cursor-default"
+          className="relative max-h-[70vh] sm:max-h-[74vh] w-auto max-w-full border border-zinc-700 rounded-xl shadow-[0_20px_50px_rgba(0,0,0,0.8)] bg-black cursor-default"
           onClick={(e) => e.stopPropagation()}
         >
+          <button
+            type="button"
+            onClick={(e) => {
+              e.stopPropagation();
+              onClose();
+            }}
+            className="absolute -top-3.5 -right-3.5 z-30 w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-zinc-950 hover:bg-[#FF4500] text-white hover:text-black border-2 border-[#FF4500] shadow-[0_4px_18px_rgba(0,0,0,0.75)] flex items-center justify-center transition-all duration-200 cursor-pointer hover:scale-110 active:scale-95"
+            aria-label="Close image"
+            title="Close"
+          >
+            <X className="w-5 h-5 stroke-[2.8]" />
+          </button>
+
           <img
             src={currentImage}
             alt={`${title} - Preview ${currentIndex + 1}`}
-            className="max-h-[70vh] sm:max-h-[74vh] w-auto max-w-full object-contain transition-all duration-300"
+            className="max-h-[70vh] sm:max-h-[74vh] w-auto max-w-full object-contain rounded-xl transition-all duration-300"
             referrerPolicy="no-referrer"
           />
         </div>
@@ -133,6 +150,7 @@ export const ImageLightboxModal: React.FC<ImageLightboxModalProps> = ({
         {/* Next Button */}
         {images.length > 1 && (
           <button
+            type="button"
             onClick={handleNext}
             className="absolute right-2 sm:right-4 z-20 p-2.5 sm:p-3 bg-zinc-900/90 hover:bg-[#FF4500] text-white hover:text-black border border-zinc-700 hover:border-[#FF4500] rounded-xl transition-all cursor-pointer shadow-lg backdrop-blur-md hover:scale-105 active:scale-95"
             aria-label="Next image"
@@ -152,6 +170,7 @@ export const ImageLightboxModal: React.FC<ImageLightboxModalProps> = ({
           <div className="flex items-center justify-center gap-2 sm:gap-2.5 overflow-x-auto py-1 px-4 max-w-full">
             {images.map((img, idx) => (
               <button
+                type="button"
                 key={idx}
                 onClick={() => onSelectIndex(idx)}
                 className={`relative w-16 sm:w-20 aspect-video border rounded-lg transition-all cursor-pointer overflow-hidden shrink-0 ${
@@ -181,4 +200,9 @@ export const ImageLightboxModal: React.FC<ImageLightboxModalProps> = ({
       </div>
     </div>
   );
+
+  if (typeof document !== 'undefined') {
+    return createPortal(modalContent, document.body);
+  }
+  return modalContent;
 };
