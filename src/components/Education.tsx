@@ -285,6 +285,44 @@ export const Education: React.FC = () => {
               </div>
             </div>
 
+            {total > 1 && (
+              <div className="flex sm:hidden items-center justify-between gap-3 mt-4 px-1">
+                <button
+                  type="button"
+                  onClick={handlePrev}
+                  aria-label="Previous education entry"
+                  className="px-3.5 py-2 rounded-xl bg-white border border-zinc-200 text-zinc-700 hover:bg-emerald-600 hover:border-emerald-600 hover:text-white active:scale-95 shadow-xs transition-all flex items-center gap-1 text-xs font-mono font-bold cursor-pointer"
+                >
+                  <ChevronLeft className="w-4 h-4" />
+                  <span>Prev</span>
+                </button>
+
+                <div className="flex items-center gap-1.5">
+                  {Array.from({ length: total }).map((_, dotIdx) => (
+                    <button
+                      key={dotIdx}
+                      type="button"
+                      onClick={() => setCurrentIndex(dotIdx)}
+                      aria-label={`Go to education item ${dotIdx + 1}`}
+                      className={`h-2 rounded-full transition-all cursor-pointer ${
+                        safeIndex === dotIdx ? 'w-6 bg-emerald-600' : 'w-2 bg-zinc-300'
+                      }`}
+                    />
+                  ))}
+                </div>
+
+                <button
+                  type="button"
+                  onClick={handleNext}
+                  aria-label="Next education entry"
+                  className="px-3.5 py-2 rounded-xl bg-white border border-zinc-200 text-zinc-700 hover:bg-emerald-600 hover:border-emerald-600 hover:text-white active:scale-95 shadow-xs transition-all flex items-center gap-1 text-xs font-mono font-bold cursor-pointer"
+                >
+                  <span>Next</span>
+                  <ChevronRight className="w-4 h-4" />
+                </button>
+              </div>
+            )}
+
           </div>
 
         </div>
