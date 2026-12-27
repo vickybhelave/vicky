@@ -263,15 +263,15 @@ export const Certificates: React.FC = () => {
                         </p>
 
                         {/* Validated Competencies Tags */}
-                        <div className="space-y-1.5 pt-1">
-                          <div className="text-[10px] font-mono text-zinc-500 uppercase tracking-wider font-semibold">
+                        <div className="space-y-2 pt-1">
+                          <div className="text-[10px] font-mono text-zinc-500 uppercase tracking-wider font-semibold text-center lg:text-left">
                             VALIDATED COMPETENCIES:
                           </div>
-                          <div className="flex flex-wrap gap-1.5">
+                          <div className="flex flex-wrap items-center justify-center lg:justify-start gap-1.5">
                             {cert.skills.map((skill: string) => (
                               <span
                                 key={skill}
-                                className="px-2.5 py-1 text-xs font-mono bg-zinc-50 border border-zinc-200 text-zinc-800 rounded-md hover:border-[#FF6A00] hover:text-[#FF6A00] transition-colors shadow-2xs"
+                                className="px-2 py-0.5 sm:px-2.5 sm:py-1 text-[10px] sm:text-xs font-mono bg-zinc-50 border border-zinc-200 text-zinc-800 rounded-md hover:border-[#FF6A00] hover:text-[#FF6A00] transition-colors shadow-2xs whitespace-nowrap"
                               >
                                 {skill}
                               </span>
@@ -280,32 +280,32 @@ export const Certificates: React.FC = () => {
                         </div>
 
                         {/* Action Buttons */}
-                        <div className="pt-3 flex items-center gap-3 flex-wrap">
+                        <div className="pt-3 flex flex-wrap items-center justify-center lg:justify-start gap-2.5 sm:gap-3">
                           {cert.verifyUrl ? (
                             <a
                               href={cert.verifyUrl}
                               target="_blank"
                               rel="noopener noreferrer"
-                              className="px-4 py-2.5 bg-[#FF6A00] hover:bg-[#FFA726] text-black font-sans-modern font-bold text-xs tracking-wider uppercase transition-all flex items-center gap-2 rounded-xl shadow-[0_2px_10px_rgba(255,106,0,0.3)] hover:-translate-y-0.5 cursor-pointer"
+                              className="px-3.5 sm:px-4 py-2.5 bg-[#FF6A00] hover:bg-[#FFA726] text-black font-sans-modern font-bold text-[11px] sm:text-xs tracking-wider uppercase transition-all inline-flex items-center justify-center gap-1.5 sm:gap-2 rounded-xl shadow-[0_2px_10px_rgba(255,106,0,0.3)] hover:-translate-y-0.5 cursor-pointer whitespace-nowrap"
                             >
                               <span>VIEW CERTIFICATE</span>
-                              <ExternalLink className="w-3.5 h-3.5" />
+                              <ExternalLink className="w-3.5 h-3.5 shrink-0" />
                             </a>
                           ) : (
                             <button
                               onClick={() => handleOpenLightbox(cert)}
-                              className="px-4 py-2.5 bg-[#FF6A00] hover:bg-[#FFA726] text-black font-sans-modern font-bold text-xs tracking-wider uppercase transition-all flex items-center gap-2 rounded-xl shadow-[0_2px_10px_rgba(255,106,0,0.3)] hover:-translate-y-0.5 cursor-pointer"
+                              className="px-3.5 sm:px-4 py-2.5 bg-[#FF6A00] hover:bg-[#FFA726] text-black font-sans-modern font-bold text-[11px] sm:text-xs tracking-wider uppercase transition-all inline-flex items-center justify-center gap-1.5 sm:gap-2 rounded-xl shadow-[0_2px_10px_rgba(255,106,0,0.3)] hover:-translate-y-0.5 cursor-pointer whitespace-nowrap"
                             >
-                              <Maximize2 className="w-3.5 h-3.5" />
+                              <Maximize2 className="w-3.5 h-3.5 shrink-0" />
                               <span>VIEW CERTIFICATE</span>
                             </button>
                           )}
 
                           <button
                             onClick={() => handleOpenLightbox(cert)}
-                            className="px-4 py-2.5 border border-zinc-200 bg-white hover:border-[#FF6A00] hover:text-[#FF6A00] text-zinc-900 text-xs font-mono font-bold transition-all flex items-center gap-1.5 rounded-xl cursor-pointer"
+                            className="px-3.5 sm:px-4 py-2.5 border border-zinc-200 bg-white hover:border-[#FF6A00] hover:text-[#FF6A00] text-zinc-900 text-[11px] sm:text-xs font-mono font-bold transition-all inline-flex items-center justify-center gap-1.5 rounded-xl cursor-pointer whitespace-nowrap"
                           >
-                            <Maximize2 className="w-3.5 h-3.5" />
+                            <Maximize2 className="w-3.5 h-3.5 shrink-0" />
                             <span>ENLARGE IMAGE</span>
                           </button>
 
@@ -314,9 +314,9 @@ export const Certificates: React.FC = () => {
                               href={cert.pdfUrl}
                               target="_blank"
                               rel="noopener noreferrer"
-                              className="px-4 py-2.5 border border-zinc-200 bg-zinc-50 hover:border-[#FF6A00] hover:text-[#FF6A00] text-zinc-900 text-xs font-mono font-bold transition-all flex items-center gap-1.5 rounded-xl cursor-pointer"
+                              className="px-3.5 sm:px-4 py-2.5 border border-zinc-200 bg-zinc-50 hover:border-[#FF6A00] hover:text-[#FF6A00] text-zinc-900 text-[11px] sm:text-xs font-mono font-bold transition-all inline-flex items-center justify-center gap-1.5 rounded-xl cursor-pointer whitespace-nowrap"
                             >
-                              <ExternalLink className="w-3.5 h-3.5" />
+                              <ExternalLink className="w-3.5 h-3.5 shrink-0" />
                               <span>VIEW PDF</span>
                             </a>
                           )}

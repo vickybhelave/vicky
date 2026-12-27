@@ -263,14 +263,14 @@ export const Education: React.FC = () => {
                       {/* Competencies Acquired */}
                       {edu.skillsGained && edu.skillsGained.length > 0 && (
                         <StaggerItem direction="fade-up-soft">
-                          <div className="text-xs font-mono text-zinc-500 uppercase tracking-wider mb-2 font-semibold">
+                          <div className="text-[11px] sm:text-xs font-mono text-zinc-500 uppercase tracking-wider mb-2 font-semibold text-center sm:text-left">
                             COMPETENCIES ACQUIRED:
                           </div>
-                          <div className="flex flex-wrap gap-2">
+                          <div className="flex flex-wrap items-center justify-center sm:justify-start gap-1.5 sm:gap-2">
                             {edu.skillsGained.map((skill) => (
                               <span
                                 key={skill}
-                                className="px-2.5 py-1 text-xs font-mono bg-zinc-50 border border-zinc-200 text-zinc-800 rounded-md hover:border-emerald-500 hover:text-emerald-700 hover:bg-emerald-50/30 transition-colors"
+                                className="px-2 py-0.5 sm:px-2.5 sm:py-1 text-[10px] sm:text-xs font-mono bg-zinc-50 border border-zinc-200 text-zinc-800 rounded-md hover:border-emerald-500 hover:text-emerald-700 hover:bg-emerald-50/30 transition-colors whitespace-nowrap"
                               >
                                 {skill}
                               </span>

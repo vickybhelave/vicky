@@ -238,14 +238,14 @@ export const Experience: React.FC = () => {
 
                 {/* Tech Stack Pills Strip */}
                 {exp.technologies && exp.technologies.length > 0 && (
-                  <div className="pt-5 pb-6 border-t border-zinc-200 flex flex-wrap items-center gap-2">
-                    <span className="text-xs font-mono text-zinc-500 uppercase tracking-wider font-semibold mr-2">
+                  <div className="pt-5 pb-6 border-t border-zinc-200 flex flex-wrap items-center justify-center sm:justify-start gap-1.5 sm:gap-2">
+                    <span className="w-full sm:w-auto text-center sm:text-left text-[11px] sm:text-xs font-mono text-zinc-500 uppercase tracking-wider font-semibold sm:mr-2 mb-1 sm:mb-0">
                       Technologies Used:
                     </span>
                     {exp.technologies.map((tech) => (
                       <span
                         key={tech}
-                        className="px-3 py-1 text-xs font-mono bg-zinc-50 border border-zinc-200 text-zinc-800 rounded-lg hover:border-[#FF6A00] hover:text-[#FF6A00] transition-colors shadow-2xs font-medium"
+                        className="px-2 py-0.5 sm:px-3 sm:py-1 text-[10px] sm:text-xs font-mono bg-zinc-50 border border-zinc-200 text-zinc-800 rounded-lg hover:border-[#FF6A00] hover:text-[#FF6A00] transition-colors shadow-2xs font-medium whitespace-nowrap"
                       >
                         {tech}
                       </span>
