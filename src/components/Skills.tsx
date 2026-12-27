@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { motion } from 'motion/react';
 import { CMS_SKILLS } from '../data/portfolioData';
 import {
@@ -147,6 +147,18 @@ export const Skills: React.FC = () => {
   const [activeTab, setActiveTab] = useState<string>('ALL');
   const [searchQuery, setSearchQuery] = useState('');
   const [showAll, setShowAll] = useState(false);
+  const [isMobile, setIsMobile] = useState<boolean>(() =>
+    typeof window !== 'undefined' ? window.matchMedia('(max-width: 639px)').matches : false
+  );
+
+  useEffect(() => {
+    if (typeof window === 'undefined') return;
+    const mq = window.matchMedia('(max-width: 639px)');
+    const onChange = (e: MediaQueryListEvent) => setIsMobile(e.matches);
+    setIsMobile(mq.matches);
+    mq.addEventListener('change', onChange);
+    return () => mq.removeEventListener('change', onChange);
+  }, []);
 
   const skillCards: SkillCardItem[] = CMS_SKILLS.filter((s) => s.visible !== false).map((skill) => ({
     id: skill.id,
@@ -188,7 +200,7 @@ export const Skills: React.FC = () => {
     return item.category === activeTab;
   });
 
-  const INITIAL_VISIBLE_COUNT = 12;
+  const INITIAL_VISIBLE_COUNT = isMobile ? 8 : 12;
   const hasMoreSkills = searchQuery.trim() === '' && displayedSkills.length > INITIAL_VISIBLE_COUNT;
   const visibleSkills = hasMoreSkills && !showAll
     ? displayedSkills.slice(0, INITIAL_VISIBLE_COUNT)
