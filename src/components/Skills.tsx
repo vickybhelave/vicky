@@ -154,8 +154,12 @@ export const Skills: React.FC = () => {
   useEffect(() => {
     if (typeof window === 'undefined') return;
     const mq = window.matchMedia('(max-width: 639px)');
-    const onChange = (e: MediaQueryListEvent) => setIsMobile(e.matches);
+    const onChange = (e: MediaQueryListEvent) => {
+      setIsMobile(e.matches);
+      if (e.matches) setActiveTab('ALL');
+    };
     setIsMobile(mq.matches);
+    if (mq.matches) setActiveTab('ALL');
     mq.addEventListener('change', onChange);
     return () => mq.removeEventListener('change', onChange);
   }, []);
@@ -216,10 +220,10 @@ export const Skills: React.FC = () => {
           </ScrollReveal>
 
           {/* Interactive Filter Tabs & Search Controls */}
-          <ScrollReveal direction="up" delay={0.08} className="mt-6 flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-4 bg-white/80 backdrop-blur-xs p-3 rounded-2xl border border-zinc-200/80 shadow-2xs">
+          <ScrollReveal direction="up" delay={0.08} className="mt-6 flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3 sm:gap-4 bg-white/80 backdrop-blur-xs p-2 sm:p-3 rounded-2xl border border-zinc-200/80 shadow-2xs">
             
-            {/* Category Filter Tabs: All, Full Stack, Tools & Deployment */}
-            <div className="flex flex-wrap items-center gap-1.5 sm:gap-2">
+            {/* Category Filter Tabs: All, Full Stack, Tools & Deployment (Hidden on mobile) */}
+            <div className="hidden sm:flex flex-wrap items-center gap-1.5 sm:gap-2">
               {categoriesList.map((cat) => {
                 const IconComponent = cat.icon;
                 const isActive = activeTab === cat.id && !searchQuery;
