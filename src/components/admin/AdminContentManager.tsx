@@ -18,6 +18,7 @@ import {
   PortfolioSnapshot,
 } from '../../types';
 import { PortraitAspect, getAspectRatioValue, resolvePortraitSrc } from '../Hero';
+import { apiUrl } from '../../utils/api';
 import {
   AdminSectionHeader,
   InlineMediaPicker,
@@ -1076,10 +1077,10 @@ export const AdminContentManager: React.FC<AdminContentManagerProps> = ({
     }
     setPwdBusy(true);
     try {
-      const res = await fetch('/api/admin/password', {
+      const res = await fetch(apiUrl('/api/admin/password'), {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        credentials: 'same-origin',
+        credentials: 'include',
         body: JSON.stringify({
           currentPassword: pwdForm.currentPassword,
           newPassword: pwdForm.newPassword,

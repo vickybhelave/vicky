@@ -11,6 +11,10 @@ export function isMongoConnected() {
 }
 
 export async function connectDatabase(customUri) {
+  const isServerless = Boolean(process.env.VERCEL || process.env.AWS_LAMBDA_FUNCTION_NAME);
+  if (isServerless && !customUri && !process.env.MONGODB_URI) {
+    throw new Error('MONGODB_URI is not configured in serverless environment.');
+  }
   const uri = customUri || getMongoUri();
   if (mongoose.connection.readyState === 1) {
     return mongoose.connection;

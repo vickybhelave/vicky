@@ -34,11 +34,12 @@ function stripMongoFields(doc) {
   return copy;
 }
 
-export function createCmsRepository({ filePath, mediaFilePath, uploadDir, fallbackDefaults, normalizePortfolio }) {
+export function createCmsRepository({ filePath, seedFilePath, mediaFilePath, uploadDir, fallbackDefaults, normalizePortfolio }) {
   function getSeedSnapshot() {
-    if (existsSync(filePath)) {
+    const candidatePath = existsSync(filePath) ? filePath : seedFilePath;
+    if (candidatePath && existsSync(candidatePath)) {
       try {
-        const parsed = JSON.parse(readFileSync(filePath, 'utf8'));
+        const parsed = JSON.parse(readFileSync(candidatePath, 'utf8'));
         return {
           published: normalizePortfolio(parsed?.published || parsed || fallbackDefaults),
           draft: normalizePortfolio(parsed?.draft || parsed?.published || parsed || fallbackDefaults),

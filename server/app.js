@@ -3,6 +3,7 @@ import session from 'express-session';
 import multer from 'multer';
 import { randomUUID } from 'node:crypto';
 import { existsSync } from 'node:fs';
+import os from 'node:os';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { isMongoConnected } from './config/db.js';
@@ -266,8 +267,14 @@ export function normalizePortfolio(value = {}) {
 }
 
 export function createCmsApp(options = {}) {
-  const dataDir = options.dataDir || path.join(ROOT, 'server', 'data');
-  const uploadDir = options.uploadDir || path.join(ROOT, 'public', 'uploads');
+  const isServerless = Boolean(process.env.VERCEL || process.env.AWS_LAMBDA_FUNCTION_NAME);
+  const seedFilePath = path.join(ROOT, 'server', 'data', 'portfolio.json');
+  const writableBaseDir = isServerless
+    ? path.join(os.tmpdir(), 'vicky-portfolio-cms')
+    : null;
+
+  const dataDir = options.dataDir || (writableBaseDir ? path.join(writableBaseDir, 'data') : path.join(ROOT, 'server', 'data'));
+  const uploadDir = options.uploadDir || (writableBaseDir ? path.join(writableBaseDir, 'uploads') : path.join(ROOT, 'public', 'uploads'));
   const distDir = options.distDir || path.join(ROOT, 'dist');
   const filePath = path.join(dataDir, 'portfolio.json');
   const mediaFilePath = path.join(dataDir, 'media.json');
@@ -280,6 +287,7 @@ export function createCmsApp(options = {}) {
 
   const repo = createCmsRepository({
     filePath,
+    seedFilePath,
     mediaFilePath,
     uploadDir,
     fallbackDefaults: DEFAULT_PORTFOLIO,
@@ -287,6 +295,29 @@ export function createCmsApp(options = {}) {
   });
 
   const app = express();
+  app.set('trust proxy', 1);
+
+  const allowedOrigins = (process.env.CORS_ORIGIN || '')
+    .split(',')
+    .map((o) => o.trim())
+    .filter(Boolean);
+
+  if (allowedOrigins.length > 0) {
+    app.use((req, res, next) => {
+      const reqOrigin = req.headers.origin;
+      if (reqOrigin && (allowedOrigins.includes('*') || allowedOrigins.includes(reqOrigin))) {
+        res.setHeader('Access-Control-Allow-Origin', reqOrigin);
+        res.setHeader('Access-Control-Allow-Credentials', 'true');
+        res.setHeader('Access-Control-Allow-Headers', 'Content-Type, Cache-Control, Pragma');
+        res.setHeader('Access-Control-Allow-Methods', 'GET, POST, PUT, PATCH, DELETE, OPTIONS');
+      }
+      if (req.method === 'OPTIONS') {
+        return res.status(204).end();
+      }
+      next();
+    });
+  }
+
   app.use(express.json({ limit: '16mb' }));
   app.use('/uploads', express.static(uploadDir));
   app.use(
@@ -297,8 +328,8 @@ export function createCmsApp(options = {}) {
       store: new MongoSessionStore({ ttlSeconds: 60 * 60 * 12 }),
       cookie: {
         httpOnly: true,
-        sameSite: 'lax',
-        secure: process.env.NODE_ENV === 'production' && process.env.APP_URL?.startsWith('https://') ? true : false,
+        sameSite: allowedOrigins.length > 0 ? 'none' : 'lax',
+        secure: 'auto',
         maxAge: 1000 * 60 * 60 * 12,
       },
     })

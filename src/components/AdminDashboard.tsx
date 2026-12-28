@@ -41,7 +41,7 @@ import { Footer } from './Footer';
 import { Navbar } from './Navbar';
 import { ServicesPage } from './ServicesPage';
 import { applyPortfolioSnapshot, getPortfolioSnapshot } from '../data/portfolioData';
-import { parseJsonResponse } from '../utils/api';
+import { apiUrl, parseJsonResponse } from '../utils/api';
 import {
   PORTFOLIO_STORAGE_KEYS,
   createLocalMediaAsset,
@@ -207,7 +207,7 @@ export function AdminDashboard({ onExitAdmin, onPortfolioUpdated }: AdminDashboa
 
   const fetchPortfolio = async () => {
     try {
-      const response = await fetch('/api/admin/portfolio', { credentials: 'include' });
+      const response = await fetch(apiUrl('/api/admin/portfolio'), { credentials: 'include' });
       if (!response.ok) throw new Error('Not authenticated');
       const data = await parseJsonResponse<{
         draft?: Partial<PortfolioSnapshot>;
@@ -222,7 +222,7 @@ export function AdminDashboard({ onExitAdmin, onPortfolioUpdated }: AdminDashboa
 
       // Sync media library from server when available.
       try {
-        const mediaRes = await fetch('/api/admin/media', { credentials: 'include' });
+        const mediaRes = await fetch(apiUrl('/api/admin/media'), { credentials: 'include' });
         if (mediaRes.ok) {
           const mediaData = await parseJsonResponse<{ items?: MediaAsset[] }>(mediaRes);
           if (Array.isArray(mediaData?.items)) {
@@ -263,7 +263,7 @@ export function AdminDashboard({ onExitAdmin, onPortfolioUpdated }: AdminDashboa
   useEffect(() => {
     const checkSession = async () => {
       try {
-        const response = await fetch('/api/admin/session', { credentials: 'include' });
+        const response = await fetch(apiUrl('/api/admin/session'), { credentials: 'include' });
         const data = await parseJsonResponse<{ authenticated: boolean }>(response);
         if (data?.authenticated) {
           await fetchPortfolio();
@@ -300,7 +300,7 @@ export function AdminDashboard({ onExitAdmin, onPortfolioUpdated }: AdminDashboa
     event.preventDefault();
     setNotice('Verifying credentials...', 'info');
     try {
-      const response = await fetch('/api/admin/login', {
+      const response = await fetch(apiUrl('/api/admin/login'), {
         method: 'POST',
         credentials: 'include',
         headers: { 'Content-Type': 'application/json' },
@@ -320,15 +320,24 @@ export function AdminDashboard({ onExitAdmin, onPortfolioUpdated }: AdminDashboa
       }
       setLoginForm({ username: '', password: '' });
       await fetchPortfolio();
-    } catch {
-      setNotice('CMS backend server is unreachable. Start the server (npm run server) to sign in.', 'error');
+    } catch (err) {
+      const isLocal =
+        typeof window !== 'undefined' &&
+        (window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1');
+      if (isLocal) {
+        setNotice('CMS backend server is unreachable. Run "npm run dev" or "npm start" to start the backend.', 'error');
+      } else if (err instanceof Error && err.message.includes('invalid JSON')) {
+        setNotice('CMS API route (/api) returned HTML instead of JSON. Ensure serverless API (/api/index.js) or backend server is deployed.', 'error');
+      } else {
+        setNotice('Unable to reach CMS backend API. Check deployment /api/health and MongoDB environment variables.', 'error');
+      }
       setIsAuthenticated(false);
     }
   };
 
   const logout = async () => {
     try {
-      await fetch('/api/admin/logout', { method: 'POST', credentials: 'include' });
+      await fetch(apiUrl('/api/admin/logout'), { method: 'POST', credentials: 'include' });
     } catch {
       // Ignore offline logout error.
     }
@@ -346,7 +355,7 @@ export function AdminDashboard({ onExitAdmin, onPortfolioUpdated }: AdminDashboa
     saveLocalDraftPortfolio(stamped as Record<string, any>);
     try {
       setNotice('Saving draft...', 'info');
-      const response = await fetch('/api/admin/portfolio', {
+      const response = await fetch(apiUrl('/api/admin/portfolio'), {
         method: 'PUT',
         credentials: 'include',
         headers: { 'Content-Type': 'application/json' },
@@ -377,7 +386,7 @@ export function AdminDashboard({ onExitAdmin, onPortfolioUpdated }: AdminDashboa
 
     try {
       setNotice('Publishing changes live...', 'info');
-      const response = await fetch('/api/admin/publish', {
+      const response = await fetch(apiUrl('/api/admin/publish'), {
         method: 'POST',
         credentials: 'include',
         headers: { 'Content-Type': 'application/json' },
@@ -424,7 +433,7 @@ export function AdminDashboard({ onExitAdmin, onPortfolioUpdated }: AdminDashboa
       formData.append('file', file);
       formData.append('category', category);
 
-      const response = await fetch('/api/admin/upload', {
+      const response = await fetch(apiUrl('/api/admin/upload'), {
         method: 'POST',
         credentials: 'include',
         body: formData,
@@ -469,7 +478,7 @@ export function AdminDashboard({ onExitAdmin, onPortfolioUpdated }: AdminDashboa
       onConfirm: async () => {
         setConfirmDialog(null);
         try {
-          await fetch(`/api/admin/media/${encodeURIComponent(assetId)}`, {
+          await fetch(apiUrl(`/api/admin/media/${encodeURIComponent(assetId)}`), {
             method: 'DELETE',
             credentials: 'include',
           });
@@ -534,7 +543,7 @@ export function AdminDashboard({ onExitAdmin, onPortfolioUpdated }: AdminDashboa
         applyPortfolioSnapshot(seed as Record<string, any>);
         onPortfolioUpdated?.();
         try {
-          await fetch('/api/admin/reset', {
+          await fetch(apiUrl('/api/admin/reset'), {
             method: 'POST',
             credentials: 'include',
             headers: { 'Content-Type': 'application/json' },

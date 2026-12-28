@@ -22,6 +22,7 @@ import { sound } from './utils/audio';
 import { useUnicodeBoldItalicText, toBoldItalicSerif } from './utils/unicodeFont';
 import { applyPortfolioSnapshot, UI_SETTINGS } from './data/portfolioData';
 import { applyUiSettings } from './utils/themeEngine';
+import { apiUrl } from './utils/api';
 import { loadLocalPublishedPortfolio, saveLocalPublishedPortfolio } from './utils/portfolioStorage';
 
 interface ClickRipple {
@@ -54,8 +55,9 @@ export default function App() {
 
   const fetchPublishedFromServer = useCallback(async () => {
     try {
-      const res = await fetch(`/api/portfolio?v=${Date.now()}`, {
+      const res = await fetch(apiUrl(`/api/portfolio?v=${Date.now()}`), {
         cache: 'no-store',
+        credentials: 'include',
         headers: { 'Cache-Control': 'no-cache' },
       });
       if (!res.ok) return;
