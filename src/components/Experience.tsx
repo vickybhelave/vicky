@@ -177,68 +177,70 @@ export const Experience: React.FC = () => {
         <div className="absolute top-0 left-0 right-0 h-[3px] bg-gradient-to-r from-transparent via-[#FF6A00] to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none" />
 
         {/* Header: Title, Company, Date & Mode */}
-        <div className="flex flex-col md:flex-row md:items-start justify-between gap-3 border-b border-zinc-200 pb-4 mb-4">
-          <ScrollReveal direction="left" delay={0.1} className="space-y-1.5">
-            <div className="flex items-center gap-2 text-[11px] font-mono text-zinc-600 flex-wrap">
-              <Briefcase className="w-3.5 h-3.5 text-[#FF6A00]" />
-              <span className="font-semibold uppercase tracking-wider text-[#FF6A00]">𝑽𝑬𝑹𝑰𝑭𝑰𝑬𝑫 𝑾𝑶𝑹𝑲 𝑬𝑿𝑷𝑬𝑹𝑰𝑬𝑵𝑪𝑬</span>
-              <span className="text-zinc-300">•</span>
-              <span className="text-zinc-500">{roleBadgeSubtitle}</span>
-            </div>
+        <div className="border-b border-zinc-200 pb-4 mb-4 space-y-3">
+          <div className="flex flex-col md:flex-row md:items-start justify-between gap-3">
+            <ScrollReveal direction="left" delay={0.1} className="space-y-1.5 min-w-0">
+              <div className="flex items-center gap-2 text-[11px] font-mono text-zinc-600 flex-wrap">
+                <Briefcase className="w-3.5 h-3.5 text-[#FF6A00]" />
+                <span className="font-semibold uppercase tracking-wider text-[#FF6A00]">𝑽𝑬𝑹𝑰𝑭𝑰𝑬𝑫 𝑾𝑶𝑹𝑲 𝑬𝑿𝑷𝑬𝑹𝑰𝑬𝑵𝑪𝑬</span>
+                <span className="text-zinc-300">•</span>
+                <span className="text-zinc-500">{roleBadgeSubtitle}</span>
+              </div>
 
-            {/* Job Title & Company */}
-            <div className="flex items-center gap-3">
-              {expWithLogo.logoUrl && (
-                <img
-                  src={expWithLogo.logoUrl}
-                  alt={`${exp.company} logo`}
-                  className="w-10 h-10 rounded-xl object-contain border border-zinc-200 bg-zinc-50 p-1 shrink-0"
-                />
-              )}
-              {companyUrl ? (
-                <a
-                  href={companyUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-block group/link cursor-pointer"
-                  title={`Visit ${exp.company}`}
-                >
-                  <h3 className="text-xl sm:text-2xl font-sans-modern font-bold text-zinc-900 group-hover/link:text-[#FF6A00] transition-colors leading-tight flex flex-wrap items-center gap-2">
+              {/* Job Title & Company */}
+              <div className="flex items-center gap-3">
+                {expWithLogo.logoUrl && (
+                  <img
+                    src={expWithLogo.logoUrl}
+                    alt={`${exp.company} logo`}
+                    className="w-10 h-10 rounded-xl object-contain border border-zinc-200 bg-zinc-50 p-1 shrink-0"
+                  />
+                )}
+                {companyUrl ? (
+                  <a
+                    href={companyUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-block group/link cursor-pointer"
+                    title={`Visit ${exp.company}`}
+                  >
+                    <h3 className="text-xl sm:text-2xl font-sans-modern font-bold text-zinc-900 group-hover/link:text-[#FF6A00] transition-colors leading-tight flex flex-wrap items-center gap-2">
+                      <span>{exp.position}</span>
+                      <span className="text-zinc-400 font-normal">—</span>
+                      <span className="text-[#FF6A00] inline-flex items-center gap-1.5">
+                        {exp.company}
+                        <ExternalLink className="w-4 h-4 opacity-75 group-hover/link:opacity-100 group-hover/link:translate-x-0.5 group-hover/link:-translate-y-0.5 transition-all" />
+                      </span>
+                    </h3>
+                  </a>
+                ) : (
+                  <h3 className="text-xl sm:text-2xl font-sans-modern font-bold text-zinc-900 leading-tight flex flex-wrap items-center gap-2">
                     <span>{exp.position}</span>
                     <span className="text-zinc-400 font-normal">—</span>
-                    <span className="text-[#FF6A00] inline-flex items-center gap-1.5">
-                      {exp.company}
-                      <ExternalLink className="w-4 h-4 opacity-75 group-hover/link:opacity-100 group-hover/link:translate-x-0.5 group-hover/link:-translate-y-0.5 transition-all" />
-                    </span>
+                    <span className="text-[#FF6A00]">{exp.company}</span>
                   </h3>
-                </a>
-              ) : (
-                <h3 className="text-xl sm:text-2xl font-sans-modern font-bold text-zinc-900 leading-tight flex flex-wrap items-center gap-2">
-                  <span>{exp.position}</span>
-                  <span className="text-zinc-400 font-normal">—</span>
-                  <span className="text-[#FF6A00]">{exp.company}</span>
-                </h3>
-              )}
-            </div>
+                )}
+              </div>
+            </ScrollReveal>
 
-            {exp.description && (
-              <p className="text-xs sm:text-sm font-sans-modern text-zinc-600 leading-relaxed max-w-4xl">
-                {exp.description}
-              </p>
-            )}
-          </ScrollReveal>
+            {/* Date & Remote Tag */}
+            <ScrollReveal direction="right" delay={0.12} className="flex flex-col md:items-end text-[11px] font-mono shrink-0 gap-1.5">
+              <span className="px-2.5 py-1 bg-orange-50/80 border border-[#FF6A00]/30 rounded-lg font-bold flex items-center gap-1.5 shadow-2xs text-[#FF6A00]">
+                <Calendar className="w-3.5 h-3.5 text-[#FF6A00]" />
+                <span>{exp.period}</span>
+              </span>
+              <span className="text-zinc-600 font-semibold px-2 py-0.5 rounded bg-zinc-100 border border-zinc-200 flex items-center gap-1 self-start md:self-end">
+                <MapPin className="w-3 h-3 text-zinc-500" />
+                <span>{exp.location || exp.workMode}</span>
+              </span>
+            </ScrollReveal>
+          </div>
 
-          {/* Date & Remote Tag */}
-          <ScrollReveal direction="right" delay={0.12} className="flex flex-col md:items-end text-[11px] font-mono shrink-0 gap-1.5">
-            <span className="px-2.5 py-1 bg-orange-50/80 border border-[#FF6A00]/30 rounded-lg font-bold flex items-center gap-1.5 shadow-2xs text-[#FF6A00]">
-              <Calendar className="w-3.5 h-3.5 text-[#FF6A00]" />
-              <span>{exp.period}</span>
-            </span>
-            <span className="text-zinc-600 font-semibold px-2 py-0.5 rounded bg-zinc-100 border border-zinc-200 flex items-center gap-1 self-start md:self-end">
-              <MapPin className="w-3 h-3 text-zinc-500" />
-              <span>{exp.location || exp.workMode}</span>
-            </span>
-          </ScrollReveal>
+          {exp.description && (
+            <p className="w-full text-xs sm:text-sm font-sans-modern text-zinc-600 leading-relaxed">
+              {exp.description}
+            </p>
+          )}
         </div>
 
         {/* Key Responsibilities */}
