@@ -1,4 +1,5 @@
-import React from 'react';
+import React, { useEffect, useMemo, useState } from 'react';
+import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
 import { HERO_METRICS, PERSONAL_INFO } from '../data/portfolioData';
 import { ScrollReveal, StaggerContainer, StaggerItem } from './MotionPrimitives';
 import portraitDefaultOne from '../assets/images/vicky_hero_portrait.jpg';
@@ -91,6 +92,36 @@ export const Hero: React.FC<HeroProps> = ({
   const heroGreeting = portraitOverride?.greeting ?? PERSONAL_INFO.heroGreeting ?? 'Hello !';
   const heroName = portraitOverride?.name ?? PERSONAL_INFO.heroName ?? 'Vicky Bhelave';
   const heroRole = portraitOverride?.role ?? PERSONAL_INFO.heroRole ?? 'Full Stack Developer';
+  const prefersReducedMotion = useReducedMotion();
+
+  const rolesList = useMemo(() => {
+    const raw = (heroRole || '').trim();
+    if (!raw || /^full[\s-]*stack developer$/i.test(raw)) {
+      return [
+        'AI-Assisted Developer',
+        'Frontend Developer',
+        'Full-Stack Developer',
+      ];
+    }
+    const parts = raw
+      .split(/[,|]+/)
+      .map((s) => s.trim())
+      .filter(Boolean);
+    return parts.length > 0 ? parts : ['AI-Assisted Developer', 'Frontend Developer', 'Full-Stack Developer'];
+  }, [heroRole]);
+
+  const [roleIndex, setRoleIndex] = useState(0);
+
+  useEffect(() => {
+    setRoleIndex(0);
+    if (rolesList.length <= 1) return undefined;
+    const timer = window.setInterval(() => {
+      setRoleIndex((prev) => (prev + 1) % rolesList.length);
+    }, 2400);
+    return () => window.clearInterval(timer);
+  }, [rolesList]);
+
+  const activeRoleText = rolesList[roleIndex % rolesList.length] || heroRole;
   const heroBio =
     portraitOverride?.bio ??
     PERSONAL_INFO.heroBio ??
@@ -178,9 +209,20 @@ export const Hero: React.FC<HeroProps> = ({
               </h1>
             </ScrollReveal>
             <ScrollReveal direction="left" delay={0.1}>
-              <p className="text-lg sm:text-2xl md:text-3xl lg:text-3xl xl:text-4xl font-bold font-sans-modern text-zinc-700 tracking-tight pt-0.5">
-                {heroRole}
-              </p>
+              <div className="min-h-[2rem] sm:min-h-[2.35rem] md:min-h-[2.6rem] xl:min-h-[2.9rem] pt-0.5 flex items-center justify-center lg:justify-start overflow-hidden">
+                <AnimatePresence mode="wait">
+                  <motion.p
+                    key={activeRoleText}
+                    initial={prefersReducedMotion ? { opacity: 0 } : { opacity: 0, y: 12 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    exit={prefersReducedMotion ? { opacity: 0 } : { opacity: 0, y: -12 }}
+                    transition={{ duration: 0.38, ease: [0.22, 1, 0.36, 1] }}
+                    className="text-lg sm:text-2xl md:text-3xl lg:text-3xl xl:text-4xl font-bold font-sans-modern text-zinc-700 tracking-tight"
+                  >
+                    {activeRoleText}
+                  </motion.p>
+                </AnimatePresence>
+              </div>
               <p className="text-sm sm:text-base md:text-[17px] text-zinc-600 font-sans-modern leading-relaxed max-w-2xl mx-auto lg:mx-0 pt-1.5">
                 {heroBio}
               </p>
