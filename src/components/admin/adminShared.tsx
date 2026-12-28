@@ -1,5 +1,6 @@
 import React from 'react';
 import { MediaAsset, MediaCategory, PortfolioSnapshot } from '../../types';
+import { resolveAssetUrl } from '../../utils/assetResolver';
 
 export type AdminTabId =
   | 'overview'
@@ -133,7 +134,7 @@ export const InlineMediaPicker: React.FC<MediaPickerProps> = ({
                   >
                     {asset.mimeType.startsWith('image/') ? (
                       <img
-                        src={asset.url}
+                        src={resolveAssetUrl(asset.url)}
                         alt={asset.name}
                         className="w-full h-14 object-cover rounded mb-1 bg-zinc-100"
                       />

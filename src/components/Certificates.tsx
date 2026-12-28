@@ -3,6 +3,7 @@ import { motion } from 'motion/react';
 import { CERTIFICATES_DATA } from '../data/portfolioData';
 import { CertificateItem } from '../types';
 import { ImageLightboxModal } from './ImageLightboxModal';
+import { resolveAssetUrl } from '../utils/assetResolver';
 import { EASE_SMOOTH, ImageReveal, ScrollReveal, VIEWPORT_CONFIG } from './MotionPrimitives';
 import { Award, ShieldCheck, ExternalLink, Maximize2, ChevronLeft, ChevronRight } from 'lucide-react';
 
@@ -44,7 +45,7 @@ export const Certificates: React.FC = () => {
 
     const timer = setInterval(() => {
       setCurrentIndex((prev) => (prev + 1) % total);
-    }, 3000);
+    }, 5000);
 
     return () => clearInterval(timer);
   }, [isInView, total, isHovered, lightboxCert]);
@@ -218,7 +219,7 @@ export const Certificates: React.FC = () => {
                           className="relative aspect-[4/3] w-full rounded-xl overflow-hidden border border-zinc-200/80 bg-white group-hover:border-[#FF6A00]/50 transition-all cursor-pointer shadow-sm group-hover:shadow-lg"
                         >
                           <img
-                            src={cert.image}
+                            src={resolveAssetUrl(cert.image)}
                             alt={cert.title}
                             className="w-full h-full object-contain object-center transition-transform duration-500 group-hover:scale-[1.03]"
                             loading="eager"
@@ -381,7 +382,7 @@ export const Certificates: React.FC = () => {
         <ImageLightboxModal
           isOpen={!!lightboxCert}
           onClose={handleCloseLightbox}
-          images={[lightboxCert.image]}
+          images={[resolveAssetUrl(lightboxCert.image)]}
           currentIndex={0}
           onSelectIndex={() => {}}
           title={lightboxCert.title}

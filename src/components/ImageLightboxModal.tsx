@@ -1,5 +1,6 @@
 import React, { useEffect } from 'react';
 import { createPortal } from 'react-dom';
+import { resolveAssetUrl } from '../utils/assetResolver';
 import { 
   X, 
   ChevronLeft, 
@@ -46,7 +47,8 @@ export const ImageLightboxModal: React.FC<ImageLightboxModalProps> = ({
 
   if (!isOpen || images.length === 0) return null;
 
-  const currentImage = images[currentIndex] || images[0];
+  const resolvedImages = images.map((img) => resolveAssetUrl(img));
+  const currentImage = resolvedImages[currentIndex] || resolvedImages[0];
 
   const handlePrev = (e: React.MouseEvent) => {
     e.stopPropagation();
@@ -168,7 +170,7 @@ export const ImageLightboxModal: React.FC<ImageLightboxModalProps> = ({
       >
         {images.length > 1 && (
           <div className="flex items-center justify-center gap-2 sm:gap-2.5 overflow-x-auto py-1 px-4 max-w-full">
-            {images.map((img, idx) => (
+            {resolvedImages.map((img, idx) => (
               <button
                 type="button"
                 key={idx}

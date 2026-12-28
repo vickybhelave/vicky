@@ -2,6 +2,7 @@ import React, { useEffect, useRef, useState } from 'react';
 import { motion } from 'motion/react';
 import { EXPERIENCE_DATA } from '../data/portfolioData';
 import { ExperienceItem } from '../types';
+import { resolveAssetUrl } from '../utils/assetResolver';
 import { EASE_SMOOTH, ScrollReveal } from './MotionPrimitives';
 import {
   Briefcase,
@@ -63,7 +64,7 @@ export const Experience: React.FC = () => {
 
     const timer = setInterval(() => {
       setCarouselIndex((prev) => (prev + 1) % groupTotal);
-    }, 3500);
+    }, 5000);
 
     return () => clearInterval(timer);
   }, [isInView, groupTotal, isHovered, isActiveGroupExpanded]);
@@ -191,7 +192,7 @@ export const Experience: React.FC = () => {
               <div className="flex items-center gap-3">
                 {expWithLogo.logoUrl && (
                   <img
-                    src={expWithLogo.logoUrl}
+                    src={resolveAssetUrl(expWithLogo.logoUrl)}
                     alt={`${exp.company} logo`}
                     className="w-10 h-10 rounded-xl object-contain border border-zinc-200 bg-zinc-50 p-1 shrink-0"
                   />

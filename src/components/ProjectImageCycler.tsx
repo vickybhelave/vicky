@@ -1,5 +1,6 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { ChevronLeft, ChevronRight } from 'lucide-react';
+import { resolveAssetUrl } from '../utils/assetResolver';
 
 interface ProjectImageCyclerProps {
   images: string[];
@@ -18,7 +19,8 @@ export const ProjectImageCycler: React.FC<ProjectImageCyclerProps> = ({
   const [isHovered, setIsHovered] = useState(false);
   const timerRef = useRef<NodeJS.Timeout | null>(null);
 
-  const safeImages = images && images.length > 0 ? images : ['/src/assets/images/preview_calcchat_vault_1791614513466.jpg'];
+  const rawImages = images && images.length > 0 ? images : ['/src/assets/images/preview_calcchat_vault_1791614513466.jpg'];
+  const safeImages = rawImages.map((img) => resolveAssetUrl(img));
 
   useEffect(() => {
     // If only 1 image or hovered, do not cycle automatically

@@ -1,6 +1,7 @@
 import React, { useEffect, useMemo, useState } from 'react';
 import { useReducedMotion } from 'framer-motion';
 import { HERO_METRICS, PERSONAL_INFO } from '../data/portfolioData';
+import { resolveAssetUrl } from '../utils/assetResolver';
 import { ScrollReveal, StaggerContainer, StaggerItem } from './MotionPrimitives';
 import portraitDefaultOne from '../assets/images/vicky_hero_portrait.jpg';
 import portraitDefaultTwo from '../assets/images/vicky_hero_portrait_2.jpg';
@@ -27,7 +28,7 @@ const PORTRAIT_ASSET_MAP: Record<string, string> = {
 
 export function resolvePortraitSrc(src?: string): string {
   if (!src) return portraitDefaultTwo;
-  return PORTRAIT_ASSET_MAP[src] ?? src;
+  return PORTRAIT_ASSET_MAP[src] ?? resolveAssetUrl(src);
 }
 
 export type PortraitAspect = '4/3.5' | '1/1' | '3/4' | '4/3' | '16/10' | 'custom';
@@ -205,7 +206,7 @@ export const Hero: React.FC<HeroProps> = ({
     }
     window.location.href = link;
   };
-  const heroBgImage = PERSONAL_INFO.heroBackgroundImage || '';
+  const heroBgImage = PERSONAL_INFO.heroBackgroundImage ? resolveAssetUrl(PERSONAL_INFO.heroBackgroundImage) : '';
   const heroLayout = PERSONAL_INFO.heroLayout === 'centered' ? 'centered' : 'split';
   const metrics = HERO_METRICS.length > 0 ? HERO_METRICS : [];
 

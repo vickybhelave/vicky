@@ -70,7 +70,7 @@ export const Projects: React.FC = () => {
 
     const timer = setInterval(() => {
       setCurrentIndex((prev) => (prev + 1) % total);
-    }, 3000);
+    }, 5000);
 
     return () => clearInterval(timer);
   }, [isInView, total, isHovered, inspectedProject, lightboxState.isOpen]);

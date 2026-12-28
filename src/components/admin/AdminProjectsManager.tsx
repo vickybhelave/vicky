@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { Plus, Trash2, ArrowUp, ArrowDown, Star, Eye, EyeOff, FolderKanban } from 'lucide-react';
 import { MediaAsset, MediaCategory, Project } from '../../types';
+import { resolveAssetUrl } from '../../utils/assetResolver';
 import {
   AdminSectionHeader,
   CmsEditorProps,
@@ -396,7 +397,7 @@ export const AdminProjectsManager: React.FC<AdminProjectsManagerProps> = ({
                   <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 pt-2">
                     {(current.images || []).map((imgUrl, sIdx) => (
                       <div key={`${imgUrl}-${sIdx}`} className="relative group rounded-lg overflow-hidden border border-zinc-200 bg-white">
-                        <img src={imgUrl} alt={`Screenshot ${sIdx + 1}`} className="w-full h-16 object-cover" />
+                        <img src={resolveAssetUrl(imgUrl)} alt={`Screenshot ${sIdx + 1}`} className="w-full h-16 object-cover" />
                         <button
                           type="button"
                           onClick={() =>

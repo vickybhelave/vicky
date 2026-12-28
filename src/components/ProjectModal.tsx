@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { Project } from '../types';
 import { ImageLightboxModal } from './ImageLightboxModal';
+import { resolveAssetUrl } from '../utils/assetResolver';
 import { sound } from '../utils/audio';
 import { 
   X, 
@@ -50,10 +51,11 @@ export const ProjectModal: React.FC<ProjectModalProps> = ({
 
   if (!project) return null;
 
-  const projectImages = project.images && project.images.length > 0 
+  const rawImages = project.images && project.images.length > 0 
     ? project.images 
     : [project.image];
-  const activeImage = projectImages[modalImageIndex] || project.image;
+  const projectImages = rawImages.map((img) => resolveAssetUrl(img));
+  const activeImage = projectImages[modalImageIndex] || resolveAssetUrl(project.image);
 
   return (
     <>

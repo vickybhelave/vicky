@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { Upload, Trash2, Copy, Check, FileText, Image as ImageIcon, ExternalLink } from 'lucide-react';
 import { MediaAsset, MediaCategory } from '../../types';
+import { resolveAssetUrl } from '../../utils/assetResolver';
 import { AdminSectionHeader, CmsEditorProps, cardCls, inputCls, labelCls } from './adminShared';
 
 interface AdminMediaLibraryProps extends CmsEditorProps {
@@ -158,7 +159,7 @@ export const AdminMediaLibrary: React.FC<AdminMediaLibraryProps> = ({
                 <div>
                   <div className="h-36 rounded-xl bg-zinc-100 border border-zinc-200 overflow-hidden flex items-center justify-center mb-2.5">
                     {isImage ? (
-                      <img src={asset.url} alt={asset.name} className="w-full h-full object-contain" />
+                      <img src={resolveAssetUrl(asset.url)} alt={asset.name} className="w-full h-full object-contain" />
                     ) : (
                       <div className="flex flex-col items-center gap-1 text-red-600">
                         <FileText className="w-9 h-9" />
