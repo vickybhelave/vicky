@@ -53,7 +53,7 @@ export const DEFAULT_PORTFOLIO = {
     heroCtaTertiaryLink: '#contact',
     heroBackgroundImage: '',
     heroLayout: 'split',
-    portraitImage: '/src/assets/images/vicky_hero_portrait_2.jpg',
+    portraitImage: '/src/assets/images/vicky_profile_portrait.jpg',
     portraitZoom: 1.08,
     portraitPosX: 54,
     portraitPosY: 38,

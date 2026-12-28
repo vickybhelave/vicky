@@ -75,7 +75,7 @@ export const PERSONAL_INFO = {
   heroCtaTertiaryLink: "#contact",
   heroBackgroundImage: "",
   heroLayout: "split" as "split" | "centered",
-  portraitImage: "/src/assets/images/vicky_hero_portrait_2.jpg",
+  portraitImage: "/src/assets/images/vicky_profile_portrait.jpg",
   portraitZoom: 1.08,
   portraitPosX: 54,
   portraitPosY: 38,

@@ -4,7 +4,7 @@ import { HERO_METRICS, PERSONAL_INFO } from '../data/portfolioData';
 import { resolveAssetUrl } from '../utils/assetResolver';
 import { ScrollReveal, StaggerContainer, StaggerItem } from './MotionPrimitives';
 import portraitDefaultOne from '../assets/images/vicky_hero_portrait.jpg';
-import portraitDefaultTwo from '../assets/images/vicky_hero_portrait_2.jpg';
+import portraitDefaultProfile from '../assets/images/vicky_profile_portrait.jpg';
 import { 
   ChevronRight, 
   GraduationCap,
@@ -23,11 +23,14 @@ const METRIC_ICONS: Record<string, React.ComponentType<{ className?: string }>> 
 
 const PORTRAIT_ASSET_MAP: Record<string, string> = {
   '/src/assets/images/vicky_hero_portrait.jpg': portraitDefaultOne,
-  '/src/assets/images/vicky_hero_portrait_2.jpg': portraitDefaultTwo
+  '/src/assets/images/vicky_profile_portrait.jpg': portraitDefaultProfile,
+  '/src/assets/images/vicky_hero_portrait_2.jpg': portraitDefaultProfile,
+  '/uploads/1798432312060-cc84654b-0eff-4201-b67d-cff0f68da44b.jpeg': portraitDefaultProfile,
+  '/uploads/1798188276894-dd3cf345-9cb6-4736-ae36-5c9557bb90ec.jpeg': portraitDefaultProfile,
 };
 
 export function resolvePortraitSrc(src?: string): string {
-  if (!src) return portraitDefaultTwo;
+  if (!src) return portraitDefaultProfile;
   return PORTRAIT_ASSET_MAP[src] ?? resolveAssetUrl(src);
 }
 
