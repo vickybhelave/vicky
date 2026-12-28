@@ -34,7 +34,16 @@ export const Experience: React.FC = () => {
       'SEO improvements',
       'Google Analytics and website performance tracking',
       'website content, pages, images, and other dynamic information',
-      'website functionality, user experience, and overall performance'
+      'website functionality, user experience, and overall performance',
+      'daily academic schedules',
+      'campus schedules and daily routines',
+      'morning exercise schedules',
+      'conflict resolution',
+      'campus decorum',
+      'campus rules, guidelines, and non-negotiable policies',
+      'fair and transparent decision-making',
+      'room and bed reallocation processes',
+      'positive learning environment'
     ];
 
     for (const phrase of boldPhrases) {
@@ -76,8 +85,8 @@ export const Experience: React.FC = () => {
             </ScrollReveal>
 
             <ScrollReveal direction="right" className="text-[11px] font-mono text-zinc-500 max-w-xs text-left md:text-right">
-              <div>𝑨𝑪𝑻𝑰𝑽𝑬 𝑬𝑵𝑮𝑨𝑮𝑬𝑴𝑬𝑵𝑻: <span className="text-[#FF6A00] font-bold">𝑺𝑫𝑬 𝑰𝑵𝑻𝑬𝑹𝑵𝑺𝑯𝑰𝑷</span></div>
-              <div>𝑬𝑵𝑽𝑰𝑹𝑶𝑵𝑴𝑬𝑵𝑻: 𝑷𝑹𝑶𝑫𝑼𝑪𝑻𝑰𝑶𝑵 𝑫𝑬𝑷𝑳𝑶𝒀𝑴𝑬𝑵𝑻𝑺</div>
+              <div>𝑨𝑪𝑻𝑰𝑽𝑬 𝑹𝑶𝑳𝑬𝑺: <span className="text-[#FF6A00] font-bold">0{visibleExperiences.length} 𝑽𝑬𝑹𝑰𝑭𝑰𝑬𝑫 𝑷𝑶𝑺𝑰𝑻𝑰𝑶𝑵𝑺</span></div>
+              <div>𝑺𝑫𝑬 𝑰𝑵𝑻𝑬𝑹𝑵𝑺𝑯𝑰𝑷 & 𝑪𝑨𝑴𝑷𝑼𝑺 𝑳𝑬𝑨𝑫𝑬𝑹𝑺𝑯𝑰𝑷</div>
             </ScrollReveal>
           </div>
 
@@ -85,7 +94,17 @@ export const Experience: React.FC = () => {
           <div className="space-y-5">
             {visibleExperiences.map((exp, expIdx) => {
               const isExpanded = !!expandedMap[expIdx];
-              const companyUrl = exp.projects?.[0]?.url || (exp.company.toLowerCase().includes('trivotours') ? 'https://www.trivotours.com/' : undefined);
+              const isNavGurukul = exp.company.toLowerCase().includes('navgurukul');
+              const companyUrl =
+                exp.projects?.[0]?.url ||
+                (exp.company.toLowerCase().includes('trivotours')
+                  ? 'https://www.trivotours.com/'
+                  : isNavGurukul
+                    ? 'https://www.linkedin.com/school/13245704/'
+                    : undefined);
+              const roleBadgeSubtitle = isNavGurukul
+                ? 'Campus Leadership & Operations'
+                : 'Live Production Team';
               const expWithLogo = exp as typeof exp & { logoUrl?: string };
 
               return (
@@ -97,11 +116,11 @@ export const Experience: React.FC = () => {
             {/* Header: Title, Company, Date & Mode */}
             <div className="flex flex-col md:flex-row md:items-start justify-between gap-3 border-b border-zinc-200 pb-4 mb-4">
               <ScrollReveal direction="left" delay={0.1} className="space-y-1.5">
-                <div className="flex items-center gap-2 text-[11px] font-mono text-zinc-600">
+                <div className="flex items-center gap-2 text-[11px] font-mono text-zinc-600 flex-wrap">
                   <Briefcase className="w-3.5 h-3.5 text-[#FF6A00]" />
                   <span className="font-semibold uppercase tracking-wider text-[#FF6A00]">𝑽𝑬𝑹𝑰𝑭𝑰𝑬𝑫 𝑾𝑶𝑹𝑲 𝑬𝑿𝑷𝑬𝑹𝑰𝑬𝑵𝑪𝑬</span>
                   <span className="text-zinc-300">•</span>
-                  <span className="text-zinc-500">𝑳𝒊𝒗𝒆 𝑷𝒓𝒐𝒅𝒖𝒄𝒕𝒊𝒐𝒏 𝑻𝒆𝒂𝒎</span>
+                  <span className="text-zinc-500">{roleBadgeSubtitle}</span>
                 </div>
 
                 {/* Job Title & Company */}

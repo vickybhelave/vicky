@@ -746,6 +746,40 @@ export const EXPERIENCE_DATA: ExperienceItem[] = [
       "Vercel",
       "Render"
     ]
+  },
+  {
+    company: "NavGurukul Foundation",
+    position: "Discipline Coordinator (DISCO)",
+    workMode: "Remote",
+    location: "Dharamshala, Himachal Pradesh, India · Remote",
+    period: "Jan 2026 – Apr 2026 · 4 mos",
+    status: "COMPLETED_ROLE",
+    description: "As a Discipline Coordinator (DISCO) at NavGurukul Foundation, I contribute to maintaining a disciplined, respectful, and structured campus environment. I work closely with students, faculty, and the student council to ensure smooth daily operations and promote accountability.",
+    responsibilities: [
+      "Coordinated daily academic schedules and encouraged students to maintain punctuality and discipline.",
+      "Worked with faculty and student council members to manage campus schedules and daily routines.",
+      "Helped organize morning exercise schedules and maintain student participation.",
+      "Facilitated conflict resolution among students through fair communication, active listening, and mediation.",
+      "Maintained campus decorum by promoting discipline, cleanliness, safety, and mutual respect.",
+      "Communicated campus rules, guidelines, and non-negotiable policies to students.",
+      "Supported fair and transparent decision-making while addressing disciplinary concerns.",
+      "Coordinated room and bed reallocation processes to promote fairness and equal opportunities.",
+      "Encouraged students to take responsibility for their actions and maintain a positive learning environment."
+    ],
+    projects: [],
+    technologies: [
+      "Conflict Resolution",
+      "Discipline Management",
+      "Decision-Making",
+      "Communication",
+      "Active Listening",
+      "Student Management",
+      "Problem Solving",
+      "Team Coordination",
+      "Leadership",
+      "Empathy",
+      "Campus Operations"
+    ]
   }
 ];
 
