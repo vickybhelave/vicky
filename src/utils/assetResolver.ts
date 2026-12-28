@@ -1,3 +1,5 @@
+import { apiUrl } from './api';
+
 const BUNDLED_ASSETS = import.meta.glob<string>('/src/assets/images/**/*', {
   eager: true,
   import: 'default',
@@ -36,6 +38,10 @@ export function resolveAssetUrl(src?: string | null): string {
   const lower = withLeadingSlash.toLowerCase();
   if (NORMALIZED_ASSET_MAP[lower]) {
     return NORMALIZED_ASSET_MAP[lower];
+  }
+
+  if (trimmed.startsWith('/api/') || trimmed.startsWith('/uploads/')) {
+    return apiUrl(trimmed);
   }
 
   return trimmed;

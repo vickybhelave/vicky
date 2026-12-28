@@ -25,8 +25,6 @@ const PORTRAIT_ASSET_MAP: Record<string, string> = {
   '/src/assets/images/vicky_hero_portrait.jpg': portraitDefaultOne,
   '/src/assets/images/vicky_profile_portrait.jpg': portraitDefaultProfile,
   '/src/assets/images/vicky_hero_portrait_2.jpg': portraitDefaultProfile,
-  '/uploads/1798432312060-cc84654b-0eff-4201-b67d-cff0f68da44b.jpeg': portraitDefaultProfile,
-  '/uploads/1798188276894-dd3cf345-9cb6-4736-ae36-5c9557bb90ec.jpeg': portraitDefaultProfile,
 };
 
 export function resolvePortraitSrc(src?: string): string {
@@ -80,9 +78,9 @@ export const Hero: React.FC<HeroProps> = ({
   portraitOverride
 }) => {
   const portraitSrc = resolvePortraitSrc(portraitOverride?.image ?? PERSONAL_INFO.portraitImage);
-  const portraitZoom = Number(portraitOverride?.zoom ?? PERSONAL_INFO.portraitZoom ?? 1.08);
-  const portraitPosX = Number(portraitOverride?.posX ?? PERSONAL_INFO.portraitPosX ?? 54);
-  const portraitPosY = Number(portraitOverride?.posY ?? PERSONAL_INFO.portraitPosY ?? 56);
+  const portraitZoom = Number(portraitOverride?.zoom ?? PERSONAL_INFO.portraitZoom ?? 1);
+  const portraitPosX = Number(portraitOverride?.posX ?? PERSONAL_INFO.portraitPosX ?? 50);
+  const portraitPosY = Number(portraitOverride?.posY ?? PERSONAL_INFO.portraitPosY ?? 24);
   const portraitWidth = Number(portraitOverride?.width ?? PERSONAL_INFO.portraitWidth ?? 440);
   const portraitAspect = (portraitOverride?.aspect ?? PERSONAL_INFO.portraitAspect ?? '4/3.5') as PortraitAspect;
   const portraitCustomHeight = Number(portraitOverride?.customHeight ?? PERSONAL_INFO.portraitCustomHeight ?? 420);

@@ -10,6 +10,7 @@ import {
   Shield,
   CheckCircle2,
   AlertCircle,
+  UploadCloud,
 } from 'lucide-react';
 import {
   HeroMetricItem,
@@ -34,6 +35,9 @@ interface AdminContentManagerProps {
   onChange: (updater: (prev: PortfolioSnapshot) => PortfolioSnapshot) => void;
   onUploadFile: (file: File, category: MediaCategory) => Promise<MediaAsset>;
   onResetSection: (section: 'hero' | 'about' | 'contact-nav') => void;
+  onPublishLive?: () => void;
+  isPublishing?: boolean;
+  hasDraftChanges?: boolean;
 }
 
 export const AdminContentManager: React.FC<AdminContentManagerProps> = ({
@@ -42,6 +46,9 @@ export const AdminContentManager: React.FC<AdminContentManagerProps> = ({
   onChange,
   onUploadFile,
   onResetSection,
+  onPublishLive,
+  isPublishing = false,
+  hasDraftChanges = false,
 }) => {
   const dragOrigin = useRef<{ clientX: number; clientY: number; posX: number; posY: number } | null>(null);
   const [pwdForm, setPwdForm] = useState({ currentPassword: '', newPassword: '', confirmPassword: '' });
@@ -58,9 +65,9 @@ export const AdminContentManager: React.FC<AdminContentManagerProps> = ({
     }));
   };
 
-  const posX = Number(info.portraitPosX ?? 54);
-  const posY = Number(info.portraitPosY ?? 38);
-  const zoom = Number(info.portraitZoom ?? 1.08);
+  const posX = Number(info.portraitPosX ?? 50);
+  const posY = Number(info.portraitPosY ?? 24);
+  const zoom = Number(info.portraitZoom ?? 1);
   const width = Number(info.portraitWidth ?? 420);
   const aspect = (info.portraitAspect as PortraitAspect) || '1/1';
   const customHeight = Number(info.portraitCustomHeight ?? 420);
@@ -302,6 +309,26 @@ export const AdminContentManager: React.FC<AdminContentManagerProps> = ({
                 />
               </div>
             </div>
+
+            {onPublishLive && (
+              <div className="pt-2 border-t border-zinc-100 space-y-2">
+                <button
+                  type="button"
+                  onClick={onPublishLive}
+                  disabled={isPublishing}
+                  className="w-full py-2.5 px-4 rounded-xl bg-[#FF6A00] hover:bg-orange-600 text-white text-xs font-mono font-bold uppercase tracking-wider flex items-center justify-center gap-2 shadow-xs cursor-pointer disabled:opacity-50 transition-colors"
+                >
+                  <UploadCloud className="w-4 h-4" />
+                  <span>
+                    {isPublishing
+                      ? 'Publishing Live...'
+                      : hasDraftChanges
+                        ? 'Save & Publish Profile Live (For All Visitors)'
+                        : 'Profile Synced Live — Publish Updates'}
+                  </span>
+                </button>
+              </div>
+            )}
           </div>
 
           {/* Hero Copy, CTAs, Background, Metrics */}

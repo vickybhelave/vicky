@@ -16,7 +16,8 @@ const mediaSchema = new mongoose.Schema(
     },
     cloudinaryPublicId: { type: String, default: '' },
     resourceType: { type: String, enum: ['image', 'raw'], default: 'image' },
-    storageProvider: { type: String, enum: ['cloudinary', 'local'], default: 'local' },
+    storageProvider: { type: String, enum: ['cloudinary', 'local', 'mongodb'], default: 'local' },
+    binaryBase64: { type: String, default: '', select: false },
     uploadedAt: { type: String, default: () => new Date().toISOString() },
   },
   { timestamps: true, versionKey: false, collection: 'mediaassets' }

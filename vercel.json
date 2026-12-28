@@ -6,7 +6,11 @@
       "destination": "/api/index.js"
     },
     {
-      "source": "/((?!assets/|uploads/|favicon\\.png|resume\\.pdf).*)",
+      "source": "/uploads/(.*)",
+      "destination": "/api/index.js"
+    },
+    {
+      "source": "/((?!assets/|favicon\\.png|resume\\.pdf).*)",
       "destination": "/index.html"
     }
   ],

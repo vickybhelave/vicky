@@ -993,6 +993,9 @@ export function AdminDashboard({ onExitAdmin, onPortfolioUpdated }: AdminDashboa
               onChange={updateSnapshot}
               onUploadFile={handleUploadFile}
               onResetSection={handleResetSection}
+              onPublishLive={publishLive}
+              isPublishing={isBusy}
+              hasDraftChanges={dirty}
             />
           )}
 

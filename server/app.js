@@ -54,9 +54,9 @@ export const DEFAULT_PORTFOLIO = {
     heroBackgroundImage: '',
     heroLayout: 'split',
     portraitImage: '/src/assets/images/vicky_profile_portrait.jpg',
-    portraitZoom: 1.08,
-    portraitPosX: 54,
-    portraitPosY: 38,
+    portraitZoom: 1,
+    portraitPosX: 50,
+    portraitPosY: 24,
     portraitWidth: 420,
     portraitAspect: '1/1',
     portraitCustomHeight: 420,
@@ -389,6 +389,22 @@ export function createCmsApp(options = {}) {
     }
   });
 
+  app.get('/api/media/file/:id', async (req, res, next) => {
+    try {
+      const item = await repo.getMediaFileById(req.params.id);
+      if (!item || !item.binaryBase64) {
+        return res.status(404).json({ error: 'Media file not found.' });
+      }
+      const buffer = Buffer.from(item.binaryBase64, 'base64');
+      res.setHeader('Content-Type', item.mimeType || 'application/octet-stream');
+      res.setHeader('Cache-Control', 'public, max-age=31536000, immutable');
+      res.setHeader('Content-Length', String(buffer.length));
+      return res.send(buffer);
+    } catch (err) {
+      next(err);
+    }
+  });
+
   app.get('/api/admin/session', (req, res) => {
     setNoCacheHeaders(res);
     res.json({
@@ -568,6 +584,7 @@ export function createCmsApp(options = {}) {
         const category = ALLOWED_MEDIA_CATEGORIES.has(rawCategory) ? rawCategory : 'general';
         const isPdf = uploadedFile.mimetype === 'application/pdf';
 
+        const mediaId = `media-${randomUUID()}`;
         const uploaded = await uploadMediaBuffer(uploadedFile.buffer, {
           originalname: uploadedFile.originalname,
           mimetype: uploadedFile.mimetype,
@@ -575,17 +592,21 @@ export function createCmsApp(options = {}) {
           uploadDir,
         });
 
+        const useMongoBinary = uploaded.storageProvider === 'local' && isMongoConnected();
+        const resolvedUrl = useMongoBinary ? `/api/media/file/${mediaId}` : uploaded.url;
+
         const asset = await repo.createMediaRecord({
-          id: `media-${randomUUID()}`,
+          id: mediaId,
           name: uploadedFile.originalname || 'uploaded-asset',
-          url: uploaded.url,
+          url: resolvedUrl,
           type: isPdf ? 'pdf' : 'image',
           mimeType: uploadedFile.mimetype,
           size: uploadedFile.size,
           category,
           cloudinaryPublicId: uploaded.cloudinaryPublicId,
           resourceType: uploaded.resourceType,
-          storageProvider: uploaded.storageProvider,
+          storageProvider: useMongoBinary ? 'mongodb' : uploaded.storageProvider,
+          binaryBase64: useMongoBinary ? uploadedFile.buffer.toString('base64') : '',
           uploadedAt: new Date().toISOString(),
         });
 

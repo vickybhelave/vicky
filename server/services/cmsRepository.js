@@ -31,6 +31,7 @@ function stripMongoFields(doc) {
   delete copy.stage;
   delete copy.createdAt;
   delete copy.updatedAt;
+  delete copy.binaryBase64;
   return copy;
 }
 
@@ -433,9 +434,18 @@ export function createCmsRepository({ filePath, seedFilePath, mediaFilePath, upl
       return stripMongoFields(created.toObject());
     }
     const list = await listMedia();
-    list.unshift(asset);
+    const { binaryBase64: _ignored, ...cleanAsset } = asset;
+    list.unshift(cleanAsset);
     writeFileSync(mediaFilePath, JSON.stringify(list, null, 2), 'utf8');
-    return asset;
+    return cleanAsset;
+  }
+
+  async function getMediaFileById(id) {
+    if (!id || typeof id !== 'string') return null;
+    if (isMongoConnected()) {
+      return Media.findOne({ id }).select('+binaryBase64').lean();
+    }
+    return null;
   }
 
   async function findAndDeleteMediaRecord(id) {
@@ -460,6 +470,7 @@ export function createCmsRepository({ filePath, seedFilePath, mediaFilePath, upl
     resetSectionOrAll,
     listMedia,
     createMediaRecord,
+    getMediaFileById,
     findAndDeleteMediaRecord,
     COLLECTION_MODELS,
   };
