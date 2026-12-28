@@ -1,5 +1,5 @@
 import React, { useEffect, useMemo, useState } from 'react';
-import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
+import { useReducedMotion } from 'framer-motion';
 import { HERO_METRICS, PERSONAL_INFO } from '../data/portfolioData';
 import { ScrollReveal, StaggerContainer, StaggerItem } from './MotionPrimitives';
 import portraitDefaultOne from '../assets/images/vicky_hero_portrait.jpg';
@@ -111,17 +111,59 @@ export const Hero: React.FC<HeroProps> = ({
   }, [heroRole]);
 
   const [roleIndex, setRoleIndex] = useState(0);
+  const [typedLength, setTypedLength] = useState(0);
+  const [isDeleting, setIsDeleting] = useState(false);
+
+  const currentRoleTarget = rolesList[roleIndex % rolesList.length] || heroRole;
 
   useEffect(() => {
     setRoleIndex(0);
-    if (rolesList.length <= 1) return undefined;
-    const timer = window.setInterval(() => {
-      setRoleIndex((prev) => (prev + 1) % rolesList.length);
-    }, 2400);
-    return () => window.clearInterval(timer);
+    setTypedLength(0);
+    setIsDeleting(false);
   }, [rolesList]);
 
-  const activeRoleText = rolesList[roleIndex % rolesList.length] || heroRole;
+  useEffect(() => {
+    if (rolesList.length === 0) return undefined;
+
+    if (prefersReducedMotion) {
+      setTypedLength(currentRoleTarget.length);
+      if (rolesList.length <= 1) return undefined;
+      const timer = window.setInterval(() => {
+        setRoleIndex((prev) => (prev + 1) % rolesList.length);
+      }, 2600);
+      return () => window.clearInterval(timer);
+    }
+
+    if (!isDeleting && typedLength < currentRoleTarget.length) {
+      const timer = window.setTimeout(() => {
+        setTypedLength((prev) => prev + 1);
+      }, 65);
+      return () => window.clearTimeout(timer);
+    }
+
+    if (!isDeleting && typedLength >= currentRoleTarget.length) {
+      if (rolesList.length <= 1) return undefined;
+      const timer = window.setTimeout(() => {
+        setIsDeleting(true);
+      }, 1600);
+      return () => window.clearTimeout(timer);
+    }
+
+    if (isDeleting && typedLength > 0) {
+      const timer = window.setTimeout(() => {
+        setTypedLength((prev) => prev - 1);
+      }, 36);
+      return () => window.clearTimeout(timer);
+    }
+
+    const timer = window.setTimeout(() => {
+      setIsDeleting(false);
+      setRoleIndex((prev) => (prev + 1) % rolesList.length);
+    }, 280);
+    return () => window.clearTimeout(timer);
+  }, [currentRoleTarget, isDeleting, prefersReducedMotion, rolesList.length, typedLength]);
+
+  const activeRoleText = currentRoleTarget.slice(0, typedLength);
   const heroBio =
     portraitOverride?.bio ??
     PERSONAL_INFO.heroBio ??
@@ -209,19 +251,17 @@ export const Hero: React.FC<HeroProps> = ({
               </h1>
             </ScrollReveal>
             <ScrollReveal direction="left" delay={0.1}>
-              <div className="min-h-[2rem] sm:min-h-[2.35rem] md:min-h-[2.6rem] xl:min-h-[2.9rem] pt-0.5 flex items-center justify-center lg:justify-start overflow-hidden">
-                <AnimatePresence mode="wait">
-                  <motion.p
-                    key={activeRoleText}
-                    initial={prefersReducedMotion ? { opacity: 0 } : { opacity: 0, y: 12 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    exit={prefersReducedMotion ? { opacity: 0 } : { opacity: 0, y: -12 }}
-                    transition={{ duration: 0.38, ease: [0.22, 1, 0.36, 1] }}
-                    className="text-lg sm:text-2xl md:text-3xl lg:text-3xl xl:text-4xl font-bold font-sans-modern text-zinc-700 tracking-tight"
-                  >
-                    {activeRoleText}
-                  </motion.p>
-                </AnimatePresence>
+              <div className="min-h-[2rem] sm:min-h-[2.35rem] md:min-h-[2.6rem] xl:min-h-[2.9rem] pt-0.5 flex items-center justify-center lg:justify-start">
+                <p
+                  aria-label={currentRoleTarget}
+                  className="text-lg sm:text-2xl md:text-3xl lg:text-3xl xl:text-4xl font-bold font-sans-modern text-zinc-700 tracking-tight inline-flex items-center"
+                >
+                  <span>{activeRoleText}</span>
+                  <span
+                    className="inline-block w-[2.5px] sm:w-[3px] h-[0.95em] bg-[#FF6A00] ml-1 align-middle animate-pulse"
+                    aria-hidden="true"
+                  />
+                </p>
               </div>
               <p className="text-sm sm:text-base md:text-[17px] text-zinc-600 font-sans-modern leading-relaxed max-w-2xl mx-auto lg:mx-0 pt-1.5">
                 {heroBio}
