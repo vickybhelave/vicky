@@ -290,21 +290,21 @@ export const ServicesPage: React.FC<ServicesPageProps> = ({
         id="services-hero"
         className="w-full mt-0 mb-6 sm:mb-8 bg-white border-b border-zinc-200/90 shadow-[0_10px_35px_rgba(0,0,0,0.05)] rounded-b-[28px] sm:rounded-b-[36px] lg:rounded-b-[42px] overflow-hidden"
       >
-        <div className="w-full max-w-[1600px] mx-auto min-h-[calc(90vh-4rem)] flex flex-col justify-center pt-8 sm:pt-12 pb-14 sm:pb-20 px-4 sm:px-8 xl:px-14 cyber-grid relative">
+        <div className="w-full max-w-[1600px] mx-auto lg:min-h-[calc(90vh-4rem)] flex flex-col justify-center pt-6 sm:pt-12 pb-10 sm:pb-20 px-4 sm:px-8 xl:px-14 cyber-grid relative">
           
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-8 items-center flex-1 z-10">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-8 items-center flex-1 z-10">
             
             {/* Hero Left Content */}
-            <ScrollReveal direction="left" className="lg:col-span-7 xl:col-span-8 space-y-5 sm:space-y-6 min-w-0">
+            <ScrollReveal direction="left" className="lg:col-span-7 xl:col-span-8 space-y-4 sm:space-y-6 min-w-0 text-center lg:text-left">
               
               {/* Small Label */}
-              <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-orange-50 border border-[#FF6A00]/30 text-[#FF6A00] text-xs font-mono font-semibold tracking-wider uppercase">
+              <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-orange-50 border border-[#FF6A00]/30 text-[#FF6A00] text-[11px] sm:text-xs font-mono font-semibold tracking-wider uppercase mx-auto lg:mx-0">
                 <span className="w-2 h-2 rounded-full bg-[#FF6A00] animate-pulse shadow-[0_0_6px_#FF6A00]" />
                 WHAT I OFFER / SERVICES
               </div>
 
               {/* Main Heading */}
-              <h1 className="text-3xl sm:text-5xl md:text-6xl xl:text-7xl font-black font-sans-modern text-zinc-900 tracking-tight leading-[1.1]">
+              <h1 className="text-[2rem] sm:text-5xl md:text-6xl xl:text-7xl font-black font-sans-modern text-zinc-900 tracking-tight leading-[1.12]">
                 Building Digital Experiences{' '}
                 <span className="bg-gradient-to-r from-[#FF6A00] via-[#FFA726] to-[#FF8C38] bg-clip-text text-transparent">
                   That Work.
@@ -312,41 +312,41 @@ export const ServicesPage: React.FC<ServicesPageProps> = ({
               </h1>
 
               {/* Description */}
-              <p className="text-base sm:text-lg md:text-xl text-zinc-600 font-sans-modern leading-relaxed max-w-3xl">
+              <p className="text-sm sm:text-lg md:text-xl text-zinc-600 font-sans-modern leading-relaxed max-w-3xl mx-auto lg:mx-0">
                 I help turn ideas into functional, responsive, and scalable digital products through full-stack development, modern web technologies, and AI-assisted workflows.
               </p>
 
               {/* Two CTA Buttons */}
-              <div className="flex flex-wrap items-center gap-4 pt-4">
+              <div className="flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center justify-center lg:justify-start gap-3 sm:gap-4 pt-2 sm:pt-4">
                 <button
                   onClick={scrollToCoreServices}
-                  className="px-6 py-3.5 rounded-xl bg-[#FF6A00] hover:bg-[#FFA726] text-black font-sans-modern font-bold text-xs tracking-wider uppercase transition-all shadow-[0_4px_16px_rgba(255,106,0,0.3)] hover:shadow-[0_6px_20px_rgba(255,106,0,0.45)] cursor-pointer flex items-center gap-2 hover:-translate-y-0.5"
+                  className="w-full sm:w-auto px-6 py-3.5 rounded-xl bg-[#FF6A00] hover:bg-[#FFA726] text-black font-sans-modern font-bold text-xs tracking-wider uppercase transition-all shadow-[0_4px_16px_rgba(255,106,0,0.3)] hover:shadow-[0_6px_20px_rgba(255,106,0,0.45)] cursor-pointer flex items-center justify-center gap-2 hover:-translate-y-0.5 whitespace-nowrap"
                 >
                   <span>𝑬𝒙𝒑𝒍𝒐𝒓𝒆 𝑴𝒚 𝑺𝒆𝒓𝒗𝒊𝒄𝒆𝒔</span>
-                  <ArrowRight className="w-4 h-4" />
+                  <ArrowRight className="w-4 h-4 shrink-0" />
                 </button>
 
                 <button
                   onClick={onNavigateToContact}
-                  className="px-6 py-3.5 rounded-xl border border-zinc-300 bg-white hover:bg-zinc-50 hover:border-[#FF6A00] text-zinc-800 font-sans-modern font-bold text-xs tracking-wider uppercase transition-all shadow-xs cursor-pointer flex items-center gap-2 hover:-translate-y-0.5"
+                  className="w-full sm:w-auto px-6 py-3.5 rounded-xl border border-zinc-300 bg-white hover:bg-zinc-50 hover:border-[#FF6A00] text-zinc-800 font-sans-modern font-bold text-xs tracking-wider uppercase transition-all shadow-xs cursor-pointer flex items-center justify-center gap-2 hover:-translate-y-0.5 whitespace-nowrap"
                 >
                   <span>𝑳𝒆𝒕'𝒔 𝑫𝒊𝒔𝒄𝒖𝒔𝒔 𝒂 𝑷𝒓𝒐𝒋𝒆𝒄𝒕</span>
-                  <Send className="w-3.5 h-3.5 text-[#FF6A00]" />
+                  <Send className="w-3.5 h-3.5 text-[#FF6A00] shrink-0" />
                 </button>
               </div>
 
               {/* Verified Trust Strip */}
-              <div className="pt-4 border-t border-zinc-200/80 flex flex-wrap items-center gap-6 text-xs font-mono text-zinc-500">
-                <div className="flex items-center gap-1.5">
-                  <CheckCircle2 className="w-4 h-4 text-emerald-500" />
+              <div className="pt-4 border-t border-zinc-200/80 flex flex-wrap items-center justify-center lg:justify-start gap-x-4 gap-y-2 sm:gap-6 text-[11px] sm:text-xs font-mono text-zinc-500">
+                <div className="flex items-center gap-1.5 whitespace-nowrap">
+                  <CheckCircle2 className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-emerald-500 shrink-0" />
                   <span>3+ 𝑷𝑹𝑶𝑫𝑼𝑪𝑻𝑰𝑶𝑵 𝑩𝑼𝑰𝑳𝑫𝑺</span>
                 </div>
-                <div className="flex items-center gap-1.5">
-                  <CheckCircle2 className="w-4 h-4 text-emerald-500" />
+                <div className="flex items-center gap-1.5 whitespace-nowrap">
+                  <CheckCircle2 className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-emerald-500 shrink-0" />
                   <span>𝑴𝑬𝑹𝑵 & 𝑵𝑬𝑿𝑻.𝑱𝑺 𝑺𝑻𝑨𝑪𝑲</span>
                 </div>
-                <div className="flex items-center gap-1.5">
-                  <CheckCircle2 className="w-4 h-4 text-emerald-500" />
+                <div className="flex items-center gap-1.5 whitespace-nowrap">
+                  <CheckCircle2 className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-emerald-500 shrink-0" />
                   <span>𝑹𝑬𝑺𝑷𝑶𝑵𝑺𝑰𝑽𝑬 & 𝑨𝑪𝑪𝑬𝑺𝑺𝑰𝑩𝑳𝑬</span>
                 </div>
               </div>
@@ -370,7 +370,7 @@ export const ServicesPage: React.FC<ServicesPageProps> = ({
                 </div>
 
                 {/* Card Code Blueprint */}
-                <div className="space-y-3 font-mono text-xs text-zinc-300 overflow-x-auto">
+                <div className="space-y-3 font-mono text-[11px] sm:text-xs text-zinc-300 overflow-x-auto">
                   <div className="text-zinc-500">// 𝑬𝒏𝒈𝒊𝒏𝒆𝒆𝒓𝒊𝒏𝒈 𝑷𝒓𝒐𝒇𝒊𝒍𝒆 & 𝑺𝒆𝒓𝒗𝒊𝒄𝒆𝒔</div>
                   <div>
                     <span className="text-[#FF6A00]">𝒄𝒐𝒏𝒔𝒕</span> <span className="text-blue-400">𝒅𝒆𝒗𝒆𝒍𝒐𝒑𝒆𝒓</span> = &#123;
@@ -921,26 +921,26 @@ export const ServicesPage: React.FC<ServicesPageProps> = ({
             </p>
 
             {/* CTAs */}
-            <div className="flex flex-wrap items-center justify-center gap-4 pt-4">
+            <div className="flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center justify-center gap-3 sm:gap-4 pt-4">
               <button
                 onClick={onNavigateToContact}
-                className="px-7 py-4 rounded-xl bg-[#FF6A00] hover:bg-[#FFA726] text-black font-sans-modern font-bold text-xs tracking-wider uppercase transition-all shadow-[0_4px_20px_rgba(255,106,0,0.4)] hover:shadow-[0_6px_25px_rgba(255,106,0,0.6)] cursor-pointer flex items-center gap-2 hover:-translate-y-0.5"
+                className="w-full sm:w-auto px-7 py-4 rounded-xl bg-[#FF6A00] hover:bg-[#FFA726] text-black font-sans-modern font-bold text-xs tracking-wider uppercase transition-all shadow-[0_4px_20px_rgba(255,106,0,0.4)] hover:shadow-[0_6px_25px_rgba(255,106,0,0.6)] cursor-pointer flex items-center justify-center gap-2 hover:-translate-y-0.5 whitespace-nowrap"
               >
                 <span>𝑪𝒐𝒏𝒕𝒂𝒄𝒕 𝑴𝒆</span>
-                <Send className="w-4 h-4" />
+                <Send className="w-4 h-4 shrink-0" />
               </button>
 
               <button
                 onClick={onNavigateToProjects}
-                className="px-7 py-4 rounded-xl border border-zinc-700 bg-zinc-900 hover:bg-zinc-800 hover:border-[#FF6A00] text-white font-sans-modern font-bold text-xs tracking-wider uppercase transition-all shadow-xs cursor-pointer flex items-center gap-2 hover:-translate-y-0.5"
+                className="w-full sm:w-auto px-7 py-4 rounded-xl border border-zinc-700 bg-zinc-900 hover:bg-zinc-800 hover:border-[#FF6A00] text-white font-sans-modern font-bold text-xs tracking-wider uppercase transition-all shadow-xs cursor-pointer flex items-center justify-center gap-2 hover:-translate-y-0.5 whitespace-nowrap"
               >
                 <span>𝑬𝒙𝒑𝒍𝒐𝒓𝒆 𝑴𝒚 𝑷𝒓𝒐𝒋𝒆𝒄𝒕𝒔</span>
-                <ArrowRight className="w-4 h-4 text-[#FF6A00]" />
+                <ArrowRight className="w-4 h-4 text-[#FF6A00] shrink-0" />
               </button>
             </div>
 
             {/* Social Links */}
-            <div className="pt-8 border-t border-zinc-800/80 flex items-center justify-center gap-4">
+            <div className="pt-8 border-t border-zinc-800/80 flex flex-wrap items-center justify-center gap-3 sm:gap-4">
               <a
                 href={PERSONAL_INFO.github}
                 target="_blank"
