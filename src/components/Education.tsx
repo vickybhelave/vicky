@@ -178,10 +178,10 @@ export const Education: React.FC = () => {
                         ? { whileInView: { opacity: 1, y: 0 }, viewport: VIEWPORT_CONFIG }
                         : { animate: safeIndex === idx ? { opacity: 1, y: 0 } : { opacity: 0.4, y: 16 } })}
                       transition={{ duration: 0.65, ease: EASE_SMOOTH }}
-                      className="group relative p-5 sm:p-8 bg-white border border-zinc-200/90 hover:border-emerald-500/80 rounded-2xl transition-colors duration-300 shadow-xs overflow-hidden"
+                      className="group relative p-5 sm:p-8 bg-white border border-emerald-500/75 sm:border-zinc-200/90 sm:hover:border-emerald-500/80 rounded-2xl transition-colors duration-300 shadow-xs overflow-hidden"
                     >
                       {/* Subtle Glowing Emerald Top Highlight Bar on Hover */}
-                      <div className="absolute top-0 left-0 right-0 h-[3px] bg-gradient-to-r from-transparent via-emerald-500 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none" />
+                      <div className="absolute top-0 left-0 right-0 h-[3px] bg-gradient-to-r from-transparent via-emerald-500 to-transparent opacity-100 sm:opacity-0 sm:group-hover:opacity-100 transition-opacity duration-300 pointer-events-none" />
 
                       {/* Animated Timeline Track Bar */}
                       <div className="flex items-center gap-2.5 mb-4">
@@ -249,7 +249,7 @@ export const Education: React.FC = () => {
                             <StaggerItem
                               key={hIdx}
                               direction="fade-up-soft"
-                              className="relative flex items-start gap-2.5 text-xs sm:text-sm font-sans-modern text-zinc-700 bg-zinc-50 p-3 rounded-xl border border-zinc-200 hover:border-emerald-500/40 hover:bg-emerald-50/20 transition-colors"
+                              className="relative flex items-start gap-2.5 text-xs sm:text-sm font-sans-modern text-zinc-700 bg-zinc-50 p-3 rounded-xl border border-emerald-500/35 sm:border-zinc-200 sm:hover:border-emerald-500/40 hover:bg-emerald-50/20 transition-colors"
                             >
                               <span
                                 className="absolute -left-[19px] top-4 w-2 h-2 rounded-full bg-emerald-500 ring-2 ring-white"

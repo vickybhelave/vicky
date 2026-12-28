@@ -174,7 +174,7 @@ export const Certificates: React.FC = () => {
                       ? { whileInView: { opacity: 1, y: 0 }, viewport: VIEWPORT_CONFIG }
                       : { animate: safeIndex === idx ? { opacity: 1, y: 0 } : { opacity: 0.4, y: 16 } })}
                     transition={{ duration: 0.65, ease: EASE_SMOOTH }}
-                    className="group relative bg-white border border-zinc-200/90 hover:border-[#FF6A00] transition-colors duration-300 rounded-2xl overflow-hidden shadow-xs"
+                    className="group relative bg-white border border-[#FF6A00]/75 sm:border-zinc-200/90 sm:hover:border-[#FF6A00] transition-colors duration-300 rounded-2xl overflow-hidden shadow-xs"
                   >
                     {/* Top Full-Width Strip */}
                     <div className="w-full bg-zinc-50 border-b border-zinc-200 px-4 sm:px-6 py-2.5 flex flex-wrap items-center justify-between gap-2 overflow-hidden">
@@ -218,7 +218,7 @@ export const Certificates: React.FC = () => {
                         <ImageReveal delay={0.1}>
                         <div 
                           onClick={() => handleOpenLightbox(cert)}
-                          className="relative aspect-[4/3] w-full rounded-xl overflow-hidden border border-zinc-200/80 bg-white group-hover:border-[#FF6A00]/50 transition-all cursor-pointer shadow-sm group-hover:shadow-lg"
+                          className="relative aspect-[4/3] w-full rounded-xl overflow-hidden border border-[#FF6A00]/40 sm:border-zinc-200/80 bg-white sm:group-hover:border-[#FF6A00]/50 transition-all cursor-pointer shadow-sm group-hover:shadow-lg"
                         >
                           <img
                             src={resolveAssetUrl(cert.image)}

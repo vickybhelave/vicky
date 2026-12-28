@@ -308,7 +308,7 @@ export const Skills: React.FC = () => {
                         whileInView: 'visible',
                         viewport: { once: true, amount: 0.1, margin: '0px 0px -40px 0px' }
                       })}
-                  className="group relative bg-white rounded-2xl px-4 sm:px-6 py-4 sm:py-5 min-h-[72px] sm:min-h-[92px] shadow-[0_10px_25px_-4px_rgba(0,0,0,0.06),0_4px_10px_-2px_rgba(0,0,0,0.04)] hover:shadow-[0_18px_36px_-6px_rgba(0,0,0,0.12),0_6px_14px_rgba(0,0,0,0.06)] border border-zinc-100/80 hover:border-zinc-200/90 transition-all duration-300 hover:-translate-y-1.5 flex items-center justify-center gap-3 sm:gap-3.5 text-center cursor-pointer select-none min-w-0"
+                  className="group relative bg-white rounded-2xl px-4 sm:px-6 py-4 sm:py-5 min-h-[72px] sm:min-h-[92px] shadow-[0_10px_25px_-4px_rgba(0,0,0,0.06),0_4px_10px_-2px_rgba(0,0,0,0.04)] hover:shadow-[0_18px_36px_-6px_rgba(0,0,0,0.12),0_6px_14px_rgba(0,0,0,0.06)] border border-[#FF6A00]/45 sm:border-zinc-100/80 sm:hover:border-[#FF6A00]/60 transition-all duration-300 hover:-translate-y-1.5 flex items-center justify-center gap-3 sm:gap-3.5 text-center cursor-pointer select-none min-w-0"
                 >
                 {/* Centered Brand Icon */}
                 <div className="flex items-center justify-center group-hover:scale-105 transition-transform duration-300 shrink-0">

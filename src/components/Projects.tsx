@@ -196,7 +196,7 @@ export const Projects: React.FC = () => {
                         ? { whileInView: { opacity: 1, y: 0 }, viewport: VIEWPORT_CONFIG }
                         : { animate: safeIndex === idx ? { opacity: 1, y: 0 } : { opacity: 0.4, y: 16 } })}
                       transition={{ duration: 0.65, ease: EASE_SMOOTH }}
-                      className="group relative bg-white border border-zinc-200/90 hover:border-[#FF6A00] transition-colors duration-300 rounded-2xl overflow-hidden shadow-xs"
+                      className="group relative bg-white border border-[#FF6A00]/75 sm:border-zinc-200/90 sm:hover:border-[#FF6A00] transition-colors duration-300 rounded-2xl overflow-hidden shadow-xs"
                     >
                       {/* Top Full-Width Tech Stack Strip */}
                       <div className="w-full bg-zinc-50 border-b border-zinc-200 px-4 sm:px-5 py-2 flex items-center gap-3 overflow-hidden">

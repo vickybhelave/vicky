@@ -449,7 +449,7 @@ export const ServicesPage: React.FC<ServicesPageProps> = ({
                   whileInView="visible"
                   viewport={VIEWPORT_CONFIG}
                   transition={{ duration: 0.55, ease: EASE_SMOOTH, delay: (index % 3) * 0.07 }}
-                  className="group relative h-full bg-white border border-zinc-200/90 hover:border-[#FF6A00] rounded-2xl p-6 flex flex-col justify-between transition-all duration-300 shadow-2xs hover:shadow-[0_16px_32px_-6px_rgba(255,106,0,0.18)] hover:-translate-y-1.5"
+                  className="group relative h-full bg-white border border-[#FF6A00]/70 sm:border-zinc-200/90 sm:hover:border-[#FF6A00] rounded-2xl p-6 flex flex-col justify-between transition-all duration-300 shadow-2xs hover:shadow-[0_16px_32px_-6px_rgba(255,106,0,0.18)] hover:-translate-y-1.5"
                 >
                   <div>
                     {/* Top row: Number and Icon */}
@@ -537,7 +537,7 @@ export const ServicesPage: React.FC<ServicesPageProps> = ({
                 whileInView="visible"
                 viewport={VIEWPORT_CONFIG}
                 transition={{ duration: 0.55, ease: EASE_SMOOTH, delay: (idx % 3) * 0.07 }}
-                className="group relative bg-white border border-zinc-200/90 hover:border-[#FF6A00] rounded-2xl overflow-hidden transition-all duration-300 shadow-2xs hover:shadow-[0_16px_36px_-6px_rgba(255,106,0,0.2)] hover:-translate-y-1.5 flex flex-col justify-between"
+                className="group relative bg-white border border-[#FF6A00]/70 sm:border-zinc-200/90 sm:hover:border-[#FF6A00] rounded-2xl overflow-hidden transition-all duration-300 shadow-2xs hover:shadow-[0_16px_36px_-6px_rgba(255,106,0,0.2)] hover:-translate-y-1.5 flex flex-col justify-between"
               >
                 {/* Visual Preview Header */}
                 <div className="relative h-56 sm:h-60 w-full bg-[#06070a] overflow-hidden border-b border-zinc-200">
@@ -640,7 +640,7 @@ export const ServicesPage: React.FC<ServicesPageProps> = ({
                 whileInView="visible"
                 viewport={VIEWPORT_CONFIG}
                 transition={{ duration: 0.55, ease: EASE_SMOOTH, delay: (index % 3) * 0.07 }}
-                className="bg-zinc-50/80 border border-zinc-200/90 rounded-2xl p-6 hover:border-[#FF6A00] transition-all shadow-2xs hover:shadow-xs"
+                className="bg-zinc-50/80 border border-[#FF6A00]/70 sm:border-zinc-200/90 rounded-2xl p-6 sm:hover:border-[#FF6A00] transition-all shadow-2xs hover:shadow-xs"
               >
                 <div className="flex items-center gap-2.5 mb-4">
                   <span className="w-2 h-2 rounded-full bg-[#FF6A00]" />
@@ -706,7 +706,7 @@ export const ServicesPage: React.FC<ServicesPageProps> = ({
                 whileInView="visible"
                 viewport={VIEWPORT_CONFIG}
                 transition={{ duration: 0.55, ease: EASE_SMOOTH, delay: index * 0.08 }}
-                className="group relative bg-zinc-50/70 border border-zinc-200/90 hover:border-[#FF6A00] rounded-2xl p-6 transition-all duration-300 hover:shadow-md flex flex-col justify-between"
+                className="group relative bg-zinc-50/70 border border-[#FF6A00]/70 sm:border-zinc-200/90 sm:hover:border-[#FF6A00] rounded-2xl p-6 transition-all duration-300 hover:shadow-md flex flex-col justify-between"
               >
                 <div>
                   {/* Step Number Top */}
@@ -788,7 +788,7 @@ export const ServicesPage: React.FC<ServicesPageProps> = ({
                   whileInView="visible"
                   viewport={VIEWPORT_CONFIG}
                   transition={{ duration: 0.55, ease: EASE_SMOOTH, delay: (index % 3) * 0.07 }}
-                  className="group bg-white border border-zinc-200/90 hover:border-[#FF6A00] rounded-2xl p-6 transition-all duration-300 shadow-2xs hover:shadow-sm"
+                  className="group bg-white border border-[#FF6A00]/70 sm:border-zinc-200/90 sm:hover:border-[#FF6A00] rounded-2xl p-6 transition-all duration-300 shadow-2xs hover:shadow-sm"
                 >
                   <div className="w-10 h-10 rounded-xl bg-orange-50 border border-[#FF6A00]/30 flex items-center justify-center text-[#FF6A00] mb-4 group-hover:bg-[#FF6A00] group-hover:text-black transition-colors">
                     <IconComp className="w-5 h-5" />

@@ -174,10 +174,10 @@ export const Experience: React.FC = () => {
     const expWithLogo = exp as typeof exp & { logoUrl?: string };
 
     return (
-      <div className="relative p-5 sm:p-7 bg-white border border-zinc-200/90 hover:border-[#FF6A00] rounded-2xl transition-all duration-300 shadow-xs hover:shadow-[0_16px_36px_-6px_rgba(255,106,0,0.2),0_6px_16px_rgba(0,0,0,0.04)] group overflow-hidden">
+      <div className="relative p-5 sm:p-7 bg-white border border-[#FF6A00]/75 sm:border-zinc-200/90 sm:hover:border-[#FF6A00] rounded-2xl transition-all duration-300 shadow-xs hover:shadow-[0_16px_36px_-6px_rgba(255,106,0,0.2),0_6px_16px_rgba(0,0,0,0.04)] group overflow-hidden">
 
         {/* Subtle top glow line */}
-        <div className="absolute top-0 left-0 right-0 h-[3px] bg-gradient-to-r from-transparent via-[#FF6A00] to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none" />
+        <div className="absolute top-0 left-0 right-0 h-[3px] bg-gradient-to-r from-transparent via-[#FF6A00] to-transparent opacity-100 sm:opacity-0 sm:group-hover:opacity-100 transition-opacity duration-300 pointer-events-none" />
 
         {/* Header: Title, Company, Date & Mode */}
         <div className="border-b border-zinc-200 pb-4 mb-4 space-y-3">
@@ -259,7 +259,7 @@ export const Experience: React.FC = () => {
                   key={idx}
                   direction={idx % 2 === 0 ? 'left' : 'right'}
                   delay={idx * 0.08}
-                  className="px-3.5 py-2.5 bg-zinc-50 border border-zinc-200/90 rounded-xl hover:border-[#FF6A00]/50 transition-colors flex items-start gap-2.5 text-xs sm:text-sm font-sans-modern text-zinc-700 leading-snug"
+                  className="px-3.5 py-2.5 bg-zinc-50 border border-[#FF6A00]/35 sm:border-zinc-200/90 rounded-xl sm:hover:border-[#FF6A00]/50 transition-colors flex items-start gap-2.5 text-xs sm:text-sm font-sans-modern text-zinc-700 leading-snug"
                 >
                   <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0 mt-0.5" />
                   <span>{formatBullet(resp)}</span>
@@ -270,7 +270,7 @@ export const Experience: React.FC = () => {
                   initial={{ opacity: 0, x: idx % 2 === 0 ? -48 : 48 }}
                   animate={{ opacity: 1, x: 0 }}
                   transition={{ duration: 0.48, ease: EASE_SMOOTH, delay: (idx - 3) * 0.06 }}
-                  className="px-3.5 py-2.5 bg-zinc-50 border border-zinc-200/90 rounded-xl hover:border-[#FF6A00]/50 transition-colors flex items-start gap-2.5 text-xs sm:text-sm font-sans-modern text-zinc-700 leading-snug"
+                  className="px-3.5 py-2.5 bg-zinc-50 border border-[#FF6A00]/35 sm:border-zinc-200/90 rounded-xl sm:hover:border-[#FF6A00]/50 transition-colors flex items-start gap-2.5 text-xs sm:text-sm font-sans-modern text-zinc-700 leading-snug"
                 >
                   <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0 mt-0.5" />
                   <span>{formatBullet(resp)}</span>
@@ -299,7 +299,7 @@ export const Experience: React.FC = () => {
                       href={proj.url}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="group/proj p-4 rounded-xl bg-zinc-50 hover:bg-orange-50/40 border border-zinc-200/90 hover:border-[#FF6A00] transition-all duration-200 flex items-center justify-between gap-3 cursor-pointer shadow-2xs hover:shadow-sm"
+                      className="group/proj p-4 rounded-xl bg-zinc-50 hover:bg-orange-50/40 border border-[#FF6A00]/45 sm:border-zinc-200/90 sm:hover:border-[#FF6A00] transition-all duration-200 flex items-center justify-between gap-3 cursor-pointer shadow-2xs hover:shadow-sm"
                     >
                       <div className="min-w-0">
                         <div className="flex items-center gap-2">
