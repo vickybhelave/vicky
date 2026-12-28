@@ -91,30 +91,58 @@ export const Navbar: React.FC<NavbarProps> = ({ activeSection, onNavigate, embed
 
       {/* Mobile Drawer */}
       {mobileMenuOpen && (
-        <div className="lg:hidden fixed inset-0 z-50 bg-white/98 backdrop-blur-xl pt-20 px-6 pb-8 flex flex-col justify-between overflow-y-auto">
-          <nav className="space-y-1.5">
-            {visibleNavLinks.map((link) => {
-              const isActive = activeSection === link.id;
-              return (
-                <button
-                  key={link.id}
-                  onClick={() => handleLinkClick(link.id)}
-                  className={`w-full flex items-center justify-between p-3 rounded-lg text-left font-medium text-sm transition-all ${
-                    isActive
-                      ? 'bg-orange-50 text-[#FF6A00] font-semibold border border-[#FF6A00]/30'
-                      : 'text-zinc-700 hover:text-[#FF6A00] hover:bg-zinc-50 border border-transparent'
-                  }`}
-                >
-                  <span>{link.label}</span>
-                  {isActive && (
-                    <span className="w-2 h-2 rounded-full bg-[#FF6A00]" />
-                  )}
-                </button>
-              );
-            })}
-          </nav>
+        <div className="lg:hidden fixed inset-0 z-50 bg-white/98 backdrop-blur-xl flex flex-col">
+          {/* Top Bar inside Mobile Drawer with Brand & Close (X) Button */}
+          <div className="h-16 px-4 sm:px-8 border-b border-zinc-200/80 flex items-center justify-between shrink-0 bg-white/95">
+            <button
+              type="button"
+              onClick={() => handleLinkClick('hero')}
+              className="flex items-center gap-2.5 text-left cursor-pointer"
+              aria-label="Go to Home"
+            >
+              <div className="w-9 h-9 rounded-lg bg-black border border-[#FF6A00]/40 flex items-center justify-center p-1 shadow-2xs overflow-hidden">
+                <img src={BRAND_DATA.logoUrl || '/favicon.png?v=2'} alt="VB Logo" className="w-full h-full object-contain" />
+              </div>
+              <span className="font-bold text-base tracking-tight text-zinc-900">
+                {BRAND_DATA.titlePrimary}<span className="text-[#FF6A00]">{BRAND_DATA.titleAccent}</span>
+              </span>
+            </button>
 
-          <div className="pt-6 border-t border-zinc-200 flex items-center justify-center flex-wrap gap-3">
+            <button
+              type="button"
+              onClick={() => setMobileMenuOpen(false)}
+              className="p-2 rounded-lg border border-zinc-200 bg-zinc-50 text-zinc-800 hover:text-[#FF6A00] hover:border-[#FF6A00] hover:bg-orange-50/50 transition-colors cursor-pointer"
+              aria-label="Close Navigation Menu"
+              title="Close Menu"
+            >
+              <X className="w-5 h-5 text-[#FF6A00]" />
+            </button>
+          </div>
+
+          <div className="flex-1 px-6 pt-5 pb-8 flex flex-col justify-between overflow-y-auto">
+            <nav className="space-y-1.5">
+              {visibleNavLinks.map((link) => {
+                const isActive = activeSection === link.id;
+                return (
+                  <button
+                    key={link.id}
+                    onClick={() => handleLinkClick(link.id)}
+                    className={`w-full flex items-center justify-between p-3 rounded-lg text-left font-medium text-sm transition-all cursor-pointer ${
+                      isActive
+                        ? 'bg-orange-50 text-[#FF6A00] font-semibold border border-[#FF6A00]/30'
+                        : 'text-zinc-700 hover:text-[#FF6A00] hover:bg-zinc-50 border border-transparent'
+                    }`}
+                  >
+                    <span>{link.label}</span>
+                    {isActive && (
+                      <span className="w-2 h-2 rounded-full bg-[#FF6A00]" />
+                    )}
+                  </button>
+                );
+              })}
+            </nav>
+
+            <div className="pt-6 border-t border-zinc-200 flex items-center justify-center flex-wrap gap-3">
             <a
               href={CONTACT_DATA.linkedin || PERSONAL_INFO.linkedin}
               target="_blank"
@@ -163,6 +191,7 @@ export const Navbar: React.FC<NavbarProps> = ({ activeSection, onNavigate, embed
             >
               <FaWhatsapp className="w-4 h-4" />
             </a>
+          </div>
           </div>
         </div>
       )}
