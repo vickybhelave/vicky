@@ -66,7 +66,7 @@ export const AdminContentManager: React.FC<AdminContentManagerProps> = ({
   };
 
   const posX = Number(info.portraitPosX ?? 50);
-  const posY = Number(info.portraitPosY ?? 24);
+  const posY = Number(info.portraitPosY ?? 50);
   const zoom = Number(info.portraitZoom ?? 1);
   const width = Number(info.portraitWidth ?? 420);
   const aspect = (info.portraitAspect as PortraitAspect) || '1/1';

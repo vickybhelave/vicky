@@ -78,7 +78,7 @@ export const PERSONAL_INFO = {
   portraitImage: "/src/assets/images/vicky_profile_portrait.jpg",
   portraitZoom: 1,
   portraitPosX: 50,
-  portraitPosY: 24,
+  portraitPosY: 50,
   portraitWidth: 420,
   portraitAspect: "1/1",
   portraitCustomHeight: 420,
