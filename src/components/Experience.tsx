@@ -1,6 +1,7 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { motion } from 'motion/react';
 import { EXPERIENCE_DATA } from '../data/portfolioData';
+import { useIsMobileViewport } from '../hooks/useIsMobileViewport';
 import { ExperienceItem } from '../types';
 import { resolveAssetUrl } from '../utils/assetResolver';
 import { EASE_SMOOTH, ScrollReveal } from './MotionPrimitives';
@@ -24,6 +25,7 @@ export const Experience: React.FC = () => {
   const [isInView, setIsInView] = useState(false);
   const groupSectionRef = useRef<HTMLDivElement | null>(null);
   const touchStartX = useRef<number | null>(null);
+  const isMobile = useIsMobileViewport();
 
   const visibleExperiences = EXPERIENCE_DATA.filter((e) => (e as { visible?: boolean }).visible !== false);
 
@@ -60,14 +62,14 @@ export const Experience: React.FC = () => {
   }, [groupTotal]);
 
   useEffect(() => {
-    if (!isInView || groupTotal <= 1 || isHovered || isActiveGroupExpanded) return;
+    if (isMobile || !isInView || groupTotal <= 1 || isHovered || isActiveGroupExpanded) return;
 
     const timer = setInterval(() => {
       setCarouselIndex((prev) => (prev + 1) % groupTotal);
     }, 5000);
 
     return () => clearInterval(timer);
-  }, [isInView, groupTotal, isHovered, isActiveGroupExpanded]);
+  }, [isMobile, isInView, groupTotal, isHovered, isActiveGroupExpanded]);
 
   if (visibleExperiences.length === 0) {
     return null;

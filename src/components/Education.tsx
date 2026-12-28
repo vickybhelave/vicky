@@ -1,6 +1,7 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { motion } from 'motion/react';
 import { EDUCATION_DATA } from '../data/portfolioData';
+import { useIsMobileViewport } from '../hooks/useIsMobileViewport';
 import {
   EASE_SMOOTH,
   ScrollReveal,
@@ -17,6 +18,7 @@ export const Education: React.FC = () => {
   const [isInView, setIsInView] = useState(false);
   const sectionRef = useRef<HTMLElement | null>(null);
   const touchStartX = useRef<number | null>(null);
+  const isMobile = useIsMobileViewport();
 
   const visibleEducation = EDUCATION_DATA.filter((e) => (e as any).visible !== false);
   const educationList = visibleEducation.length > 0 ? visibleEducation : [{
@@ -55,14 +57,14 @@ export const Education: React.FC = () => {
   }, []);
 
   useEffect(() => {
-    if (!isInView || total <= 1 || isHovered) return;
+    if (isMobile || !isInView || total <= 1 || isHovered) return;
 
     const timer = setInterval(() => {
       setCurrentIndex((prev) => (prev + 1) % total);
     }, 5000);
 
     return () => clearInterval(timer);
-  }, [isInView, total, isHovered]);
+  }, [isMobile, isInView, total, isHovered]);
 
   const handlePrev = () => {
     if (total <= 1) return;

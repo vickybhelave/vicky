@@ -1,6 +1,7 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { motion } from 'motion/react';
 import { CERTIFICATES_DATA } from '../data/portfolioData';
+import { useIsMobileViewport } from '../hooks/useIsMobileViewport';
 import { CertificateItem } from '../types';
 import { ImageLightboxModal } from './ImageLightboxModal';
 import { resolveAssetUrl } from '../utils/assetResolver';
@@ -14,6 +15,7 @@ export const Certificates: React.FC = () => {
   const [lightboxCert, setLightboxCert] = useState<CertificateItem | null>(null);
   const sectionRef = useRef<HTMLElement | null>(null);
   const touchStartX = useRef<number | null>(null);
+  const isMobile = useIsMobileViewport();
 
   const visibleCertificates = CERTIFICATES_DATA.filter((c) => c.visible !== false);
   const total = visibleCertificates.length;
@@ -41,14 +43,14 @@ export const Certificates: React.FC = () => {
   }, []);
 
   useEffect(() => {
-    if (!isInView || total <= 1 || isHovered || lightboxCert) return;
+    if (isMobile || !isInView || total <= 1 || isHovered || lightboxCert) return;
 
     const timer = setInterval(() => {
       setCurrentIndex((prev) => (prev + 1) % total);
     }, 5000);
 
     return () => clearInterval(timer);
-  }, [isInView, total, isHovered, lightboxCert]);
+  }, [isMobile, isInView, total, isHovered, lightboxCert]);
 
   const handlePrev = () => {
     if (total <= 1) return;

@@ -1,6 +1,7 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { motion } from 'motion/react';
 import { PROJECTS_DATA } from '../data/portfolioData';
+import { useIsMobileViewport } from '../hooks/useIsMobileViewport';
 import { Project } from '../types';
 import { ProjectModal } from './ProjectModal';
 import { ProjectImageCycler } from './ProjectImageCycler';
@@ -39,6 +40,7 @@ export const Projects: React.FC = () => {
 
   const sectionRef = useRef<HTMLElement | null>(null);
   const touchStartX = useRef<number | null>(null);
+  const isMobile = useIsMobileViewport();
 
   const visibleProjects = PROJECTS_DATA.filter((p) => p.visible !== false);
   const total = visibleProjects.length;
@@ -66,14 +68,14 @@ export const Projects: React.FC = () => {
   }, []);
 
   useEffect(() => {
-    if (!isInView || total <= 1 || isHovered || inspectedProject || lightboxState.isOpen) return;
+    if (isMobile || !isInView || total <= 1 || isHovered || inspectedProject || lightboxState.isOpen) return;
 
     const timer = setInterval(() => {
       setCurrentIndex((prev) => (prev + 1) % total);
     }, 5000);
 
     return () => clearInterval(timer);
-  }, [isInView, total, isHovered, inspectedProject, lightboxState.isOpen]);
+  }, [isMobile, isInView, total, isHovered, inspectedProject, lightboxState.isOpen]);
 
   const handlePrev = () => {
     if (total <= 1) return;
