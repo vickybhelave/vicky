@@ -369,8 +369,49 @@ export const PROJECTS_DATA: Project[] = [
     ]
   },
   {
-    id: "github-profile-finder",
+    id: "vilo",
     number: "02",
+    title: "Vilo",
+    tagline: "Online Meeting & Communication Platform",
+    description: "",
+    fullDescription: "Vilo is a full-stack online meeting and real-time communication platform built with React.js, JavaScript, Tailwind CSS, Node.js, Express.js, MongoDB, WebRTC, Firebase, and Gemini AI. It delivers authentication, instant meetings, calendar booking, participant management, HD video/audio calls, screen sharing, group & private chat, Gmail invitations, email reminders, notifications, live captions, multilingual translation, polls, AI meeting summaries, attendance tracking, and recurring meeting scheduling.",
+    technologies: [
+      "React.js",
+      "JavaScript",
+      "Tailwind CSS",
+      "Node.js",
+      "Express.js",
+      "MongoDB",
+      "WebRTC",
+      "Firebase",
+      "Gemini AI"
+    ],
+    liveUrl: "https://vilo-meeting-platform.vercel.app/",
+    githubUrl: "https://github.com/vickybhelave",
+    image: "/src/assets/images/preview_vilo_meeting_platform.jpg",
+    images: [
+      "/src/assets/images/preview_vilo_meeting_platform.jpg"
+    ],
+    role: "Full-Stack Developer",
+    status: "PRODUCTION",
+    architectureHighlights: [
+      "User Authentication & Participant Management",
+      "Instant Meetings & Calendar Booking",
+      "Real-Time WebRTC Video & Audio Calls",
+      "HD Screen Sharing & Media Controls",
+      "Group & Private Real-Time Chat",
+      "Gmail Invitations & Email Reminders",
+      "Push & In-App Meeting Notifications",
+      "Live Captions & Multilingual Translation",
+      "Interactive Live Polls & Engagement",
+      "Gemini AI Meeting Summaries",
+      "Automated Attendance Tracking",
+      "Recurring Meeting Scheduling"
+    ]
+  },
+  {
+    id: "github-profile-finder",
+    number: "03",
     title: "GitHub Profile Finder",
     tagline: "Real-Time GitHub Developer Search & Profile Explorer",
     description: "An interactive developer explorer web app that fetches live GitHub user profiles, repository counts, followers, following stats, and profile details using the GitHub REST API.",
@@ -395,39 +436,6 @@ export const PROJECTS_DATA: Project[] = [
       "Real-time display of Repositories, Followers, and Following stats",
       "Clean dark-slate responsive UI with Tailwind CSS & Inter typography",
       "Direct external link integration to inspect full developer profiles"
-    ]
-  },
-  {
-    id: "trivotours",
-    number: "03",
-    title: "𝑻𝒓𝒊𝒗𝒐𝑻𝒐𝒖𝒓𝒔",
-    tagline: "𝑯𝒊𝒈𝒉-𝑷𝒆𝒓𝒇𝒐𝒓𝒎𝒂𝒏𝒄𝒆 𝑹𝒆𝒂𝒍-𝑾𝒐𝒓𝒍𝒅 𝑻𝒓𝒂𝒗𝒆𝒍 & 𝑩𝒐𝒐𝒌𝒊𝒏𝒈 𝑷𝒐𝒓𝒕𝒂𝒍",
-    description: "𝑹𝒆𝒂𝒍-𝒘𝒐𝒓𝒍𝒅 𝒘𝒆𝒃𝒔𝒊𝒕𝒆 𝒅𝒆𝒗𝒆𝒍𝒐𝒑𝒎𝒆𝒏𝒕 𝒘𝒐𝒓𝒌 𝒊𝒏𝒗𝒐𝒍𝒗𝒊𝒏𝒈 𝒓𝒆𝒔𝒑𝒐𝒏𝒔𝒊𝒗𝒆 𝑼𝑰, 𝒃𝒐𝒐𝒌𝒊𝒏𝒈-𝒑𝒂𝒈𝒆 𝒊𝒎𝒑𝒓𝒐𝒗𝒆𝒎𝒆𝒏𝒕𝒔, 𝒂𝒏𝒊𝒎𝒂𝒕𝒊𝒐𝒏𝒔, 𝒂𝒏𝒅 𝒖𝒔𝒆𝒓 𝒆𝒙𝒑𝒆𝒓𝒊𝒆𝒏𝒄𝒆 𝒆𝒏𝒉𝒂𝒏𝒄𝒆𝒎𝒆𝒏𝒕𝒔.",
-    fullDescription: "𝑷𝒓𝒐𝒅𝒖𝒄𝒕𝒊𝒐𝒏-𝒈𝒓𝒂𝒅𝒆 𝒕𝒓𝒂𝒗𝒆𝒍 𝒂𝒏𝒅 𝒃𝒐𝒐𝒌𝒊𝒏𝒈 𝒘𝒆𝒃 𝒂𝒑𝒑𝒍𝒊𝒄𝒂𝒕𝒊𝒐𝒏 𝒆𝒏𝒈𝒊𝒏𝒆𝒆𝒓𝒆𝒅 𝒇𝒐𝒓 𝒔𝒑𝒆𝒆𝒅 𝒂𝒏𝒅 𝒄𝒐𝒏𝒗𝒆𝒓𝒔𝒊𝒐𝒏. 𝑭𝒆𝒂𝒕𝒖𝒓𝒆𝒔 𝒅𝒚𝒏𝒂𝒎𝒊𝒄 𝒕𝒐𝒖𝒓 𝒑𝒂𝒄𝒌𝒂𝒈𝒆𝒔, 𝒎𝒖𝒍𝒕𝒊-𝒔𝒕𝒆𝒑 𝒄𝒉𝒆𝒄𝒌𝒐𝒖𝒕 𝒓𝒆𝒔𝒆𝒓𝒗𝒂𝒕𝒊𝒐𝒏 𝒇𝒍𝒐𝒘𝒔, 𝒓𝒆𝒔𝒑𝒐𝒏𝒔𝒊𝒗𝒆 𝒊𝒕𝒊𝒏𝒆𝒓𝒂𝒓𝒚 𝒗𝒊𝒆𝒘𝒔, 𝒊𝒏𝒕𝒆𝒓𝒂𝒄𝒕𝒊𝒗𝒆 𝒎𝒂𝒑𝒔, 𝒂𝒏𝒅 𝒇𝒍𝒖𝒊𝒅 𝒎𝒊𝒄𝒓𝒐-𝒂𝒏𝒊𝒎𝒂𝒕𝒊𝒐𝒏𝒔 𝒕𝒉𝒂𝒕 𝒆𝒍𝒆𝒗𝒂𝒕𝒆 𝒕𝒓𝒂𝒗𝒆𝒍𝒍𝒆𝒓 𝒆𝒏𝒈𝒂𝒈𝒆𝒎𝒆𝒏𝒕 𝒂𝒄𝒓𝒐𝒔𝒔 𝒂𝒍𝒍 𝒅𝒆𝒗𝒊𝒄𝒆𝒔.",
-    technologies: [
-      "𝑹𝒆𝒂𝒄𝒕",
-      "𝑵𝒆𝒙𝒕.𝒋𝒔",
-      "𝑱𝒂𝒗𝒂𝑺𝒄𝒓𝒊𝒑𝒕",
-      "𝑻𝒂𝒊𝒍𝒘𝒊𝒏𝒅 𝑪𝑺𝑺",
-      "𝑵𝒐𝒅𝒆.𝒋𝒔",
-      "𝑬𝒙𝒑𝒓𝒆𝒔𝒔",
-      "𝑴𝒐𝒏𝒈𝒐𝑫𝑩",
-      "𝑭𝒊𝒓𝒆𝒃𝒂𝒔𝒆"
-    ],
-    liveUrl: "https://trivotours.com/",
-    githubUrl: "https://github.com/vickybhelave/trivotours",
-    image: "/src/assets/images/preview_trivotours_travel_1791614554934.jpg",
-    images: [
-      "/src/assets/images/preview_trivotours_travel_1791614554934.jpg",
-      "/src/assets/images/trivotours_preview_two_1791869939059.jpg"
-    ],
-    role: "𝑭𝒖𝒍𝒍-𝑺𝒕𝒂𝒄𝒌 𝑫𝒆𝒗𝒆𝒍𝒐𝒑𝒆𝒓",
-    status: "DEPLOYED",
-    architectureHighlights: [
-      "𝑹𝒆𝒗𝒂𝒎𝒑𝒆𝒅 𝒎𝒊𝒔𝒔𝒊𝒐𝒏-𝒄𝒓𝒊𝒕𝒊𝒄𝒂𝒍 𝒓𝒆𝒔𝒆𝒓𝒗𝒂𝒕𝒊𝒐𝒏 𝒂𝒏𝒅 𝒄𝒉𝒆𝒄𝒌𝒐𝒖𝒕 𝒃𝒐𝒐𝒌𝒊𝒏𝒈 𝒇𝒍𝒐𝒘",
-      "𝑪𝒓𝒂𝒇𝒕𝒆𝒅 𝒎𝒐𝒃𝒊𝒍𝒆-𝒐𝒑𝒕𝒊𝒎𝒊𝒛𝒆𝒅 𝒓𝒆𝒔𝒑𝒐𝒏𝒔𝒊𝒗𝒆 𝒍𝒂𝒚𝒐𝒖𝒕 𝒄𝒐𝒎𝒑𝒐𝒏𝒆𝒏𝒕𝒔 𝒂𝒏𝒅 𝒊𝒕𝒊𝒏𝒆𝒓𝒂𝒓𝒚 𝒂𝒄𝒄𝒐𝒓𝒅𝒊𝒐𝒏𝒔",
-      "𝑶𝒑𝒕𝒊𝒎𝒊𝒛𝒆𝒅 𝑪𝒐𝒓𝒆 𝑾𝒆𝒃 𝑽𝒊𝒕𝒂𝒍𝒔 𝒂𝒏𝒅 𝒆𝒍𝒊𝒎𝒊𝒏𝒂𝒕𝒆𝒅 𝒍𝒂𝒚𝒐𝒖𝒕 𝒔𝒉𝒊𝒇𝒕 𝒅𝒖𝒓𝒊𝒏𝒈 𝒎𝒆𝒅𝒊𝒂 𝒉𝒚𝒅𝒓𝒂𝒕𝒊𝒐𝒏",
-      "𝑰𝒏𝒕𝒆𝒈𝒓𝒂𝒕𝒆𝒅 𝑭𝒊𝒓𝒆𝒃𝒂𝒔𝒆 𝒂𝒖𝒕𝒉 𝒔𝒕𝒂𝒕𝒆 𝒂𝒏𝒅 𝒃𝒂𝒄𝒌𝒆𝒏𝒅 𝑨𝑷𝑰 𝒆𝒏𝒅𝒑𝒐𝒊𝒏𝒕𝒔 𝒘𝒊𝒕𝒉 𝑬𝒙𝒑𝒓𝒆𝒔𝒔"
     ]
   }
 ];

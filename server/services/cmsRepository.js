@@ -219,9 +219,11 @@ export function createCmsRepository({ filePath, seedFilePath, mediaFilePath, upl
         if (pub) await writeStageToMongo('draft', pub.data, { publishedAt: pub.publishedAt });
       }
       // Heal missing skills or services in previously seeded MongoDB databases
-      const [skillCount, serviceCount] = await Promise.all([
+      const [skillCount, serviceCount, hasVilo, hasOldTrivo] = await Promise.all([
         Skill.countDocuments(),
         Service.countDocuments(),
+        Project.exists({ id: 'vilo' }),
+        Project.exists({ id: 'trivotours' }),
       ]);
       if (skillCount === 0 && Array.isArray(fallbackDefaults.cmsSkills) && fallbackDefaults.cmsSkills.length > 0) {
         for (const st of ['published', 'draft']) {
@@ -235,6 +237,18 @@ export function createCmsRepository({ filePath, seedFilePath, mediaFilePath, upl
           await Service.insertMany(
             fallbackDefaults.services.map((item, idx) => ({ ...stripMongoFields(item), stage: st, order: idx }))
           );
+        }
+      }
+      if (!hasVilo && hasOldTrivo) {
+        const seed = getSeedSnapshot();
+        for (const st of ['published', 'draft']) {
+          const seedProjects = seed?.[st]?.projects || seed?.published?.projects || [];
+          if (seedProjects.length > 0) {
+            await Project.deleteMany({ stage: st });
+            await Project.insertMany(
+              seedProjects.map((item, idx) => ({ ...stripMongoFields(item), stage: st, order: idx }))
+            );
+          }
         }
       }
     }
