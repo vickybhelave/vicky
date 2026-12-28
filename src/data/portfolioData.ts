@@ -65,7 +65,7 @@ export const PERSONAL_INFO = {
   heroGreeting: "Hello !",
   heroName: "Vicky Bhelave",
   heroRole: "Full Stack Developer",
-  heroBio: "I’m Vicky Ashok Bhelave, a passionate Full-Stack Developer with hands-on experience working on 3 live web projects. I build responsive, user-friendly applications using React.js, JavaScript, Node.js, Express.js, MongoDB, and Firebase. I enjoy solving problems, integrating APIs, and using AI tools to build efficient digital solutions",
+  heroBio: "𝐈’𝐦 𝐕𝐢𝐜𝐤𝐲 𝐀𝐬𝐡𝐨𝐤 𝐁𝐡𝐞𝐥𝐚𝐯𝐞, 𝐚 𝐩𝐚𝐬𝐬𝐢𝐨𝐧𝐚𝐭𝐞 𝐅𝐮𝐥𝐥-𝐒𝐭𝐚𝐜𝐤 𝐃𝐞𝐯𝐞𝐥𝐨𝐩𝐞𝐫 𝐰𝐢𝐭𝐡 𝐡𝐚𝐧𝐝𝐬-𝐨𝐧 𝐞𝐱𝐩𝐞𝐫𝐢𝐞𝐧𝐜𝐞 𝐰𝐨𝐫𝐤𝐢𝐧𝐠 𝐨𝐧 𝟑 𝐥𝐢𝐯𝐞 𝐰𝐞𝐛 𝐩𝐫𝐨𝐣𝐞𝐜𝐭𝐬. 𝐈 𝐛𝐮𝐢𝐥𝐝 𝐫𝐞𝐬𝐩𝐨𝐧𝐬𝐢𝐯𝐞, 𝐮𝐬𝐞𝐫-𝐟𝐫𝐢𝐞𝐧𝐝𝐥𝐲 𝐚𝐩𝐩𝐥𝐢𝐜𝐚𝐭𝐢𝐨𝐧𝐬 𝐮𝐬𝐢𝐧𝐠 𝐑𝐞𝐚𝐜𝐭.𝐣𝐬, 𝐉𝐚𝐯𝐚𝐒𝐜𝐫𝐢𝐩𝐭, 𝐍𝐨𝐝𝐞.𝐣𝐬, 𝐄𝐱𝐩𝐫𝐞𝐬𝐬.𝐣𝐬, 𝐌𝐨𝐧𝐠𝐨𝐃𝐁, 𝐚𝐧𝐝 𝐅𝐢𝐫𝐞𝐛𝐚𝐬𝐞. 𝐈 𝐞𝐧𝐣𝐨𝐲 𝐬𝐨𝐥𝐯𝐢𝐧𝐠 𝐩𝐫𝐨𝐛𝐥𝐞𝐦𝐬, 𝐢𝐧𝐭𝐞𝐠𝐫𝐚𝐭𝐢𝐧𝐠 𝐀𝐏𝐈𝐬, 𝐚𝐧𝐝 𝐮𝐬𝐢𝐧𝐠 𝐀𝐈 𝐭𝐨𝐨𝐥𝐬 𝐭𝐨 𝐛𝐮𝐢𝐥𝐝 𝐞𝐟𝐟𝐢𝐜𝐢𝐞𝐧𝐭 𝐝𝐢𝐠𝐢𝐭𝐚𝐥 𝐬𝐨𝐥𝐮𝐭𝐢𝐨𝐧𝐬.",
   heroStatusBadge: "READY TO BUILD",
   heroCtaPrimaryText: "EXPLORE MY WORK",
   heroCtaPrimaryLink: "#projects",
