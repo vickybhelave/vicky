@@ -349,11 +349,11 @@ export const Contact: React.FC = () => {
             </ScrollReveal>
 
             {/* Bottom Row: Note + Curly Hand-Drawn Arrow + Social Icons */}
-            <ScrollReveal direction="fade-up-soft" delay={0.18} className="mt-4 pt-1 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
+            <ScrollReveal direction="fade-up-soft" delay={0.18} className="mt-4 pt-1 flex flex-col sm:flex-row items-center justify-between gap-3">
               
-              <div className="flex items-center gap-2">
+              <div className="flex items-center justify-center sm:justify-start gap-2">
                 {/* Note */}
-                <div className="text-[11px] sm:text-xs font-semibold text-zinc-900 leading-tight">
+                <div className="text-[11px] sm:text-xs font-semibold text-zinc-900 leading-tight text-center sm:text-left">
                   <div>{CONTACT_DATA.socialNoteLine1 || 'Social Media Seriously'}</div>
                   <div>{CONTACT_DATA.socialNoteLine2 || 'Harm Your Mental Health'}</div>
                 </div>
@@ -374,7 +374,7 @@ export const Contact: React.FC = () => {
               </div>
 
               {/* Social Media Rounded Square Buttons */}
-              <div className="flex items-center gap-1.5 sm:gap-2">
+              <div className="flex flex-wrap items-center justify-center sm:justify-end gap-1.5 sm:gap-2">
                 {/* LinkedIn */}
                 <a
                   href={CONTACT_DATA.linkedin || PERSONAL_INFO.linkedin}
