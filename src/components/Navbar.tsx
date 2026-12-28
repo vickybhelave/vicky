@@ -1,11 +1,13 @@
 import React, { useState } from 'react';
-import { BRAND_DATA, NAV_LINKS, PERSONAL_INFO } from '../data/portfolioData';
-import { 
-  Github, 
-  Linkedin, 
-  Menu, 
-  X
-} from 'lucide-react';
+import { BRAND_DATA, CONTACT_DATA, NAV_LINKS, PERSONAL_INFO } from '../data/portfolioData';
+import { Menu, X } from 'lucide-react';
+import {
+  FaGithub,
+  FaLinkedinIn,
+  FaInstagram,
+  FaWhatsapp,
+} from 'react-icons/fa6';
+import { SiGmail } from 'react-icons/si';
 
 interface NavbarProps {
   activeSection: string;
@@ -112,27 +114,55 @@ export const Navbar: React.FC<NavbarProps> = ({ activeSection, onNavigate, embed
             })}
           </nav>
 
-          <div className="pt-6 border-t border-zinc-200 flex items-center justify-between">
-            <div className="flex items-center gap-3">
-              <a
-                href={PERSONAL_INFO.github}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="p-2.5 rounded-lg border border-zinc-200 bg-zinc-50 text-zinc-700 hover:text-[#FF6A00] hover:border-[#FF6A00] transition-colors"
-                aria-label="𝑮𝒊𝒕𝑯𝒖𝒃 𝑷𝒓𝒐𝒇𝒊𝒍𝒆"
-              >
-                <Github className="w-4 h-4" />
-              </a>
-              <a
-                href={PERSONAL_INFO.linkedin}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="p-2.5 rounded-lg border border-zinc-200 bg-zinc-50 text-zinc-700 hover:text-[#FF6A00] hover:border-[#FF6A00] transition-colors"
-                aria-label="𝑳𝒊𝒏𝒌𝒆𝒅𝑰𝒏 𝑷𝒓𝒐𝒇𝒊𝒍𝒆"
-              >
-                <Linkedin className="w-4 h-4" />
-              </a>
-            </div>
+          <div className="pt-6 border-t border-zinc-200 flex items-center justify-center flex-wrap gap-3">
+            <a
+              href={CONTACT_DATA.linkedin || PERSONAL_INFO.linkedin}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="p-3 rounded-xl border border-zinc-200 bg-zinc-50 text-zinc-700 hover:text-[#0A66C2] hover:border-[#0A66C2]/50 hover:bg-[#0A66C2]/10 transition-all"
+              title="LinkedIn Profile"
+              aria-label="LinkedIn Profile"
+            >
+              <FaLinkedinIn className="w-4 h-4" />
+            </a>
+            <a
+              href={CONTACT_DATA.instagram || 'https://www.instagram.com/vicky_bhelave'}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="p-3 rounded-xl border border-zinc-200 bg-zinc-50 text-zinc-700 hover:text-[#E4405F] hover:border-[#E4405F]/50 hover:bg-[#E4405F]/10 transition-all"
+              title="Instagram Profile"
+              aria-label="Instagram Profile"
+            >
+              <FaInstagram className="w-4 h-4" />
+            </a>
+            <a
+              href={CONTACT_DATA.github || PERSONAL_INFO.github}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="p-3 rounded-xl border border-zinc-200 bg-zinc-50 text-zinc-700 hover:text-zinc-950 hover:border-zinc-400 hover:bg-zinc-100 transition-all"
+              title="GitHub Profile"
+              aria-label="GitHub Profile"
+            >
+              <FaGithub className="w-4 h-4" />
+            </a>
+            <a
+              href={`mailto:${CONTACT_DATA.personalEmail || PERSONAL_INFO.email}`}
+              className="p-3 rounded-xl border border-zinc-200 bg-zinc-50 text-zinc-700 hover:text-[#EA4335] hover:border-[#EA4335]/50 hover:bg-[#EA4335]/10 transition-all"
+              title="Send Email"
+              aria-label="Send Email"
+            >
+              <SiGmail className="w-4 h-4" />
+            </a>
+            <a
+              href={CONTACT_DATA.whatsapp || 'https://wa.me/919272150600'}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="p-3 rounded-xl border border-zinc-200 bg-zinc-50 text-zinc-700 hover:text-[#25D366] hover:border-[#25D366]/50 hover:bg-[#25D366]/10 transition-all"
+              title="WhatsApp Chat"
+              aria-label="WhatsApp Chat"
+            >
+              <FaWhatsapp className="w-4 h-4" />
+            </a>
           </div>
         </div>
       )}
