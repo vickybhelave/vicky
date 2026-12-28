@@ -265,7 +265,7 @@ export const Hero: React.FC<HeroProps> = ({
                   />
                 </p>
               </div>
-              <p data-no-unicode="true" className="text-sm sm:text-base md:text-[17px] text-zinc-600 font-sans-modern leading-relaxed max-w-2xl mx-auto lg:mx-0 pt-1.5">
+              <p className="text-sm sm:text-base md:text-[17px] text-zinc-600 font-sans-modern leading-relaxed max-w-2xl mx-auto lg:mx-0 pt-1.5">
                 {heroBio}
               </p>
             </ScrollReveal>
