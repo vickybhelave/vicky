@@ -43,7 +43,16 @@ export const Experience: React.FC = () => {
       'campus rules, guidelines, and non-negotiable policies',
       'fair and transparent decision-making',
       'room and bed reallocation processes',
-      'positive learning environment'
+      'positive learning environment',
+      'campus health and hygiene initiatives',
+      'campus hygiene standards',
+      'workout sessions',
+      'personal hygiene, health, and wellness',
+      'health-related supplies and medicine inventory',
+      'medical supplies and campus health requirements',
+      'health awareness sessions',
+      'healthy habits, physical fitness, and personal responsibility',
+      'safe and supportive campus environment'
     ];
 
     for (const phrase of boldPhrases) {

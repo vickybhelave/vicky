@@ -780,6 +780,42 @@ export const EXPERIENCE_DATA: ExperienceItem[] = [
       "Empathy",
       "Campus Operations"
     ]
+  },
+  {
+    company: "NavGurukul Foundation",
+    position: "Health & Hygiene Coordinator",
+    workMode: "Remote",
+    location: "Dharamshala, Himachal Pradesh, India · Remote",
+    period: "Aug 2025 – Dec 2025 · 5 mos",
+    status: "COMPLETED_ROLE",
+    description: "As a Health & Hygiene Coordinator at NavGurukul Foundation, I contribute to maintaining a healthy, clean, and wellness-focused campus environment. I work towards promoting students' physical well-being, hygiene awareness, and healthy daily routines.",
+    responsibilities: [
+      "Coordinated campus health and hygiene initiatives to promote a clean and healthy environment.",
+      "Monitored campus hygiene standards and encouraged students to follow proper cleanliness practices.",
+      "Organized workout sessions and coordinated daily physical fitness activities.",
+      "Promoted awareness about personal hygiene, health, and wellness among students.",
+      "Coordinated health-related activities and supported students with basic health guidance.",
+      "Helped maintain records of health-related supplies and medicine inventory.",
+      "Coordinated with relevant team members regarding medical supplies and campus health requirements.",
+      "Supported health awareness sessions and initiatives focused on student well-being.",
+      "Encouraged students to develop healthy habits, physical fitness, and personal responsibility.",
+      "Contributed to maintaining a safe and supportive campus environment."
+    ],
+    projects: [],
+    technologies: [
+      "Health & Wellness",
+      "Environment, Health, and Safety (EHS)",
+      "Hygiene Management",
+      "Workout Coordination",
+      "Event Coordination",
+      "Student Engagement",
+      "Student Well-being",
+      "Health Awareness",
+      "Team Coordination",
+      "Communication",
+      "Time Management",
+      "Campus Management"
+    ]
   }
 ];
 
