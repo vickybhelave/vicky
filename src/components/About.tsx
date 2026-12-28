@@ -3,6 +3,7 @@ import { Download, Eye, ArrowRight } from 'lucide-react';
 import { FaLinkedinIn, FaGithub, FaInstagram, FaWhatsapp } from 'react-icons/fa6';
 import { SiGmail } from 'react-icons/si';
 import { ABOUT_DATA, CONTACT_DATA, PERSONAL_INFO } from '../data/portfolioData';
+import { resolveAssetUrl, handleDocumentLinkClick } from '../utils/assetResolver';
 import { ScrollReveal, StaggerContainer, StaggerItem } from './MotionPrimitives';
 
 interface AboutProps {
@@ -77,8 +78,11 @@ export const About: React.FC<AboutProps> = ({ onNavigateToProjects, onNavigateTo
               {/* Resume Action Buttons */}
               <ScrollReveal direction="fade-up-soft" delay={0.2} className="pt-1 flex flex-wrap items-center justify-center gap-2.5 sm:gap-3 w-full">
                 <a
-                  href={PERSONAL_INFO.resumeUrl || '/resume.pdf'}
+                  href={resolveAssetUrl(PERSONAL_INFO.resumeUrl || '/resume.pdf')}
                   download="Vicky_Bhelave_Resume.pdf"
+                  onClick={(e) =>
+                    handleDocumentLinkClick(e, PERSONAL_INFO.resumeUrl || '/resume.pdf', 'Vicky_Bhelave_Resume.pdf')
+                  }
                   className="inline-flex items-center justify-center gap-2 px-4 sm:px-5 py-3 bg-[#5e54f3] hover:bg-[#4d42e6] active:scale-[0.98] text-white font-medium text-xs sm:text-sm rounded-xl shadow-[0_6px_20px_rgba(94,84,243,0.32)] hover:shadow-[0_8px_25px_rgba(94,84,243,0.45)] transition-all duration-200 cursor-pointer whitespace-nowrap shrink-0 group"
                 >
                   <span>{ABOUT_DATA.downloadCvText || 'Download CV'}</span>
@@ -86,9 +90,10 @@ export const About: React.FC<AboutProps> = ({ onNavigateToProjects, onNavigateTo
                 </a>
 
                 <a
-                  href={PERSONAL_INFO.resumeUrl || '/resume.pdf'}
+                  href={resolveAssetUrl(PERSONAL_INFO.resumeUrl || '/resume.pdf')}
                   target="_blank"
                   rel="noopener noreferrer"
+                  onClick={(e) => handleDocumentLinkClick(e, PERSONAL_INFO.resumeUrl || '/resume.pdf')}
                   className="inline-flex items-center justify-center gap-2 px-4 sm:px-5 py-3 bg-zinc-100 hover:bg-zinc-200 text-zinc-800 hover:text-zinc-950 font-medium text-xs sm:text-sm rounded-xl border border-zinc-200 hover:border-zinc-300 transition-all duration-200 cursor-pointer whitespace-nowrap shrink-0"
                 >
                   <Eye className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-zinc-600" />

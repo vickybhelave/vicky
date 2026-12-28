@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { Upload, Trash2, Copy, Check, FileText, Image as ImageIcon, ExternalLink } from 'lucide-react';
 import { MediaAsset, MediaCategory } from '../../types';
-import { resolveAssetUrl } from '../../utils/assetResolver';
+import { resolveAssetUrl, handleDocumentLinkClick } from '../../utils/assetResolver';
 import { AdminSectionHeader, CmsEditorProps, cardCls, inputCls, labelCls } from './adminShared';
 
 interface AdminMediaLibraryProps extends CmsEditorProps {
@@ -177,10 +177,16 @@ export const AdminMediaLibrary: React.FC<AdminMediaLibraryProps> = ({
                         className={`uppercase px-1.5 py-0.5 rounded ${
                           asset.storageProvider === 'cloudinary'
                             ? 'bg-sky-50 text-sky-700 border border-sky-200'
-                            : 'bg-zinc-100 text-zinc-600'
+                            : asset.storageProvider === 'mongodb'
+                              ? 'bg-emerald-50 text-emerald-700 border border-emerald-200'
+                              : 'bg-zinc-100 text-zinc-600'
                         }`}
                       >
-                        {asset.storageProvider === 'cloudinary' ? 'Cloudinary' : 'Local'}
+                        {asset.storageProvider === 'cloudinary'
+                          ? 'Cloudinary'
+                          : asset.storageProvider === 'mongodb'
+                            ? 'MongoDB'
+                            : 'Local'}
                       </span>
                     </div>
                     <span>{asset.size ? `${Math.max(1, Math.round(asset.size / 1024))} KB` : 'asset'}</span>
@@ -197,9 +203,10 @@ export const AdminMediaLibrary: React.FC<AdminMediaLibraryProps> = ({
                     {copiedId === asset.id ? 'Copied' : 'Copy URL'}
                   </button>
                   <a
-                    href={asset.url}
+                    href={resolveAssetUrl(asset.url)}
                     target="_blank"
                     rel="noopener noreferrer"
+                    onClick={(e) => handleDocumentLinkClick(e, asset.url)}
                     className="p-1.5 rounded-lg border border-zinc-200 text-zinc-600 hover:text-[#FF6A00]"
                     title="Open asset"
                   >

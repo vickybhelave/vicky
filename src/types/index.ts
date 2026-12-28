@@ -223,7 +223,7 @@ export interface MediaAsset {
   category: MediaCategory;
   cloudinaryPublicId?: string;
   resourceType?: 'image' | 'raw';
-  storageProvider?: 'cloudinary' | 'local';
+  storageProvider?: 'cloudinary' | 'local' | 'mongodb';
   uploadedAt: string;
 }
 

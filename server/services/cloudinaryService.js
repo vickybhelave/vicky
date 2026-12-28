@@ -26,7 +26,10 @@ export function configureCloudinary() {
   return true;
 }
 
-export async function uploadMediaBuffer(buffer, { originalname, mimetype, category = 'general', uploadDir }) {
+export async function uploadMediaBuffer(
+  buffer,
+  { originalname, mimetype, category = 'general', uploadDir, skipCloudinary = false, skipDiskWrite = false }
+) {
   const isPdf = mimetype === 'application/pdf';
   const rawExt = path.extname(originalname || '').toLowerCase();
   const safeExt = ['.png', '.jpg', '.jpeg', '.webp', '.gif', '.pdf'].includes(rawExt)
@@ -35,7 +38,9 @@ export async function uploadMediaBuffer(buffer, { originalname, mimetype, catego
       ? '.pdf'
       : '.png';
 
-  if (configureCloudinary()) {
+  let cloudinaryError = '';
+
+  if (!skipCloudinary && configureCloudinary()) {
     const folderBase = process.env.CLOUDINARY_FOLDER || 'vicky-portfolio-cms';
     const folder = `${folderBase}/${category}`;
     const resourceType = isPdf ? 'raw' : 'image';
@@ -45,43 +50,52 @@ export async function uploadMediaBuffer(buffer, { originalname, mimetype, catego
       .slice(0, 48);
     const publicId = `${Date.now()}-${baseName || 'file'}${isPdf ? '.pdf' : ''}`;
 
-    const uploaded = await new Promise((resolve, reject) => {
-      const stream = cloudinary.uploader.upload_stream(
-        {
-          folder,
-          public_id: publicId,
-          resource_type: resourceType,
-          overwrite: false,
-        },
-        (error, result) => {
-          if (error || !result) {
-            reject(error || new Error('Cloudinary upload failed.'));
-            return;
+    try {
+      const uploaded = await new Promise((resolve, reject) => {
+        const stream = cloudinary.uploader.upload_stream(
+          {
+            folder,
+            public_id: publicId,
+            resource_type: resourceType,
+            overwrite: false,
+          },
+          (error, result) => {
+            if (error || !result) {
+              reject(error || new Error('Cloudinary upload failed.'));
+              return;
+            }
+            resolve(result);
           }
-          resolve(result);
-        }
-      );
-      stream.end(buffer);
-    });
+        );
+        stream.end(buffer);
+      });
 
-    return {
-      url: uploaded.secure_url,
-      cloudinaryPublicId: uploaded.public_id,
-      resourceType,
-      storageProvider: 'cloudinary',
-    };
+      return {
+        url: uploaded.secure_url,
+        cloudinaryPublicId: uploaded.public_id,
+        resourceType,
+        storageProvider: 'cloudinary',
+        cloudinaryError: '',
+      };
+    } catch (err) {
+      cloudinaryError = err?.message || 'Cloudinary upload failed.';
+      console.warn(`Cloudinary upload fallback triggered (${cloudinaryError}). Using database/local storage.`);
+    }
   }
 
-  // Safe local fallback when Cloudinary credentials are not configured yet
-  mkdirSync(uploadDir, { recursive: true });
+  // Safe MongoDB / local disk fallback when Cloudinary is unconfigured, invalid, or bypassed for PDFs
   const filename = `${Date.now()}-${randomUUID()}${safeExt}`;
-  writeFileSync(path.join(uploadDir, filename), buffer);
+  if (!skipDiskWrite && uploadDir) {
+    mkdirSync(uploadDir, { recursive: true });
+    writeFileSync(path.join(uploadDir, filename), buffer);
+  }
 
   return {
     url: `/uploads/${filename}`,
     cloudinaryPublicId: '',
     resourceType: isPdf ? 'raw' : 'image',
     storageProvider: 'local',
+    cloudinaryError,
   };
 }
 

@@ -179,9 +179,19 @@ test('Portfolio CMS MongoDB CRUD, auth protection, uploads, draft/publish & rest
         body: pdfForm,
       });
       assert.equal(pdfRes.status, 200);
-      const pdfJson = (await pdfRes.json()) as { asset: { id: string; type: string; resourceType: string } };
+      const pdfJson = (await pdfRes.json()) as {
+        asset: { id: string; type: string; resourceType: string; url: string; storageProvider: string };
+      };
       assert.equal(pdfJson.asset.type, 'pdf');
       assert.equal(pdfJson.asset.resourceType, 'raw');
+      assert.equal(pdfJson.asset.storageProvider, 'mongodb');
+      assert.match(pdfJson.asset.url, /^\/api\/media\/file\//);
+
+      const servedPdfRes = await fetch(`${url1}${pdfJson.asset.url}`);
+      assert.equal(servedPdfRes.status, 200);
+      assert.match(servedPdfRes.headers.get('content-type') || '', /application\/pdf/);
+      assert.match(servedPdfRes.headers.get('content-disposition') || '', /^inline;/);
+      assert.equal(await servedPdfRes.text(), '%PDF-1.4\n%test');
 
       assert.equal(
         (await fetch(`${url1}/api/admin/media/${pngJson.asset.id}`, { method: 'DELETE', headers: { Cookie: cookie } })).status,

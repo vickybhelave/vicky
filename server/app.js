@@ -6,7 +6,7 @@ import { existsSync } from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { isMongoConnected } from './config/db.js';
+import { getLastMongoError, isMongoConnected } from './config/db.js';
 import { createCmsRepository } from './services/cmsRepository.js';
 import {
   deleteMediaAssetStorage,
@@ -373,6 +373,7 @@ export function createCmsApp(options = {}) {
     res.json({
       ok: true,
       database: isMongoConnected() ? 'mongodb' : 'file-fallback',
+      mongoError: getLastMongoError() || null,
       cloudinaryConfigured: isCloudinaryConfigured(),
       message: 'Portfolio CMS API is running.',
     });
@@ -396,7 +397,10 @@ export function createCmsApp(options = {}) {
         return res.status(404).json({ error: 'Media file not found.' });
       }
       const buffer = Buffer.from(item.binaryBase64, 'base64');
+      const safeFilename = String(item.name || 'document.pdf').replace(/["\r\n]/g, '');
       res.setHeader('Content-Type', item.mimeType || 'application/octet-stream');
+      res.setHeader('Content-Disposition', `inline; filename="${safeFilename}"`);
+      res.setHeader('X-Content-Type-Options', 'nosniff');
       res.setHeader('Cache-Control', 'public, max-age=31536000, immutable');
       res.setHeader('Content-Length', String(buffer.length));
       return res.send(buffer);
@@ -412,6 +416,7 @@ export function createCmsApp(options = {}) {
       username: req.session?.username || null,
       role: req.session?.role || null,
       database: isMongoConnected() ? 'mongodb' : 'file-fallback',
+      mongoError: getLastMongoError() || null,
       cloudinaryConfigured: isCloudinaryConfigured(),
     });
   });
@@ -488,6 +493,7 @@ export function createCmsApp(options = {}) {
         updatedAt: state.updatedAt,
         mediaLibrary: state.mediaLibrary,
         database: isMongoConnected() ? 'mongodb' : 'file-fallback',
+        mongoError: getLastMongoError() || null,
         cloudinaryConfigured: isCloudinaryConfigured(),
       });
     } catch (err) {
@@ -585,14 +591,18 @@ export function createCmsApp(options = {}) {
         const isPdf = uploadedFile.mimetype === 'application/pdf';
 
         const mediaId = `media-${randomUUID()}`;
+        const mongoReady = isMongoConnected();
         const uploaded = await uploadMediaBuffer(uploadedFile.buffer, {
           originalname: uploadedFile.originalname,
           mimetype: uploadedFile.mimetype,
           category,
           uploadDir,
+          // Store PDFs directly in MongoDB when connected so resumes & certificate PDFs always open inline without Cloudinary 401 raw-PDF blocks
+          skipCloudinary: isPdf && mongoReady,
+          skipDiskWrite: mongoReady,
         });
 
-        const useMongoBinary = uploaded.storageProvider === 'local' && isMongoConnected();
+        const useMongoBinary = uploaded.storageProvider === 'local' && mongoReady;
         const resolvedUrl = useMongoBinary ? `/api/media/file/${mediaId}` : uploaded.url;
 
         const asset = await repo.createMediaRecord({
@@ -610,7 +620,13 @@ export function createCmsApp(options = {}) {
           uploadedAt: new Date().toISOString(),
         });
 
-        return res.json({ ok: true, url: asset.url, asset, media: asset });
+        return res.json({
+          ok: true,
+          url: asset.url,
+          asset,
+          media: asset,
+          cloudinaryWarning: uploaded.cloudinaryError || undefined,
+        });
       } catch (err) {
         next(err);
       }

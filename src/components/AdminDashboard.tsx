@@ -1,5 +1,6 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import {
+  AlertTriangle,
   ArrowLeft,
   Award,
   Briefcase,
@@ -147,6 +148,7 @@ export function AdminDashboard({ onExitAdmin, onPortfolioUpdated }: AdminDashboa
   const [loading, setLoading] = useState(true);
   const [isBusy, setIsBusy] = useState(false);
   const [dbMode, setDbMode] = useState<'mongodb' | 'file-fallback'>('mongodb');
+  const [mongoError, setMongoError] = useState<string | null>(null);
   const [cloudinaryReady, setCloudinaryReady] = useState(false);
   const [storageMode, setStorageMode] = useState<'server' | 'local'>('server');
   const [loginForm, setLoginForm] = useState({ username: '', password: '' });
@@ -213,9 +215,11 @@ export function AdminDashboard({ onExitAdmin, onPortfolioUpdated }: AdminDashboa
         draft?: Partial<PortfolioSnapshot>;
         published?: Partial<PortfolioSnapshot>;
         database?: 'mongodb' | 'file-fallback';
+        mongoError?: string | null;
         cloudinaryConfigured?: boolean;
       }>(response);
       if (data?.database) setDbMode(data.database);
+      setMongoError(data?.mongoError ?? null);
       setCloudinaryReady(Boolean(data?.cloudinaryConfigured));
       const local = loadLocalAdminEnvelope();
       const next = normalizeSnapshot(data?.draft ?? data?.published ?? local?.draft);
@@ -264,7 +268,13 @@ export function AdminDashboard({ onExitAdmin, onPortfolioUpdated }: AdminDashboa
     const checkSession = async () => {
       try {
         const response = await fetch(apiUrl('/api/admin/session'), { credentials: 'include' });
-        const data = await parseJsonResponse<{ authenticated: boolean }>(response);
+        const data = await parseJsonResponse<{
+          authenticated: boolean;
+          database?: 'mongodb' | 'file-fallback';
+          mongoError?: string | null;
+        }>(response);
+        if (data?.database) setDbMode(data.database);
+        setMongoError(data?.mongoError ?? null);
         if (data?.authenticated) {
           await fetchPortfolio();
           return;
@@ -349,18 +359,31 @@ export function AdminDashboard({ onExitAdmin, onPortfolioUpdated }: AdminDashboa
     setNotice('Signed out cleanly.', 'info');
   };
 
+  const handleSessionExpired = () => {
+    if (typeof window !== 'undefined') {
+      window.sessionStorage.removeItem(PORTFOLIO_STORAGE_KEYS.ADMIN_AUTH);
+    }
+    setIsAuthenticated(false);
+    setNotice('Admin session expired. Please sign in again so changes persist to MongoDB.', 'error');
+  };
+
   const saveDraft = async () => {
     setIsBusy(true);
     const stamped = { ...snapshot, updatedAt: new Date().toISOString() };
     saveLocalDraftPortfolio(stamped as Record<string, any>);
+    const { mediaLibrary: _omitMedia, ...serverPayload } = stamped;
     try {
       setNotice('Saving draft...', 'info');
       const response = await fetch(apiUrl('/api/admin/portfolio'), {
         method: 'PUT',
         credentials: 'include',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(stamped),
+        body: JSON.stringify(serverPayload),
       });
+      if (response.status === 401) {
+        handleSessionExpired();
+        return;
+      }
       const data = await parseJsonResponse<{ message?: string; error?: string }>(response);
       if (!response.ok) throw new Error(data?.error || 'Draft save failed.');
       setStorageMode('server');
@@ -368,8 +391,12 @@ export function AdminDashboard({ onExitAdmin, onPortfolioUpdated }: AdminDashboa
       setNotice(data?.message || 'Draft saved to database.', 'success');
     } catch (err) {
       setStorageMode('local');
-      setDirty(false);
-      setNotice(err instanceof Error ? `${err.message} Saved to browser storage.` : 'Draft saved in browser storage.', 'error');
+      setNotice(
+        err instanceof Error
+          ? `Server save failed (${err.message}). Draft kept in this browser only.`
+          : 'Server unreachable. Draft kept in this browser only.',
+        'error'
+      );
     } finally {
       setIsBusy(false);
     }
@@ -384,14 +411,20 @@ export function AdminDashboard({ onExitAdmin, onPortfolioUpdated }: AdminDashboa
     applyPortfolioSnapshot(stamped as Record<string, any>);
     onPortfolioUpdated?.();
 
+    const { mediaLibrary: _omitMedia, ...serverPayload } = stamped;
+
     try {
       setNotice('Publishing changes live...', 'info');
       const response = await fetch(apiUrl('/api/admin/publish'), {
         method: 'POST',
         credentials: 'include',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(stamped),
+        body: JSON.stringify(serverPayload),
       });
+      if (response.status === 401) {
+        handleSessionExpired();
+        return;
+      }
       const data = await parseJsonResponse<{
         message?: string;
         error?: string;
@@ -410,7 +443,12 @@ export function AdminDashboard({ onExitAdmin, onPortfolioUpdated }: AdminDashboa
       setStorageMode('server');
       setPublishedAt(publishedPayload.publishedAt);
       setDirty(false);
-      setNotice(data?.message || 'Published live to public portfolio!', 'success');
+      setNotice(
+        dbMode === 'mongodb'
+          ? data?.message || 'Published live to MongoDB!'
+          : `${data?.message || 'Published to temporary server fallback.'} Connect MongoDB for permanent persistence.`,
+        dbMode === 'mongodb' ? 'success' : 'error'
+      );
 
       if (typeof BroadcastChannel !== 'undefined') {
         const ch = new BroadcastChannel('vicky_portfolio_cms');
@@ -420,8 +458,12 @@ export function AdminDashboard({ onExitAdmin, onPortfolioUpdated }: AdminDashboa
     } catch (err) {
       setStorageMode('local');
       setPublishedAt(now);
-      setDirty(false);
-      setNotice(err instanceof Error ? `${err.message} Published locally.` : 'Published live (saved in browser storage).', 'error');
+      setNotice(
+        err instanceof Error
+          ? `Server publish failed (${err.message}). Only saved in this browser.`
+          : 'Server unreachable. Published in this browser only.',
+        'error'
+      );
     } finally {
       setIsBusy(false);
     }
@@ -439,12 +481,22 @@ export function AdminDashboard({ onExitAdmin, onPortfolioUpdated }: AdminDashboa
         body: formData,
       });
 
-      if (!response.ok) {
-        const errData = await parseJsonResponse<{ error?: string }>(response);
-        throw new Error(errData?.error || 'Upload rejected');
+      if (response.status === 401) {
+        handleSessionExpired();
+        throw new Error('Admin session expired. Sign in again to upload files.');
       }
 
-      const data = await parseJsonResponse<{ asset?: MediaAsset; media?: MediaAsset; url?: string }>(response);
+      if (!response.ok) {
+        const errData = await parseJsonResponse<{ error?: string }>(response);
+        throw new Error(errData?.error || 'Upload rejected by server.');
+      }
+
+      const data = await parseJsonResponse<{
+        asset?: MediaAsset;
+        media?: MediaAsset;
+        url?: string;
+        cloudinaryWarning?: string;
+      }>(response);
       const uploadedAsset = data?.asset ?? data?.media;
       if (uploadedAsset) {
         const nextMedia = [uploadedAsset, ...(snapshot.mediaLibrary || [])];
@@ -453,11 +505,22 @@ export function AdminDashboard({ onExitAdmin, onPortfolioUpdated }: AdminDashboa
           ...prev,
           mediaLibrary: [uploadedAsset, ...(prev.mediaLibrary || [])],
         }));
-        setNotice(`Uploaded ${uploadedAsset.name}`, 'success');
+        if (data?.cloudinaryWarning) {
+          setNotice(
+            `Uploaded ${uploadedAsset.name} via ${uploadedAsset.storageProvider === 'mongodb' ? 'MongoDB' : 'server'} (Cloudinary note: ${data.cloudinaryWarning}). Click Publish Live to save.`,
+            'info'
+          );
+        } else {
+          setNotice(
+            `Uploaded ${uploadedAsset.name} (${uploadedAsset.storageProvider === 'mongodb' ? 'MongoDB' : uploadedAsset.storageProvider || 'server'}). Remember to click Publish Live!`,
+            'success'
+          );
+        }
         return uploadedAsset;
       }
       throw new Error('Malformed upload response');
-    } catch {
+    } catch (err) {
+      const message = err instanceof Error ? err.message : 'Upload failed.';
       const localAsset = await createLocalMediaAsset(file, category);
       const nextMedia = [localAsset, ...(snapshot.mediaLibrary || [])];
       saveLocalMediaLibrary(nextMedia);
@@ -465,7 +528,10 @@ export function AdminDashboard({ onExitAdmin, onPortfolioUpdated }: AdminDashboa
         ...prev,
         mediaLibrary: [localAsset, ...(prev.mediaLibrary || [])],
       }));
-      setStatus(`Saved ${localAsset.name} locally.`);
+      setNotice(
+        `${message} Stored temporarily in this browser only — verify backend/MongoDB connection.`,
+        'error'
+      );
       return localAsset;
     }
   };
@@ -955,6 +1021,29 @@ export function AdminDashboard({ onExitAdmin, onPortfolioUpdated }: AdminDashboa
 
         {/* Active Editor Workspace */}
         <main className="flex-1 min-w-0 p-3 sm:p-5 lg:p-6 space-y-5 sm:space-y-6">
+          {(storageMode === 'local' || dbMode !== 'mongodb') && (
+            <div className="px-4 py-3 rounded-2xl border border-red-300 bg-red-50/90 text-red-900 text-xs space-y-1 shadow-2xs">
+              <div className="flex items-center gap-2 font-bold font-mono uppercase tracking-wider text-red-700">
+                <AlertTriangle className="w-4 h-4 shrink-0" />
+                <span>
+                  {storageMode === 'local'
+                    ? 'Offline Browser Storage Mode — Backend API Disconnected'
+                    : 'Temporary Server Fallback Mode — MongoDB Is Not Connected'}
+                </span>
+              </div>
+              <p className="text-[11px] leading-relaxed text-red-800">
+                {storageMode === 'local'
+                  ? 'Changes saved right now only stay in this browser and will revert if the server reloads. Start the backend server or verify your deployment.'
+                  : 'Vercel/Server is currently using temporary local JSON (/tmp), which resets when the serverless container restarts! Add MONGODB_URI to Vercel Environment Variables and allow 0.0.0.0/0 in MongoDB Atlas Network Access.'}
+              </p>
+              {mongoError && (
+                <p className="text-[11px] font-mono bg-white/80 border border-red-200 rounded-lg px-2.5 py-1.5 text-red-700 break-all">
+                  MongoDB Error: {mongoError}
+                </p>
+              )}
+            </div>
+          )}
+
           {status && (
             <div
               className={`lg:hidden px-3.5 py-2.5 rounded-xl border text-[11px] font-mono flex items-center justify-between gap-2 break-words ${

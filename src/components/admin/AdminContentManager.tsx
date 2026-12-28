@@ -20,6 +20,7 @@ import {
 } from '../../types';
 import { PortraitAspect, getAspectRatioValue, resolvePortraitSrc } from '../Hero';
 import { apiUrl } from '../../utils/api';
+import { resolveAssetUrl, handleDocumentLinkClick } from '../../utils/assetResolver';
 import {
   AdminSectionHeader,
   InlineMediaPicker,
@@ -450,9 +451,10 @@ export const AdminContentManager: React.FC<AdminContentManagerProps> = ({
                 <label className={`${labelCls} mb-0`}>Resume / CV PDF File</label>
                 {(info.resumeUrl || '/resume.pdf') && (
                   <a
-                    href={info.resumeUrl || '/resume.pdf'}
+                    href={resolveAssetUrl(info.resumeUrl || '/resume.pdf')}
                     target="_blank"
                     rel="noopener noreferrer"
+                    onClick={(e) => handleDocumentLinkClick(e, info.resumeUrl || '/resume.pdf')}
                     className="text-[11px] font-mono font-bold text-[#FF6A00] hover:underline"
                   >
                     Open Current Resume ↗
@@ -607,9 +609,10 @@ export const AdminContentManager: React.FC<AdminContentManagerProps> = ({
                 <label className={`${labelCls} mb-0`}>Resume / CV PDF URL</label>
                 {(info.resumeUrl || '/resume.pdf') && (
                   <a
-                    href={info.resumeUrl || '/resume.pdf'}
+                    href={resolveAssetUrl(info.resumeUrl || '/resume.pdf')}
                     target="_blank"
                     rel="noopener noreferrer"
+                    onClick={(e) => handleDocumentLinkClick(e, info.resumeUrl || '/resume.pdf')}
                     className="text-[11px] font-mono font-bold text-[#FF6A00] hover:underline"
                   >
                     Preview PDF ↗

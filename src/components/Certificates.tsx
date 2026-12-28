@@ -4,7 +4,7 @@ import { CERTIFICATES_DATA } from '../data/portfolioData';
 import { useIsMobileViewport } from '../hooks/useIsMobileViewport';
 import { CertificateItem } from '../types';
 import { ImageLightboxModal } from './ImageLightboxModal';
-import { resolveAssetUrl } from '../utils/assetResolver';
+import { resolveAssetUrl, handleDocumentLinkClick } from '../utils/assetResolver';
 import { EASE_SMOOTH, ImageReveal, ScrollReveal, VIEWPORT_CONFIG } from './MotionPrimitives';
 import { Award, ShieldCheck, ExternalLink, Maximize2, ChevronLeft, ChevronRight } from 'lucide-react';
 
@@ -316,9 +316,10 @@ export const Certificates: React.FC = () => {
 
                           {cert.pdfUrl && (
                             <a
-                              href={cert.pdfUrl}
+                              href={resolveAssetUrl(cert.pdfUrl)}
                               target="_blank"
                               rel="noopener noreferrer"
+                              onClick={(e) => handleDocumentLinkClick(e, cert.pdfUrl)}
                               className="w-full sm:w-auto px-3.5 sm:px-4 py-2.5 border border-zinc-200 bg-zinc-50 hover:border-[#FF6A00] hover:text-[#FF6A00] text-zinc-900 text-[11px] sm:text-xs font-mono font-bold transition-all inline-flex items-center justify-center gap-1.5 rounded-xl cursor-pointer whitespace-nowrap"
                             >
                               <ExternalLink className="w-3.5 h-3.5 shrink-0" />
