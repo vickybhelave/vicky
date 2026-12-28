@@ -140,35 +140,33 @@
         "status": "PRODUCTION"
       },
       {
-        "id": "niancreation",
+        "id": "github-profile-finder",
         "number": "02",
-        "title": "NianCreation",
-        "tagline": "Modern Dynamic Web Experience with Payload CMS",
-        "description": "A modern web experience with a content management interface for updating website text, images, and buttons.",
-        "fullDescription": "An elegant, high-performance digital presence engineered with Next.js and Payload CMS. Built for rapid content authoring, allowing non-technical administrators to seamlessly modify typography, gallery portfolios, interactive call-to-actions, and dynamic blocks with instant preview and schema-validated persistence.",
+        "title": "GitHub Profile Finder",
+        "tagline": "Real-Time GitHub Developer Search & Profile Explorer",
+        "description": "An interactive developer explorer web app that fetches live GitHub user profiles, repository counts, followers, following stats, and profile details using the GitHub REST API.",
+        "fullDescription": "A fast, modern GitHub Profile Explorer built with React, Tailwind CSS, and the GitHub REST API. Users can search any GitHub username in real time to inspect developer avatars, bios, public repositories, followers, following metrics, and jump directly to their GitHub profiles through a sleek dark interface deployed on Vercel.",
         "technologies": [
-          "Next.js",
           "React",
           "JavaScript",
           "Tailwind CSS",
-          "Payload CMS",
-          "MongoDB"
+          "GitHub REST API",
+          "Vercel"
         ],
-        "liveUrl": "https://niancreation.com/",
-        "githubUrl": "https://github.com/vickybhelave/niancreation",
-        "image": "/src/assets/images/preview_niancreation_cms_1791614542469.jpg",
+        "liveUrl": "https://github-profile-explorer-black.vercel.app/",
+        "githubUrl": "https://github.com/vickybhelave",
+        "image": "/src/assets/images/preview_github_profile_finder.jpg",
         "images": [
-          "/src/assets/images/preview_niancreation_cms_1791614542469.jpg",
-          "/src/assets/images/niancreation_preview_two_1791869912171.jpg"
+          "/src/assets/images/preview_github_profile_finder.jpg"
         ],
         "architectureHighlights": [
-          "Server-side rendering (SSR) & Incremental Static Regeneration via Next.js",
-          "Custom Payload CMS collections with granular role-based content access",
-          "High-speed database index queries on MongoDB with caching layer",
-          "Modular responsive block builder for responsive layout customization"
+          "Instant GitHub username search powered by live GitHub REST API",
+          "Real-time display of Repositories, Followers, and Following stats",
+          "Clean dark-slate responsive UI with Tailwind CSS & Inter typography",
+          "Direct external link integration to inspect full developer profiles"
         ],
-        "role": "Full-Stack Developer",
-        "status": "OPERATIONAL"
+        "role": "Frontend Developer",
+        "status": "DEPLOYED"
       },
       {
         "id": "trivotours",
@@ -688,35 +686,33 @@
         "status": "PRODUCTION"
       },
       {
-        "id": "niancreation",
+        "id": "github-profile-finder",
         "number": "02",
-        "title": "NianCreation",
-        "tagline": "Modern Dynamic Web Experience with Payload CMS",
-        "description": "A modern web experience with a content management interface for updating website text, images, and buttons.",
-        "fullDescription": "An elegant, high-performance digital presence engineered with Next.js and Payload CMS. Built for rapid content authoring, allowing non-technical administrators to seamlessly modify typography, gallery portfolios, interactive call-to-actions, and dynamic blocks with instant preview and schema-validated persistence.",
+        "title": "GitHub Profile Finder",
+        "tagline": "Real-Time GitHub Developer Search & Profile Explorer",
+        "description": "An interactive developer explorer web app that fetches live GitHub user profiles, repository counts, followers, following stats, and profile details using the GitHub REST API.",
+        "fullDescription": "A fast, modern GitHub Profile Explorer built with React, Tailwind CSS, and the GitHub REST API. Users can search any GitHub username in real time to inspect developer avatars, bios, public repositories, followers, following metrics, and jump directly to their GitHub profiles through a sleek dark interface deployed on Vercel.",
         "technologies": [
-          "Next.js",
           "React",
           "JavaScript",
           "Tailwind CSS",
-          "Payload CMS",
-          "MongoDB"
+          "GitHub REST API",
+          "Vercel"
         ],
-        "liveUrl": "https://niancreation.com/",
-        "githubUrl": "https://github.com/vickybhelave/niancreation",
-        "image": "/src/assets/images/preview_niancreation_cms_1791614542469.jpg",
+        "liveUrl": "https://github-profile-explorer-black.vercel.app/",
+        "githubUrl": "https://github.com/vickybhelave",
+        "image": "/src/assets/images/preview_github_profile_finder.jpg",
         "images": [
-          "/src/assets/images/preview_niancreation_cms_1791614542469.jpg",
-          "/src/assets/images/niancreation_preview_two_1791869912171.jpg"
+          "/src/assets/images/preview_github_profile_finder.jpg"
         ],
         "architectureHighlights": [
-          "Server-side rendering (SSR) & Incremental Static Regeneration via Next.js",
-          "Custom Payload CMS collections with granular role-based content access",
-          "High-speed database index queries on MongoDB with caching layer",
-          "Modular responsive block builder for responsive layout customization"
+          "Instant GitHub username search powered by live GitHub REST API",
+          "Real-time display of Repositories, Followers, and Following stats",
+          "Clean dark-slate responsive UI with Tailwind CSS & Inter typography",
+          "Direct external link integration to inspect full developer profiles"
         ],
-        "role": "Full-Stack Developer",
-        "status": "OPERATIONAL"
+        "role": "Frontend Developer",
+        "status": "DEPLOYED"
       },
       {
         "id": "trivotours",

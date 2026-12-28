@@ -369,34 +369,32 @@ export const PROJECTS_DATA: Project[] = [
     ]
   },
   {
-    id: "niancreation",
+    id: "github-profile-finder",
     number: "02",
-    title: "𝑵𝒊𝒂𝒏𝑪𝒓𝒆𝒂𝒕𝒊𝒐𝒏",
-    tagline: "𝑴𝒐𝒅𝒆𝒓𝒏 𝑫𝒚𝒏𝒂𝒎𝒊𝒄 𝑾𝒆𝒃 𝑬𝒙𝒑𝒆𝒓𝒊𝒆𝒏𝒄𝒆 𝒘𝒊𝒕𝒉 𝑷𝒂𝒚𝒍𝒐𝒂𝒅 𝑪𝑴𝑺",
-    description: "𝑨 𝒎𝒐𝒅𝒆𝒓𝒏 𝒘𝒆𝒃 𝒆𝒙𝒑𝒆𝒓𝒊𝒆𝒏𝒄𝒆 𝒘𝒊𝒕𝒉 𝒂 𝒄𝒐𝒏𝒕𝒆𝒏𝒕 𝒎𝒂𝒏𝒂𝒈𝒆𝒎𝒆𝒏𝒕 𝒊𝒏𝒕𝒆𝒓𝒇𝒂𝒄𝒆 𝒇𝒐𝒓 𝒖𝒑𝒅𝒂𝒕𝒊𝒏𝒈 𝒘𝒆𝒃𝒔𝒊𝒕𝒆 𝒕𝒆𝒙𝒕, 𝒊𝒎𝒂𝒈𝒆𝒔, 𝒂𝒏𝒅 𝒃𝒖𝒕𝒕𝒐𝒏𝒔.",
-    fullDescription: "𝑨𝒏 𝒆𝒍𝒆𝒈𝒂𝒏𝒕, 𝒉𝒊𝒈𝒉-𝒑𝒆𝒓𝒇𝒐𝒓𝒎𝒂𝒏𝒄𝒆 𝒅𝒊𝒈𝒊𝒕𝒂𝒍 𝒑𝒓𝒆𝒔𝒆𝒏𝒄𝒆 𝒆𝒏𝒈𝒊𝒏𝒆𝒆𝒓𝒆𝒅 𝒘𝒊𝒕𝒉 𝑵𝒆𝒙𝒕.𝒋𝒔 𝒂𝒏𝒅 𝑷𝒂𝒚𝒍𝒐𝒂𝒅 𝑪𝑴𝑺. 𝑩𝒖𝒊𝒍𝒕 𝒇𝒐𝒓 𝒓𝒂𝒑𝒊𝒅 𝒄𝒐𝒏𝒕𝒆𝒏𝒕 𝒂𝒖𝒕𝒉𝒐𝒓𝒊𝒏𝒈, 𝒂𝒍𝒍𝒐𝒘𝒊𝒏𝒈 𝒏𝒐𝒏-𝒕𝒆𝒄𝒉𝒏𝒊𝒄𝒂𝒍 𝒂𝒅𝒎𝒊𝒏𝒊𝒔𝒕𝒓𝒂𝒕𝒐𝒓𝒔 𝒕𝒐 𝒔𝒆𝒂𝒎𝒍𝒆𝒔𝒔𝒍𝒚 𝒎𝒐𝒅𝒊𝒇𝒚 𝒕𝒚𝒑𝒐𝒈𝒓𝒂𝒑𝒉𝒚, 𝒈𝒂𝒍𝒍𝒆𝒓𝒚 𝒑𝒐𝒓𝒕𝒇𝒐𝒍𝒊𝒐𝒔, 𝒊𝒏𝒕𝒆𝒓𝒂𝒄𝒕𝒊𝒗𝒆 𝒄𝒂𝒍𝒍-𝒕𝒐-𝒂𝒄𝒕𝒊𝒐𝒏𝒔, 𝒂𝒏𝒅 𝒅𝒚𝒏𝒂𝒎𝒊𝒄 𝒃𝒍𝒐𝒄𝒌𝒔 𝒘𝒊𝒕𝒉 𝒊𝒏𝒔𝒕𝒂𝒏𝒕 𝒑𝒓𝒆𝒗𝒊𝒆𝒘 𝒂𝒏𝒅 𝒔𝒄𝒉𝒆𝒎𝒂-𝒗𝒂𝒍𝒊𝒅𝒂𝒕𝒆𝒅 𝒑𝒆𝒓𝒔𝒊𝒔𝒕𝒆𝒏𝒄𝒆.",
+    title: "GitHub Profile Finder",
+    tagline: "Real-Time GitHub Developer Search & Profile Explorer",
+    description: "An interactive developer explorer web app that fetches live GitHub user profiles, repository counts, followers, following stats, and profile details using the GitHub REST API.",
+    fullDescription: "A fast, modern GitHub Profile Explorer built with React, Tailwind CSS, and the GitHub REST API. Users can search any GitHub username in real time to inspect developer avatars, bios, public repositories, followers, following metrics, and jump directly to their GitHub profiles through a sleek dark interface deployed on Vercel.",
     technologies: [
-      "𝑵𝒆𝒙𝒕.𝒋𝒔",
-      "𝑹𝒆𝒂𝒄𝒕",
-      "𝑱𝒂𝒗𝒂𝑺𝒄𝒓𝒊𝒑𝒕",
-      "𝑻𝒂𝒊𝒍𝒘𝒊𝒏𝒅 𝑪𝑺𝑺",
-      "𝑷𝒂𝒚𝒍𝒐𝒂𝒅 𝑪𝑴𝑺",
-      "𝑴𝒐𝒏𝒈𝒐𝑫𝑩"
+      "React",
+      "JavaScript",
+      "Tailwind CSS",
+      "GitHub REST API",
+      "Vercel"
     ],
-    liveUrl: "https://niancreation.com/",
-    githubUrl: "https://github.com/vickybhelave/niancreation",
-    image: "/src/assets/images/preview_niancreation_cms_1791614542469.jpg",
+    liveUrl: "https://github-profile-explorer-black.vercel.app/",
+    githubUrl: "https://github.com/vickybhelave",
+    image: "/src/assets/images/preview_github_profile_finder.jpg",
     images: [
-      "/src/assets/images/preview_niancreation_cms_1791614542469.jpg",
-      "/src/assets/images/niancreation_preview_two_1791869912171.jpg"
+      "/src/assets/images/preview_github_profile_finder.jpg"
     ],
-    role: "𝑭𝒖𝒍𝒍-𝑺𝒕𝒂𝒄𝒌 𝑫𝒆𝒗𝒆𝒍𝒐𝒑𝒆𝒓",
-    status: "OPERATIONAL",
+    role: "Frontend Developer",
+    status: "DEPLOYED",
     architectureHighlights: [
-      "𝑺𝒆𝒓𝒗𝒆𝒓-𝒔𝒊𝒅𝒆 𝒓𝒆𝒏𝒅𝒆𝒓𝒊𝒏𝒈 (𝑺𝑺𝑹) & 𝑰𝒏𝒄𝒓𝒆𝒎𝒆𝒏𝒕𝒂𝒍 𝑺𝒕𝒂𝒕𝒊𝒄 𝑹𝒆𝒈𝒆𝒏𝒆𝒓𝒂𝒕𝒊𝒐𝒏 𝒗𝒊𝒂 𝑵𝒆𝒙𝒕.𝒋𝒔",
-      "𝑪𝒖𝒔𝒕𝒐𝒎 𝑷𝒂𝒚𝒍𝒐𝒂𝒅 𝑪𝑴𝑺 𝒄𝒐𝒍𝒍𝒆𝒄𝒕𝒊𝒐𝒏𝒔 𝒘𝒊𝒕𝒉 𝒈𝒓𝒂𝒏𝒖𝒍𝒂𝒓 𝒓𝒐𝒍𝒆-𝒃𝒂𝒔𝒆𝒅 𝒄𝒐𝒏𝒕𝒆𝒏𝒕 𝒂𝒄𝒄𝒆𝒔𝒔",
-      "𝑯𝒊𝒈𝒉-𝒔𝒑𝒆𝒆𝒅 𝒅𝒂𝒕𝒂𝒃𝒂𝒔𝒆 𝒊𝒏𝒅𝒆𝒙 𝒒𝒖𝒆𝒓𝒊𝒆𝒔 𝒐𝒏 𝑴𝒐𝒏𝒈𝒐𝑫𝑩 𝒘𝒊𝒕𝒉 𝒄𝒂𝒄𝒉𝒊𝒏𝒈 𝒍𝒂𝒚𝒆𝒓",
-      "𝑴𝒐𝒅𝒖𝒍𝒂𝒓 𝒓𝒆𝒔𝒑𝒐𝒏𝒔𝒊𝒗𝒆 𝒃𝒍𝒐𝒄𝒌 𝒃𝒖𝒊𝒍𝒅𝒆𝒓 𝒇𝒐𝒓 𝒓𝒆𝒔𝒑𝒐𝒏𝒔𝒊𝒗𝒆 𝒍𝒂𝒚𝒐𝒖𝒕 𝒄𝒖𝒔𝒕𝒐𝒎𝒊𝒛𝒂𝒕𝒊𝒐𝒏"
+      "Instant GitHub username search powered by live GitHub REST API",
+      "Real-time display of Repositories, Followers, and Following stats",
+      "Clean dark-slate responsive UI with Tailwind CSS & Inter typography",
+      "Direct external link integration to inspect full developer profiles"
     ]
   },
   {
