@@ -160,9 +160,20 @@ function PortfolioSite({ portfolioVersion, showIntro, onCompleteIntro, onOpenAdm
   // Activate automatic global Unicode Bold Italic Serif text styling across entire DOM
   useUnicodeBoldItalicText();
 
-  // Check initial route from pathname or hash
+  const isPageReload = (): boolean => {
+    if (typeof window === 'undefined' || typeof performance === 'undefined') return false;
+    const navEntries = performance.getEntriesByType?.('navigation') as PerformanceNavigationTiming[] | undefined;
+    if (navEntries && navEntries.length > 0) {
+      return navEntries[0].type === 'reload';
+    }
+    const legacyNav = (performance as unknown as { navigation?: { type?: number } }).navigation;
+    return legacyNav?.type === 1;
+  };
+
+  // Check initial route from pathname or hash (reloads always return straight to Home top)
   const getInitialRoute = (): 'home' | 'services' => {
     if (typeof window === 'undefined') return 'home';
+    if (isPageReload()) return 'home';
     const path = window.location.pathname.toLowerCase();
     const hash = window.location.hash.toLowerCase();
     if (path === '/services' || hash === '#services' || hash.startsWith('#services/')) {
@@ -174,6 +185,27 @@ function PortfolioSite({ portfolioVersion, showIntro, onCompleteIntro, onOpenAdm
   const [currentView, setCurrentView] = useState<'home' | 'services'>(getInitialRoute);
   const [activeSection, setActiveSection] = useState(() => (getInitialRoute() === 'services' ? 'services' : 'hero'));
   const [ripples, setRipples] = useState<ClickRipple[]>([]);
+
+  // Ensure every page reload opens cleanly at the top of the Home page
+  useEffect(() => {
+    if (typeof window === 'undefined') return;
+    if ('scrollRestoration' in window.history) {
+      window.history.scrollRestoration = 'manual';
+    }
+    if (isPageReload()) {
+      setCurrentView('home');
+      setActiveSection('hero');
+      if (window.location.pathname !== '/' || window.location.hash) {
+        window.history.replaceState(null, '', '/');
+      }
+      window.scrollTo({ top: 0, left: 0, behavior: 'auto' });
+      requestAnimationFrame(() => {
+        window.scrollTo({ top: 0, left: 0, behavior: 'auto' });
+      });
+    } else if (getInitialRoute() === 'home' && !window.location.hash) {
+      window.scrollTo({ top: 0, left: 0, behavior: 'auto' });
+    }
+  }, []);
 
   // Dynamic SEO Title and Meta Description update
   useEffect(() => {
