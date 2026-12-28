@@ -52,7 +52,15 @@ export const Experience: React.FC = () => {
       'medical supplies and campus health requirements',
       'health awareness sessions',
       'healthy habits, physical fitness, and personal responsibility',
-      'safe and supportive campus environment'
+      'safe and supportive campus environment',
+      'personal and professional development',
+      'student leadership, teamwork, communication',
+      'student-led initiatives, campus activities, and community engagement',
+      'inclusive campus culture',
+      'English Communication Days, House Activities, and Council Engagement',
+      'confidence, and build leadership skills',
+      'overall soft skills development',
+      'meaningful and engaging activities'
     ];
 
     for (const phrase of boldPhrases) {
